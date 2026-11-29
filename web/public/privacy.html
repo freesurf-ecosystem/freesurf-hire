@@ -78,7 +78,7 @@
 <body>
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: November 15, 2026</p>
+    <p class="updated">Last updated: November 29, 2026</p>
 
     <div class="entity">
       FreeSurf and all FreeSurf-branded tools, including the contractor network, Links (link-in-bio), FreeSurf Post, and Transcriber, are operated by <strong>Planting Moon LLC</strong>, located at 5830 E 2nd St, Ste 7000 #35119, Casper, Wyoming 82609.<br />
@@ -113,12 +113,7 @@
 
     <span id="ai-processing"></span>
     <p><strong>AI Processing:</strong> Some FreeSurf tools use AI to generate results. Before any of your content is sent to an AI provider, the app asks for your permission and explains what is being sent. FreeSurf is currently subscription-first and does not run third-party advertising. AI content is sent only to the provider required to produce the result you requested and is transmitted through our own servers. This section explains where AI models run, what we send to them, and what happens to the results.</p>
-    <p><strong>Where AI models run.</strong> We choose the AI infrastructure that best fits each tool and may switch providers over time. AI processing runs on one or more of the following:</p>
-    <ul>
-      <li><strong>Together AI</strong> — a hosted, serverless GPU inference provider (used for most of our models today; Together Computer, Inc., <a href="https://together.ai">together.ai</a>).</li>
-      <li><strong>OpenRouter</strong> — a hosted inference aggregator (used for some tools and fallbacks).</li>
-      <li><strong>Self-hosted RunPod</strong> — our own rented GPU infrastructure (for specific models we run ourselves).</li>
-    </ul>
+    <p><strong>Where AI models run.</strong> AI processing runs on <strong>Together AI</strong>, a hosted, serverless GPU inference provider (Together Computer, Inc., <a href="https://together.ai">together.ai</a>). If we add or change AI providers, we will update this Privacy Policy.</p>
     <p>We generally prefer open-source models (for example, open-weight text, vision, speech, and text-to-speech models). We use a closed-source model only when necessary to achieve an acceptable result for a particular feature.</p>
     <p><strong>What we send to an AI provider.</strong> Depending on the tool, the inputs you provide are sent to the active provider's infrastructure solely to generate the result you requested:</p>
     <ul>
@@ -126,10 +121,11 @@
       <li><strong>Transcriber:</strong> audio you ask to be transcribed.</li>
       <li><strong>Calorie Tracker:</strong> food photos and/or food descriptions.</li>
     </ul>
-    <p>Your inputs are shared only with the provider(s) running the model for that request, strictly to produce the output. We do not use them to sell to or profile you, and we instruct providers not to use submitted content to train their models.</p>
+    <p>Your inputs are shared only with the provider(s) running the model for that request, to produce the output. We do not use them to sell to or profile you, and we do not allow providers to use submitted content to train their models.</p>
     <p><strong>What happens to the results.</strong> The result returned by the AI provider is delivered back to you in the app. Depending on how you use the tool, results may be stored locally on your device (for example, generated audio or saved recordings) and, if you are signed in, associated with your account and stored in our database so your history can sync across devices. Where a result is associated with a user, it is subject to the same access, retention, and deletion rights described in this Privacy Policy.</p>
-    <p><strong>No training.</strong> Content you submit is never used to train or fine-tune our models, and we do not permit the providers we use to train on it for their own benefit.</p>
-    <p><strong>Data minimization.</strong> We send only the information required for the specific request, we do not combine your AI inputs with unrelated personal data, and we rely on providers that delete or do not retain submitted content beyond what is required to fulfill the request. Together AI and our other providers process this content only to complete the request and provide data protection that meets or exceeds our own standards.</p>
+    <p><strong>No training.</strong> Content you submit is never used to train or fine-tune models. We have turned off model training on our data in our Together AI account, and we do not permit the providers we use to train on it for their own benefit.</p>
+    <p><strong>Storage by Together AI.</strong> Together AI stores the prompts and model responses for requests it processes (for example, the audio you submit and the transcript it returns) and may use them to improve its service, such as monitoring quality and reliability. This setting is required for the models we use to function. Together AI does not use this data to train models for us, does not share it with third parties, and keeps all processing on its own infrastructure (we have disabled routing to third-party "passthrough" models). We can ask Together AI to delete stored data; to request deletion of your submissions, contact us at the address below.</p>
+    <p><strong>Data minimization.</strong> We send only the information required for the specific request and we do not combine your AI inputs with unrelated personal data. Our providers protect this content under data protection terms that meet or exceed our own standards.</p>
 
     <h2>2. How We Use Information</h2>
     <ul>
@@ -166,8 +162,7 @@
     <ul>
       <li><strong>Supabase</strong> — authentication and account data storage</li>
       <li><strong>Cloudflare</strong> — web hosting, Workers, R2 storage, and KV</li>
-      <li><strong>Together AI / OpenRouter</strong> — hosted AI inference providers</li>
-      <li><strong>RunPod</strong> — our own GPU infrastructure for self-hosted AI models</li>
+      <li><strong>Together AI</strong> — hosted AI inference provider</li>
       <li><strong>Bundle.social</strong> — a social media API provider used to connect accounts and publish content while direct platform integrations are being rolled out</li>
       <li><strong>Social networks you connect</strong> — Bluesky, X, LinkedIn, Facebook, Instagram, Threads, TikTok, and YouTube — receive the content you publish and provide account and, where enabled, analytics data through their APIs</li>
     </ul>
@@ -179,10 +174,10 @@
       <li><strong>Account data:</strong> Retained while your account is active. You can delete your account by contacting us.</li>
       <li><strong>FreeSurf Post connections and tokens:</strong> Retained while the social account is connected. Disconnecting the account deletes the stored token; deleting your FreeSurf Post account deletes your connections and associated scheduling data.</li>
       <li><strong>AI processing:</strong> Submitted text, audio, and photos are sent to the active AI inference
-      provider to produce a result and are not retained there beyond the request. Generated results are saved locally
+      provider to produce a result. Together AI stores prompts and model responses as described in the AI Processing section; you can ask us to have them deleted. Generated results are saved locally
       on your device; if you are signed in, they may also be stored in our database and associated with your account
       for cross-device access. See the AI Processing section above.</li>
-      <li><strong>No model training:</strong> User content processed by our AI models is never used to train, fine-tune, or improve the models. Transcripts, audio, and images are used strictly for immediate real-time output.</li>
+      <li><strong>No model training:</strong> User content processed by our AI models is never used to train or fine-tune models.</li>
       <li><strong>Support requests:</strong> May be retained to resolve issues and document outcomes.</li>
       <li><strong>Contractor profiles:</strong> Retained while your profile is published and until you ask us to remove it. Profile content is public, so third-party copies (including search engine caches) may persist independently.</li>
       <li><strong>Client requests:</strong> Retained so the contractor you contacted can follow up and keep a record of the job, then deleted.</li>
