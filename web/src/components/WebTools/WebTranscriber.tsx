@@ -1,11 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mic, Square, Upload, Loader2, Copy, Check, Download } from 'lucide-react';
+import { Mic, Square, Upload, Loader2, Copy, Check, Download, Trash2 } from 'lucide-react';
 import { getTurnstileToken, WEB_TOOLS_API } from './turnstile';
 
 // Two hours per recording. At 24 kbps Opus that is about 21 MB, under the 25 MB
 // upload cap. The daily allowance is separate.
 const MAX_RECORD_SECONDS = 2 * 60 * 60;
 const MAX_BYTES = 25 * 1024 * 1024;
+
+// The languages the speech model supports, same set as the Transcriber app.
+// "jw" is the model's code for Javanese.
+const LANGUAGE_CODES = 'af am ar as az ba be bg bn bo br bs ca cs cy da de el en es et eu fa fi fo fr gl gu ha he hi hr ht hu hy id is it ja jw ka kk km kn ko la lb ln lo lt lv mg mk ml mn mr ms mt my ne nl nn no oc pa pl ps pt ro ru sa sd si sk sl sn so sq sr su sv sw ta te tg th tk tl tr tt uk ur uz vi yi yo zh'.split(' ');
+function languageOptions(): { code: string; name: string }[] {
+  let names: Intl.DisplayNames | null = null;
+  try {
+    names = new Intl.DisplayNames(['en'], { type: 'language' });
+  } catch {
+    names = null;
+  }
+  return LANGUAGE_CODES.map((code) => ({
+    code,
+    name: code === 'jw' ? 'Javanese' : names?.of(code) || code,
+  })).sort((a, b) => a.name.localeCompare(b.name));
+}
 
 function fmt(seconds: number): string {
   const m = Math.floor(seconds / 60);
@@ -44,6 +60,8 @@ export default function WebTranscriber() {
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [usage, setUsage] = useState<{ used: number; limit: number } | null>(null);
+  const [language, setLanguage] = useState('auto');
+  const [languages] = useState(languageOptions);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const timerRef = useRef<number | null>(null);
@@ -64,7 +82,7 @@ export default function WebTranscriber() {
     setState('working');
     try {
       const token = await getTurnstileToken(botRef.current!);
-      const res = await fetch(`${WEB_TOOLS_API}/api/web/transcribe`, {
+      const res = await fetch(`${WEB_TOOLS_API}/api/web/transcribe?language=${encodeURIComponent(language)}`, {
         method: 'POST',
         headers: { 'Content-Type': blob.type || 'audio/webm', 'X-Turnstile-Token': token },
         body: blob,
@@ -144,6 +162,18 @@ export default function WebTranscriber() {
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
+        <select
+          value={language}
+          onChange={(e) => setLanguage(e.target.value)}
+          disabled={state !== 'idle'}
+          aria-label="Spoken language"
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900"
+        >
+          <option value="auto">Detect language</option>
+          {languages.map((l) => (
+            <option key={l.code} value={l.code}>{l.name}</option>
+          ))}
+        </select>
         {state === 'recording' ? (
           <button
             type="button"
@@ -206,6 +236,16 @@ export default function WebTranscriber() {
             </button>
             <button type="button" onClick={downloadTxt} className="ml-4 inline-flex items-center gap-1 text-sm text-blue-600 hover:underline">
               <Download className="h-4 w-4" /> Download .txt
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setTranscript('');
+                setError('');
+              }}
+              className="ml-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-red-600"
+            >
+              <Trash2 className="h-4 w-4" /> Clear
             </button>
             </span>
           </div>

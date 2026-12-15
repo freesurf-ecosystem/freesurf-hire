@@ -76,7 +76,7 @@ export default function TranscriberLandingPage() {
         },
         {
           question: 'Which languages does it understand?',
-          answer: 'Dozens, including English, Spanish, French, German, Italian, Portuguese, Hindi, Japanese and Chinese. The language is detected automatically.',
+          answer: 'Nearly 100, including English, Spanish, French, German, Italian, Portuguese, Hindi, Japanese and Chinese. Leave it on Detect language, or pick the spoken language from the list for the best accuracy.',
         },
         {
           question: 'Is my audio stored?',
