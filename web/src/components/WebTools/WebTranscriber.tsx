@@ -60,7 +60,8 @@ export default function WebTranscriber() {
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [usage, setUsage] = useState<{ used: number; limit: number } | null>(null);
-  const [language, setLanguage] = useState('auto');
+  // English by default to match the page language; translated pages can pass their own.
+  const [language, setLanguage] = useState('en');
   const [languages] = useState(languageOptions);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
