@@ -38,9 +38,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
 
         {/* Favicon - black logo mark in browser tabs */}
+        {/* PNG sizes are multiples of 48 for Google results; ICO for old fallbacks. */}
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
         <link rel="icon" type="image/svg+xml" href="/logo-black.svg" />
-        <link rel="shortcut icon" href="/logo-black.svg" />
-        <link rel="apple-touch-icon" href="/logo-black.svg" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
         {/* Open Graph / Social Media */}
         <meta property="og:site_name" content="FreeSurf" />
