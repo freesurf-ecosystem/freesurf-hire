@@ -5,19 +5,19 @@ import ContractorLogin from '../src/components/ContractorLogin';
 import { generateBreadcrumbSchema, generateWebPageSchema } from '../src/utils/schemaGenerator';
 
 export default function ContractorLoginPage() {
-  const pageUrl = 'https://freesurf.tools/login';
+  const pageUrl = 'https://free.surf/login';
   const pageDescription = 'Log in to your FreeSurf contractor account to manage your profile and client requests.';
   const webPageSchema = generateWebPageSchema({
     name: 'Contractor Login - FreeSurf',
     description: pageDescription,
     url: pageUrl,
     breadcrumbs: [
-      { name: 'Home', url: 'https://freesurf.tools/' },
+      { name: 'Home', url: 'https://free.surf/' },
       { name: 'Contractor Login', url: pageUrl },
     ],
   });
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: 'Home', url: 'https://freesurf.tools/' },
+    { name: 'Home', url: 'https://free.surf/' },
     { name: 'Contractor Login', url: pageUrl },
   ]);
 

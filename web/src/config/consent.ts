@@ -51,13 +51,47 @@ export function getClientConsentDisclosure(contractorLabel: string): string {
 }
 
 /**
- * Contractor signup consent disclosure (Terms acceptance + privacy notice).
+ * Contractor signup: optional, separate consent to texts and calls (TCPA).
+ * Kept apart from the Terms checkbox so it is never a condition of signing up.
+ * Covers emails too. Stored as
+ * hire_contractor_profiles.tcpa_consent; bump the version if the wording changes.
  */
-export function getContractorConsentDisclosure(): string {
-  return [
-    `${TERMS_ACCEPTANCE_TEXT}.`,
-    `${PRIVACY_ACKNOWLEDGEMENT_TEXT}.`,
-    `I consent to receiving emails and phone calls from FreeSurf regarding my account and client requests. I can opt out at any time.`,
-    `Message and data rates may apply.`,
-  ].join(' ');
+export const CONTRACTOR_CONTACT_CONSENT_VERSION = '2026.12.15.v2';
+
+/** Quote form: the client agrees the contractor may text or call them. Optional. */
+export const CLIENT_CONTACT_CONSENT_VERSION = '2026.12.15.v1';
+export function getClientContactConsentText(contractorLabel: string): string {
+  return `I consent to receive text messages (SMS) and phone calls from ${contractorLabel} about this request at the number I provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time.`;
 }
+
+/** Plain-text Terms line logged with each acceptance. */
+export const TERMS_CHECKBOX_TEXT = 'I agree to the Terms of Use and have read the Privacy Policy.';
+
+/** Best-effort log to the shared consents table (IP and time added server-side). */
+export async function logConsents(params: {
+  context: string;
+  records: { type: 'terms_of_use' | 'tcpa_sms_calls'; version: string; text: string }[];
+  accessToken?: string;
+  sessionId?: string;
+  metadata?: Record<string, unknown>;
+}): Promise<void> {
+  try {
+    await fetch('/api/consent/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(params.accessToken ? { Authorization: `Bearer ${params.accessToken}` } : {}),
+      },
+      body: JSON.stringify({
+        context: params.context,
+        records: params.records,
+        sessionId: params.sessionId,
+        metadata: params.metadata,
+      }),
+    });
+  } catch {
+    // Never block the user on the audit log.
+  }
+}
+export const CONTRACTOR_CONTACT_CONSENT_TEXT =
+  'I consent to receive text messages (SMS), phone calls and emails from FreeSurf regarding my account and incoming client requests. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time.';

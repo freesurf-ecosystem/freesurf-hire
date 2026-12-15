@@ -52,8 +52,8 @@ function getCardActionLabel(title: string): string {
 }
 
 export default function ResourcesPage() {
-  const pageUrl = 'https://freesurf.tools/resources';
-  const pageDescription = 'Guides and insights for clients and contractors — hiring, pricing, and getting work done.';
+  const pageUrl = 'https://free.surf/resources';
+  const pageDescription = 'Free guides for homeowners and contractors on hiring, pricing jobs, and getting work done, from FreeSurf, the open-source contractor network.';
 
   const [sellerSearchTerm, setSellerSearchTerm] = useState('');
   const [sellerSelectedCategory, setSellerSelectedCategory] = useState<string>('All');
@@ -73,13 +73,13 @@ export default function ResourcesPage() {
       description: pageDescription,
       url: pageUrl,
       breadcrumbs: [
-        { name: 'Home', url: 'https://freesurf.tools/' },
+        { name: 'Home', url: 'https://free.surf/' },
         { name: 'Resources', url: pageUrl },
       ],
     });
 
     const breadcrumbSchema = generateBreadcrumbSchema([
-      { name: 'Home', url: 'https://freesurf.tools/' },
+      { name: 'Home', url: 'https://free.surf/' },
       { name: 'Resources', url: pageUrl },
     ]);
 

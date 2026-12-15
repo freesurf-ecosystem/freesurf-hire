@@ -80,9 +80,9 @@ export default function SupportPage() {
         <title>Support - FreeSurf</title>
         <meta
           name="description"
-          content="Contact FreeSurf support, find answers to common questions, and learn how to manage your account."
+          content="Get help with FreeSurf: contact support, find answers to common questions, and learn how to manage your account, profile, and data on the free contractor network."
         />
-        <link rel="canonical" href="https://freesurf.tools/support" />
+        <link rel="canonical" href="https://free.surf/support" />
       </Head>
       <Header currentView="browse" />
       <main className="bg-white">

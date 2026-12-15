@@ -189,7 +189,7 @@ export default function ServiceLocationLanding({ service, state, location, locat
     }
     metaDescription.setAttribute('content', pageDescription);
 
-    const base = 'https://freesurf.tools';
+    const base = 'https://free.surf';
     const serviceSlug = slugify(serviceName);
     const breadcrumb = {
       '@context': 'https://schema.org',

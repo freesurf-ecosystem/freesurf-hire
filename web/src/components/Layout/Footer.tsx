@@ -100,7 +100,7 @@ export default function Footer({ navigate }: FooterProps) {
           <div>
             <h4 className="text-lg font-semibold mb-4">FreeSurf Tools</h4>
             <ul className="space-y-2 text-gray-300">
-              {ECOSYSTEM_TOOLS.map((tool) =>
+              {ECOSYSTEM_TOOLS.filter((tool) => tool.href !== 'https://free.surf/calories').map((tool) =>
                 tool.href ? (
                   <li key={tool.name}>
                     <a
@@ -135,14 +135,11 @@ export default function Footer({ navigate }: FooterProps) {
               >
                 GitHub
               </a>
-              <a href="https://freesurf.tools/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">
+              <a href="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">
                 Privacy Policy
               </a>
-              <a href="https://freesurf.tools/terms" className="text-gray-400 hover:text-white text-sm transition-colors">
+              <a href="/terms" className="text-gray-400 hover:text-white text-sm transition-colors">
                 Terms of Use
-              </a>
-              <a href="https://freesurf.tools/eula" className="text-gray-400 hover:text-white text-sm transition-colors">
-                EULA
               </a>
               <a
                 href="/support"

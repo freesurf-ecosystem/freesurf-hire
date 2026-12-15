@@ -7,6 +7,7 @@ import DashboardHeader from './DashboardHeader';
 import DashboardSidebar from './DashboardSidebar';
 import ProfileTab from './ProfileTab';
 import ServicesTab from './ServicesTab';
+import { hasInPersonService } from '../../utils/serviceScope';
 import LeadsTab from './LeadsTab';
 import NotificationsTab from './NotificationsTab';
 
@@ -154,8 +155,9 @@ export default function ContractorDashboard() {
 
   const serviceZips: string[] = profile.service_zips || [];
   // The intake form only seeds the base zipcode, so one-or-fewer means the
-  // contractor hasn't chosen a service area yet and is nearly unfindable.
-  const needsServiceArea = serviceZips.length <= 1;
+  // contractor hasn't chosen a service area yet. That only matters for in-person
+  // work: remote services (bookkeeping, design...) are found without zipcodes.
+  const needsServiceArea = hasInPersonService(profile.service_slugs) && serviceZips.length <= 1;
   // Services & service area now live on the profile tab, so the banner just
   // scrolls to them rather than switching tabs.
   const scrollToServiceArea = () => {
@@ -192,12 +194,9 @@ export default function ContractorDashboard() {
                     : 'Choose the zipcodes you work in'}
                 </h2>
                 <p className="mt-2 text-sm text-gray-700">
-                  Clients search by zipcode, and your profile only appears in the zipcodes you
-                  list.
-                  {serviceZips.length === 1
-                    ? ` Right now that is just your base zipcode (${serviceZips[0]}), so only clients searching there will find you.`
-                    : ' You have not listed any yet, so you are not showing up in local search.'}{' '}
-                  Add every zipcode you are willing to travel to.
+                  Note: this only applies to in-person services. You'll need to add more zipcodes
+                  that you service in order to show up in results for those types of work. Remote
+                  work does not require adding extra zipcodes.
                 </p>
                 {signupNote && <p className="mt-2 text-sm text-amber-700">{signupNote}</p>}
                 <button

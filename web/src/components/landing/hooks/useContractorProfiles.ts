@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../../lib/supabase';
 import { Contractor } from '../../../types';
 import { services } from '../../../data/services';
+import { hasInPersonService } from '../../../utils/serviceScope';
+import { countryName } from '../../../data/countries';
 
 interface UseContractorProfilesOptions {
   serviceSlug?: string;
@@ -59,6 +61,7 @@ export const useContractorProfiles = ({
               'bio',
               'avatar_url',
               'base_zip_code',
+              'country',
               'service_slugs',
               'service_zips',
               'service_cities',
@@ -99,7 +102,14 @@ export const useContractorProfiles = ({
         const { data: profileRows, error: profilesError } = await query;
         if (profilesError) throw profilesError;
 
+        // City and state for each base zipcode ("Denver, CO"). Loaded only when
+        // a profile has one; the file is large.
+        const zipToCity: Record<string, [string, string]> = (profileRows || []).some((p: any) => p.base_zip_code)
+          ? ((await import('../../../data/zipToCity.json')).default as Record<string, [string, string]>)
+          : {};
+
         const mapped: Contractor[] = (profileRows || []).map((p: any) => {
+          const baseCity = p.base_zip_code ? zipToCity[p.base_zip_code] : undefined;
           const slugs: string[] = p.service_slugs || [];
           const specialties = slugs.length
             ? slugs.map((slug) => serviceNameBySlug.get(slug) || titleCase(slug))
@@ -120,6 +130,15 @@ export const useContractorProfiles = ({
             // phone/email are not in the public view. The number is fetched on
             // demand from /api/contractor-phone.
             base_zip_code: p.base_zip_code,
+            country: p.country || 'US',
+            // US: city from the base zipcode. Elsewhere: the country name.
+            base_location: p.country && p.country !== 'US'
+              ? countryName(p.country)
+              : [
+                  [baseCity ? `${baseCity[0]}, ${baseCity[1]}` : '', p.base_zip_code || ''].filter(Boolean).join(' '),
+                  'United States',
+                ].filter(Boolean).join(', '),
+            remote_only: slugs.length > 0 && !hasInPersonService(slugs),
             bio: p.bio,
             specialties,
             service_areas: serviceAreas,

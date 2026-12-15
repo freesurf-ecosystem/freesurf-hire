@@ -2,7 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { X, User, Phone, Mail, MapPin, CheckCircle } from 'lucide-react';
 import { Contractor } from '../types';
 import { supabase } from '../lib/supabase';
-import { CONSENT_DISCLOSURE_VERSION, PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '../config/consent';
+import {
+  CLIENT_CONTACT_CONSENT_VERSION,
+  CONSENT_DISCLOSURE_VERSION,
+  PRIVACY_POLICY_URL,
+  TERMS_CHECKBOX_TEXT,
+  TERMS_OF_USE_URL,
+  getClientContactConsentText,
+  logConsents,
+} from '../config/consent';
 
 interface RequestSubmissionModalProps {
   contractor: Contractor;
@@ -27,16 +35,30 @@ interface StoredClientDetails {
   zip: string;
 }
 
+// (555) 123-4567 as they type; numbers starting with + are left international.
+function formatPhone(raw: string): string {
+  if (raw.trim().startsWith('+')) return '+' + raw.replace(/[^\d ]/g, '').slice(0, 20);
+  const d = raw.replace(/\D/g, '').replace(/^1(?=\d{10})/, '').slice(0, 10);
+  if (d.length < 4) return d;
+  if (d.length < 7) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+}
+
 export default function RequestSubmissionModal({ contractor, onClose, onSubmit }: RequestSubmissionModalProps) {
   const serviceName = contractor.specialties?.[0] ?? '';
-  const contractorName = contractor.company || contractor.name || 'this contractor';
+  const contractorName = contractor.name || contractor.company || 'this contractor';
 
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
   const [clientPhone, setClientPhone] = useState('');
-  const [zipCode, setZipCode] = useState(contractor.base_zip_code ?? '');
+  // The client's own zipcode (prefilled from their last request, never the
+  // contractor's). Not asked for remote-only work.
+  const [zipCode, setZipCode] = useState('');
+  const askZip = !contractor.remote_only;
   const [message, setMessage] = useState('');
   const [hasConsented, setHasConsented] = useState(false);
+  // Optional: may the contractor text/call the client? Only offered with a phone.
+  const [contactConsent, setContactConsent] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -83,12 +105,30 @@ export default function RequestSubmissionModal({ contractor, onClose, onSubmit }
         client_email: clientEmail.trim(),
         client_phone: clientPhone.trim() || null,
         service_slug: serviceName ? slugify(serviceName) : null,
-        zip_code: zipCode.trim() || null,
+        zip_code: askZip ? zipCode.trim() || null : null,
         message: message.trim() || null,
         consent_disclosure_version: CONSENT_DISCLOSURE_VERSION,
       });
 
       if (error) throw error;
+
+      const phone = clientPhone.trim();
+      const wantsTexts = contactConsent && phone.length > 0;
+      void logConsents({
+        context: 'quote_request',
+        sessionId: clientEmail.trim().toLowerCase(),
+        metadata: {
+          contractor_id: contractor.id,
+          client_email: clientEmail.trim().toLowerCase(),
+          ...(wantsTexts ? { client_phone: phone } : {}),
+        },
+        records: [
+          { type: 'terms_of_use', version: CONSENT_DISCLOSURE_VERSION, text: TERMS_CHECKBOX_TEXT },
+          ...(wantsTexts
+            ? [{ type: 'tcpa_sms_calls' as const, version: CLIENT_CONTACT_CONSENT_VERSION, text: getClientContactConsentText(contractorName) }]
+            : []),
+        ],
+      });
 
       // Remember the client's details for next time.
       try {
@@ -181,12 +221,13 @@ export default function RequestSubmissionModal({ contractor, onClose, onSubmit }
                   <input
                     type="tel"
                     value={clientPhone}
-                    onChange={(e) => setClientPhone(e.target.value)}
+                    onChange={(e) => setClientPhone(formatPhone(e.target.value))}
                     className="w-full py-2 text-gray-900 outline-none bg-transparent"
-                    placeholder="Optional"
+                    placeholder="(555) 123-4567"
                   />
                 </div>
               </div>
+              {askZip && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Zipcode</label>
                 <div className="flex items-center border border-gray-300 rounded-lg px-3">
@@ -201,6 +242,7 @@ export default function RequestSubmissionModal({ contractor, onClose, onSubmit }
                   />
                 </div>
               </div>
+              )}
             </div>
 
             <div>
@@ -226,13 +268,24 @@ export default function RequestSubmissionModal({ contractor, onClose, onSubmit }
                 <a href={TERMS_OF_USE_URL} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
                   Terms of Use
                 </a>{' '}
-                and{' '}
+                and have read the{' '}
                 <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
                   Privacy Policy
                 </a>
                 .
               </span>
             </label>
+            {clientPhone.trim() && (
+              <label className="flex items-start gap-2 text-sm text-gray-600">
+                <input
+                  type="checkbox"
+                  checked={contactConsent}
+                  onChange={(e) => setContactConsent(e.target.checked)}
+                  className="mt-1"
+                />
+                <span>{getClientContactConsentText(contractorName)}</span>
+              </label>
+            )}
 
             {submitError && (
               <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3 py-2">

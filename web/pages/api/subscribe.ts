@@ -42,10 +42,23 @@ function getClientIp(req: NextApiRequest): string | null {
  * split matters: a caller that only knows about one list (the Post dashboard)
  * must not implicitly unsubscribe the user from everything else.
  */
+// The Post dashboard lives on its own subdomain and posts here cross-origin.
+const CORS_ORIGINS = new Set(['https://post.free.surf', 'https://post.freesurf.tools']);
+
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<SubscribeResponse>,
 ) {
+  const origin = req.headers.origin;
+  if (typeof origin === 'string' && CORS_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }

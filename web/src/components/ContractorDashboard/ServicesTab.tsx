@@ -4,6 +4,10 @@ import { supabase } from '../../lib/supabase';
 import { services } from '../../data/services';
 import ZipMapPicker from './ZipMapPicker';
 
+// The OpenStreetMap / OpenMapTiles zipcode picker is broken for now, so
+// contractors type zipcodes by hand. Flip back to true once the map is fixed.
+const ZIP_MAP_ENABLED = false;
+
 interface ServicesTabProps {
   profile: any;
   /** Lets the dashboard refresh its onboarding state after a save. */
@@ -178,6 +182,7 @@ export default function ServicesTab({ profile, onSaved }: ServicesTabProps) {
       <div id="service-area" className="scroll-mt-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-lg font-semibold text-gray-900">Where you work</h3>
+          {ZIP_MAP_ENABLED && (
           <button
             type="button"
             onClick={() => setShowMap((v) => !v)}
@@ -186,6 +191,7 @@ export default function ServicesTab({ profile, onSaved }: ServicesTabProps) {
             <MapIcon className="h-4 w-4" />
             {showMap ? 'Type zipcodes instead' : 'Pick zipcodes on a map'}
           </button>
+          )}
         </div>
 
         <p className="mb-3 text-sm text-gray-600">
@@ -193,7 +199,7 @@ export default function ServicesTab({ profile, onSaved }: ServicesTabProps) {
           Add every zipcode you are willing to travel to.
         </p>
 
-        {showMap && (
+        {ZIP_MAP_ENABLED && showMap && (
           <div className="mb-4">
             <ZipMapPicker
               selected={zips}

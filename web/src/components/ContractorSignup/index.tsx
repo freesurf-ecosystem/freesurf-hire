@@ -1,10 +1,11 @@
+import { countryOptions } from '../../data/countries';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from '../../lib/navigation-compat';
 import { supabase } from '../../lib/supabase';
 import { services } from '../../data/services';
 import EmailVerificationPage from '../EmailVerificationPage';
 import ContractorSignupStep1 from './ContractorSignupStep1';
-import { CONSENT_DISCLOSURE_VERSION, getContractorConsentDisclosure, TERMS_OF_USE_URL, PRIVACY_POLICY_URL } from '../../config/consent';
+import { CONSENT_DISCLOSURE_VERSION, CONTRACTOR_CONTACT_CONSENT_TEXT, CONTRACTOR_CONTACT_CONSENT_VERSION, TERMS_CHECKBOX_TEXT, logConsents, TERMS_OF_USE_URL, PRIVACY_POLICY_URL } from '../../config/consent';
 import { FEEDFREE_DIGEST_URL, SIGNUP_NOTE_KEY, SUBSCRIPTION_DISCLOSURE, UPDATE_LISTS } from '../../config/subscriptions';
 import { buildDisplayName } from '../../lib/displayName';
 
@@ -27,6 +28,8 @@ export default function ContractorSignup() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [hasConsented, setHasConsented] = useState(false);
+  // Optional texts/calls consent (TCPA). Never required to sign up.
+  const [contactConsent, setContactConsent] = useState(false);
 
   const [formData, setFormData] = useState({
     // Step 1: account
@@ -36,7 +39,6 @@ export default function ContractorSignup() {
     // Notification opt-ins. These live on the profile step (not the account
     // step) because social sign-in skips account creation entirely, so anything
     // asked there would be lost.
-    productUpdates: false,
     ecosystemUpdates: false,
     feedfreeDigest: false,
     // Step 2: profile
@@ -45,6 +47,7 @@ export default function ContractorSignup() {
     company: '',
     phone: '',
     showPhone: true,
+    country: 'US',
     baseZipCode: '',
     // Optional. Only ever shown publicly when the contractor opts in below.
     businessAddress: '',
@@ -116,7 +119,7 @@ export default function ContractorSignup() {
       return;
     }
     if (!hasConsented) {
-      setError('Please agree to the Terms of Use and Privacy Policy to proceed');
+      setError('Please agree to the Terms of Use to continue');
       return;
     }
 
@@ -150,20 +153,23 @@ export default function ContractorSignup() {
             company: formData.company.trim() || null,
             website: formData.website.trim() || null,
             bio: formData.bio.trim() || null,
-            base_zip_code: formData.baseZipCode.trim() || null,
+            country: formData.country,
+            // Zipcodes only apply in the US.
+            base_zip_code: formData.country === 'US' ? formData.baseZipCode.trim() || null : null,
             business_address: formData.businessAddress.trim() || null,
-            show_business_address: formData.businessAddress.trim() ? formData.showBusinessAddress : false,
+            // Kept private for now (future citations); never shown publicly.
+            show_business_address: false,
             show_phone: formData.showPhone,
             years_experience: formData.yearsExperience === '' ? null : Number(formData.yearsExperience),
             service_slugs: selectedServices,
             // Service area is edited from the dashboard - the profile starts out
             // findable in the contractor's own base zipcode and nowhere else.
-            service_zips: formData.baseZipCode.trim() ? [formData.baseZipCode.trim()] : [],
+            service_zips: formData.country === 'US' && formData.baseZipCode.trim() ? [formData.baseZipCode.trim()] : [],
             is_published: true,
             is_searchable: true,
             published_at: new Date().toISOString(),
             terms_consent_date: new Date().toISOString(),
-            tcpa_consent: true,
+            tcpa_consent: contactConsent,
             consent_disclosure_version: CONSENT_DISCLOSURE_VERSION,
           },
           { onConflict: 'user_id' }
@@ -191,10 +197,24 @@ export default function ContractorSignup() {
 
       if (privateError) throw privateError;
 
+      // Audit log: Terms acceptance always, texts/calls only if ticked. Tied to
+      // the auth user id (verified server-side) with the contractor id alongside.
+      const { data: sessionData } = await supabase.auth.getSession();
+      await logConsents({
+        context: 'contractor_signup',
+        accessToken: sessionData.session?.access_token,
+        metadata: { contractor_id: profile.id },
+        records: [
+          { type: 'terms_of_use', version: CONSENT_DISCLOSURE_VERSION, text: TERMS_CHECKBOX_TEXT },
+          ...(contactConsent
+            ? [{ type: 'tcpa_sms_calls' as const, version: CONTRACTOR_CONTACT_CONSENT_VERSION, text: CONTRACTOR_CONTACT_CONSENT_TEXT }]
+            : []),
+        ],
+      });
+
       // Notification opt-ins. Recorded here because this step is reached on both
       // the email and social sign-in paths.
       const lists = [
-        ...(formData.productUpdates ? [UPDATE_LISTS.PRODUCT] : []),
         ...(formData.ecosystemUpdates ? [UPDATE_LISTS.ECOSYSTEM] : []),
       ];
 
@@ -338,6 +358,19 @@ export default function ContractorSignup() {
                   </label>
                 </div>
                 <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Country</label>
+                  <select
+                    value={formData.country}
+                    onChange={(e) => setFormData({ ...formData, country: e.target.value, baseZipCode: e.target.value === 'US' ? formData.baseZipCode : '' })}
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  >
+                    {countryOptions().map((c) => (
+                      <option key={c.code} value={c.code}>{c.name}</option>
+                    ))}
+                  </select>
+                </div>
+                {formData.country === 'US' && (
+                <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Base zipcode</label>
                   <input
                     inputMode="numeric"
@@ -346,6 +379,7 @@ export default function ContractorSignup() {
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
+                )}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Website</label>
                   <input
@@ -425,9 +459,8 @@ export default function ContractorSignup() {
                 </div>
               </div>
 
-              {/* Business address is optional and off by default - many
-                  contractors work from a vehicle or a home they'd rather not
-                  publish. */}
+              {/* Business address is optional and private: kept for future
+                  listings/citations, never shown on the public profile. */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Business address
@@ -438,21 +471,7 @@ export default function ContractorSignup() {
                   placeholder="123 Main St, Springfield, IL 62704"
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500"
                 />
-                <label className="mt-2 flex items-start gap-2 text-xs text-gray-600">
-                  <input
-                    type="checkbox"
-                    checked={formData.showBusinessAddress}
-                    disabled={!formData.businessAddress.trim()}
-                    onChange={(e) => setFormData({ ...formData, showBusinessAddress: e.target.checked })}
-                    className="mt-0.5 h-3.5 w-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 disabled:opacity-50"
-                  />
-                  <span>Show my business address on my public profile</span>
-                </label>
               </div>
-
-              <p className="text-xs text-gray-500">
-                Your service zipcodes are set from your dashboard after you finish here.
-              </p>
 
               {/* Notification opt-ins. On this step (not the account step) so
                   social sign-in doesn't skip them, and styled as plain rows so
@@ -463,29 +482,14 @@ export default function ContractorSignup() {
                 <label className="flex items-start gap-2 text-sm text-gray-600">
                   <input
                     type="checkbox"
-                    checked={formData.productUpdates}
-                    onChange={(e) => setFormData({ ...formData, productUpdates: e.target.checked })}
-                    className="mt-1"
-                  />
-                  <span>
-                    Email me updates about the FreeSurf contractor network
-                    <span className="block text-xs text-gray-500">
-                      Product news and changes that affect your profile.
-                    </span>
-                  </span>
-                </label>
-
-                <label className="flex items-start gap-2 text-sm text-gray-600">
-                  <input
-                    type="checkbox"
                     checked={formData.ecosystemUpdates}
                     onChange={(e) => setFormData({ ...formData, ecosystemUpdates: e.target.checked })}
                     className="mt-1"
                   />
                   <span>
-                    Email me about other FreeSurf products
-                    <span className="block text-xs text-gray-500">
-                      Occasional news about our other free tools. {SUBSCRIPTION_DISCLOSURE}
+                    Email me FreeSurf ecosystem updates.{' '}
+                    <span>
+                      Occasional product news across FreeSurf's free tools. {SUBSCRIPTION_DISCLOSURE}
                     </span>
                   </span>
                 </label>
@@ -498,18 +502,18 @@ export default function ContractorSignup() {
                     className="mt-1"
                   />
                   <span>
-                    Subscribe to the Feedfree Digest
-                    <span className="block text-xs text-gray-500">
-                      Curated long-form social posts covering AI, SEO and marketing.{' '}
-                      <a
-                        href={FEEDFREE_DIGEST_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:underline"
-                      >
-                        Learn more
-                      </a>
-                      . Sent from its own list, with a confirmation email.
+                    Subscribe to the{' '}
+                    <a
+                      href={FEEDFREE_DIGEST_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline"
+                    >
+                      FeedFree Digest
+                    </a>
+                    .{' '}
+                    <span>
+                      Curated long-form social posts covering AI, SEO and marketing.
                     </span>
                   </span>
                 </label>
@@ -520,11 +524,15 @@ export default function ContractorSignup() {
                 <span>
                   I agree to the{' '}
                   <a href={TERMS_OF_USE_URL} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Terms of Use</a>{' '}
-                  and{' '}
-                  <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Privacy Policy</a>.
-                  {' '}
-                  <span className="text-xs text-gray-400">{getContractorConsentDisclosure()}</span>
+                  and have read the{' '}
+                  <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Privacy Policy</a>.{' '}
+                  <span className="text-gray-400">(Required)</span>
                 </span>
+              </label>
+
+              <label className="flex items-start gap-2 text-sm text-gray-600">
+                <input type="checkbox" checked={contactConsent} onChange={(e) => setContactConsent(e.target.checked)} className="mt-1" />
+                <span>{CONTRACTOR_CONTACT_CONSENT_TEXT}</span>
               </label>
 
               <button

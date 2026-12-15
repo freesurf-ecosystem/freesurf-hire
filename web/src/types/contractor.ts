@@ -35,6 +35,12 @@ export interface Contractor {
   last_balance_payment_status?: string;
   // Additional properties used in components
   base_zip_code?: string;
+  /** ISO country code, e.g. "US". */
+  country?: string;
+  /** "Denver, CO" for the base zipcode, when known. */
+  base_location?: string;
+  /** True when every listed service can be done remotely. */
+  remote_only?: boolean;
   years_experience?: number;
   yearsExperience?: number;
   avatar?: string;

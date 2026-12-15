@@ -149,7 +149,7 @@ export default function BlogPost({ slug }: BlogPostProps) {
     return words.length < plainText.length ? words + '...' : words;
   };
 
-  const pageUrl = `https://freesurf.tools/resources/${slug}`;
+  const pageUrl = `https://free.surf/resources/${slug}`;
   const metaDescription = content ? generateMetaDescription(content) : '';
   const isBuyerResource = customArticle
     ? customArticle.isBuyerSpecific === true
@@ -160,7 +160,7 @@ export default function BlogPost({ slug }: BlogPostProps) {
   const sectionHref = isBuyerResource
     ? '/resources#contractor-resources'
     : '/resources#client-resources';
-  const sectionUrl = `https://freesurf.tools${sectionHref}`;
+  const sectionUrl = `https://free.surf${sectionHref}`;
   const relatedCustomArticles = customArticle ? getRelatedCustomArticles(slug, 4) : [];
   const faqClusterMetadata = !customArticle && faqPost
     ? getFaqClusterMetadataBySlug(generateFaqClusterSlug(faqPost.question))
@@ -233,8 +233,8 @@ export default function BlogPost({ slug }: BlogPostProps) {
     });
 
     const breadcrumbSchema = generateBreadcrumbSchema([
-      { name: 'Home', url: 'https://freesurf.tools/' },
-      { name: 'Resources', url: 'https://freesurf.tools/resources' },
+      { name: 'Home', url: 'https://free.surf/' },
+      { name: 'Resources', url: 'https://free.surf/resources' },
       { name: sectionLabel, url: sectionUrl },
       { name: title, url: pageUrl },
     ]);

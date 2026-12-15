@@ -171,6 +171,10 @@ const legalPathRedirects = [
   ['/eula/', '/eula'],
   ['/child-safety.html', '/child-safety'],
   ['/child-safety/', '/child-safety'],
+  // The Invoices, Post and Calories apps link to /ai-processing; the wording
+  // lives in the privacy policy's AI processing section.
+  ['/ai-processing', '/privacy#ai-processing'],
+  ['/ai-processing/', '/privacy#ai-processing'],
 ];
 
 /** @type {import('next').NextConfig} */

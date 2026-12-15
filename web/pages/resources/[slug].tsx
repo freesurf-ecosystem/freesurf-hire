@@ -51,7 +51,7 @@ export default function ResourceSlugPage({ slug }: ResourceSlugPageProps) {
       <Head>
         <title>{headMetadata.title}</title>
         <meta name="description" content={headMetadata.description} />
-        <link rel="canonical" href={`https://freesurf.tools/resources/${slug}/`} />
+        <link rel="canonical" href={`https://free.surf/resources/${slug}/`} />
       </Head>
       <Header currentView="browse" />
       <BlogPost slug={slug} />

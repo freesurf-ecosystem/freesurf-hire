@@ -9,7 +9,7 @@ interface ContractorCardProps {
   onContactClick: (contractor: Contractor) => void;
 }
 
-export default function ContractorCard({ contractor }: ContractorCardProps) {
+export default function ContractorCard({ contractor, onContactClick }: ContractorCardProps) {
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
   const [showSpecialties, setShowSpecialties] = useState(false);
   const [showReviews, setShowReviews] = useState(false);
@@ -157,12 +157,12 @@ export default function ContractorCard({ contractor }: ContractorCardProps) {
           {contractor.avatar && contractor.avatar.trim() !== '' && (
             <img
               src={contractor.avatar}
-              alt={`${contractor.company} logo`}
+              alt={`${contractor.name || contractor.company} logo`}
               className="w-16 h-16 rounded-full object-cover"
             />
           )}
           <div className="flex-1 min-w-0">
-            <h3 className="text-lg font-semibold text-gray-900 truncate text-left">{contractor.company}</h3>
+            <h3 className="text-lg font-semibold text-gray-900 truncate text-left">{contractor.name || contractor.company}</h3>
             {contractor.reviewCount > 0 && (
               <div className="flex items-center mt-1">
                 <Star className="h-4 w-4 text-yellow-400 fill-current" />
@@ -203,26 +203,27 @@ export default function ContractorCard({ contractor }: ContractorCardProps) {
             </div>
           )}
           
-          {contractor.base_zip_code && (
+          {/* One location line: where they're based (city from the base
+              zipcode, never the street address). Remote-only freelancers say
+              so instead of listing zipcodes. */}
+          {(contractor.base_location || contractor.base_zip_code) && (
             <div className="flex items-center text-sm text-gray-500 mb-2">
               <MapPin className="h-4 w-4 mr-1" />
-              <span>Based out of: {contractor.base_zip_code}</span>
-            </div>
-          )}
-          
-          {contractor.showBusinessAddress && contractor.businessAddress && (
-            <div className="flex items-start text-sm text-gray-500 mb-2">
-              <MapPin className="h-4 w-4 mr-1 mt-0.5 flex-shrink-0" />
-              <span>{contractor.businessAddress}</span>
+              <span>Based in {contractor.base_location || contractor.base_zip_code}</span>
             </div>
           )}
 
-          <div className="flex items-center text-sm text-gray-500 mb-3">
-            <MapPin className="h-4 w-4 mr-1" />
-            <span>
-              {serviceAreas.length > 0 ? serviceAreas.join(', ') : 'No service area set'}
-            </span>
-          </div>
+          {contractor.remote_only ? (
+            <div className="flex items-center text-sm text-gray-500 mb-3">
+              <Globe className="h-4 w-4 mr-1" />
+              <span>Works remotely</span>
+            </div>
+          ) : serviceAreas.length > 0 ? (
+            <div className="flex items-start text-sm text-gray-500 mb-3">
+              <MapPin className="h-4 w-4 mr-1 mt-0.5 flex-shrink-0" />
+              <span>Serves {serviceAreas.join(', ')}</span>
+            </div>
+          ) : null}
         </div>
 
         {/* Contact info. Website is a public link; the phone number is NOT in
@@ -299,6 +300,9 @@ export default function ContractorCard({ contractor }: ContractorCardProps) {
           </div>
         </div>
 
+        {/* Engagement types (hourly, fixed price...) aren't collected at signup
+            yet, so the section only shows when a profile has some. */}
+        {contractor.financingOptions && contractor.financingOptions.length > 0 && (
         <div className="mb-4">
           <h4 className="text-sm font-medium text-gray-900 mb-2">Engagement</h4>
           <div className="flex flex-wrap gap-1">
@@ -315,6 +319,7 @@ export default function ContractorCard({ contractor }: ContractorCardProps) {
             )}
           </div>
         </div>
+        )}
 
 
         <div>

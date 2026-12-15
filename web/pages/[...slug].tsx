@@ -35,7 +35,7 @@ export default function DynamicPage({ pageType, state, location, locationType, s
     ((pageType === 'service-location' || pageType === 'service-zip') && !INDEX_LOCAL_PAGES);
 
   const getCanonicalUrl = () => {
-    const base = 'https://freesurf.tools';
+    const base = 'https://free.surf';
     switch (pageType) {
       case 'service':
         return `${base}/${serviceSlug}`;

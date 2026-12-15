@@ -7,7 +7,6 @@ import { services } from '../data/services';
 import type { ServiceOption } from '../data/services';
 import { useInferredLocation } from '../lib/geo';
 import Header from './Layout/Header';
-import Typewriter from './landing/components/Typewriter';
 import Graphic from './landing/components/Graphic';
 import { MARKETPLACE_COMPARISON } from '../config/marketplaceComparison';
 import Reveal from './landing/components/Reveal';
@@ -40,19 +39,6 @@ const IN_PERSON_FEATURED = serviceTypes.filter((s) => s.scope === 'local');
 const REMOTE_FEATURED = serviceTypes.filter((s) => s.scope === 'remote');
 const EXTRA_IN_PERSON = services.filter((s) => s.scope !== 'remote' && !FEATURED_SLUGS.has(s.slug));
 const EXTRA_REMOTE = services.filter((s) => s.scope === 'remote' && !FEATURED_SLUGS.has(s.slug));
-
-// Typed intro copy — mirrors the reveal used on the Post app hero.
-const HEADLINE_TYPE_LINES = [
-  { text: 'New open-source, commission-free', italic: true },
-  { text: 'marketplace for contractors' },
-];
-
-const INTRO_TYPE_LINES = [
-  { text: '(Typically either:' },
-  { text: 'contractors pay a lead fee or a commission is taken' },
-  { text: 'or clients pay a subscription to access contractors)' },
-];
-
 
 type SelectableService = { name: string; slug: string; scope: string };
 
@@ -164,9 +150,6 @@ export default function LandingPage() {
   const [localReveal, setLocalReveal] = useState(0);
   const [remoteReveal, setRemoteReveal] = useState(0);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
-  const [introActive, setIntroActive] = useState(false);
-  const [outroActive, setOutroActive] = useState(false);
-  const [outroDots, setOutroDots] = useState(0);
 
   const inferred = useInferredLocation();
 
@@ -223,16 +206,6 @@ export default function LandingPage() {
     const remote = new Image();
     remote.src = heroImageUrl(HERO_IMAGES.remote);
   }, []);
-
-  // Type the trailing ellipsis on "We wanted to put a stop to the practice", one dot at a time.
-  useEffect(() => {
-    if (!outroActive || outroDots >= 3) return;
-    const timer = setTimeout(
-      () => setOutroDots((count) => count + 1),
-      outroDots === 0 ? 300 : 500
-    );
-    return () => clearTimeout(timer);
-  }, [outroActive, outroDots]);
 
   const handleSearch = () => {
     if (!selectedService) {
@@ -411,28 +384,14 @@ export default function LandingPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              <Typewriter
-                lines={HEADLINE_TYPE_LINES}
-                startDelayMs={350}
-                onComplete={() => setIntroActive(true)}
-              />
+              <span className="italic">New open-source, commission-free</span>
+              <br />
+              marketplace for contractors
             </h2>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-loose">
-              <Typewriter
-                lines={INTRO_TYPE_LINES}
-                active={introActive}
-                startDelayMs={120}
-                onComplete={() => setOutroActive(true)}
-              />
-            </p>
             <h3 className="text-xl md:text-2xl font-semibold text-gray-900 max-w-3xl mx-auto mt-4 italic">
-              We wanted to put a stop to the practice
-              {outroActive && (
-                <>
-                  {'.'.repeat(outroDots)}
-                  <span className="freesurf-caret">|</span>
-                </>
-              )}
+              We wanted to put a stop to the practice of requiring fees, commissions or
+              subscriptions to access contractors.
+              <span className="freesurf-caret">|</span>
             </h3>
           </div>
 

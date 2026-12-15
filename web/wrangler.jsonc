@@ -15,6 +15,10 @@
     {
       "pattern": "freesurf.tools/*",
       "zone_name": "freesurf.tools"
+    },
+    {
+      "pattern": "free.surf/*",
+      "zone_name": "free.surf"
     }
   ],
   "services": [

@@ -1,6 +1,8 @@
+import { countryOptions } from '../../data/countries';
 import React, { useEffect, useState } from 'react';
 import { Save, X } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import AvatarUpload from './AvatarUpload';
 import { buildDisplayName, NameDisplay } from '../../lib/displayName';
 
 interface ProfileTabProps {
@@ -22,6 +24,7 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
     website: profile.website ?? '',
     bio: profile.bio ?? '',
     avatar_url: profile.avatar_url ?? '',
+    country: profile.country ?? 'US',
     base_zip_code: profile.base_zip_code ?? '',
     business_address: profile.business_address ?? '',
     show_business_address: profile.show_business_address ?? false,
@@ -93,9 +96,11 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
           website: form.website || null,
           bio: form.bio || null,
           avatar_url: form.avatar_url || null,
-          base_zip_code: form.base_zip_code || null,
+          country: form.country,
+          // Zipcodes only apply in the US.
+          base_zip_code: form.country === 'US' ? form.base_zip_code || null : null,
           business_address: form.business_address || null,
-          show_business_address: form.business_address ? Boolean(form.show_business_address) : false,
+          show_business_address: false, // private for now; never shown publicly
           username: form.username ? slugify(form.username) : null,
           hourly_rate: form.hourly_rate === '' ? null : Number(form.hourly_rate),
           rate_notes: form.rate_notes || null,
@@ -172,8 +177,28 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
         {field('Email', 'email', { type: 'email' })}
         {field('Phone', 'phone', { type: 'tel' })}
         {field('Website', 'website', { placeholder: 'https://example.com' })}
-        {field('Avatar URL', 'avatar_url')}
-        {field('Base zipcode', 'base_zip_code')}
+        <AvatarUpload
+          profileId={profile.id}
+          value={form.avatar_url}
+          label="Profile photo or logo"
+          onChange={(url) => {
+            update('avatar_url', url);
+            onSaved({ ...profile, avatar_url: url || null });
+          }}
+        />
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Country</label>
+          <select
+            value={form.country}
+            onChange={(e) => update('country', e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          >
+            {countryOptions().map((c) => (
+              <option key={c.code} value={c.code}>{c.name}</option>
+            ))}
+          </select>
+        </div>
+        {form.country === 'US' && field('Base zipcode', 'base_zip_code')}
         {field('Years of experience', 'years_experience', { type: 'number' })}
         {field('Hourly rate (USD)', 'hourly_rate', { type: 'number' })}
         {field('License number', 'license_number')}
@@ -222,22 +247,13 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Business address</label>
+        <label className="block text-sm font-medium text-gray-700 mb-1">Business address <span className="font-normal text-gray-400">(private, not shown on your profile)</span></label>
         <input
           value={form.business_address}
           onChange={(e) => update('business_address', e.target.value)}
           placeholder="123 Main St, Springfield, IL 62704"
           className="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500"
         />
-        <label className="mt-2 flex items-center gap-2 text-sm text-gray-700">
-          <input
-            type="checkbox"
-            checked={form.show_business_address}
-            disabled={!form.business_address.trim()}
-            onChange={(e) => update('show_business_address', e.target.checked)}
-          />
-          Show my business address on my public profile
-        </label>
       </div>
 
       <div>

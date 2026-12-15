@@ -5,7 +5,7 @@ export interface BreadcrumbItem {
   url: string;
 }
 
-const BASE_URL = 'https://freesurf.tools';
+const BASE_URL = 'https://free.surf';
 
 // Helper function to escape JSON strings for safe insertion into script tags
 export function escapeJsonString(str: string): string {

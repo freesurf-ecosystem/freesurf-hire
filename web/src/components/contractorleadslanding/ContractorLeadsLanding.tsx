@@ -16,7 +16,7 @@ import {
 export default function ContractorLeadsLanding() {
   const navigate = useNavigate();
 
-  const pageUrl = 'https://freesurf.tools/join-as-contractor';
+  const pageUrl = 'https://free.surf/join-as-contractor';
   const pageTitle = 'Join as a Contractor - FreeSurf';
   const pageDescription =
     'FreeSurf is a free, open-source network where contractors, tradespeople, and freelancers can find clients. No lead fees, no commission, no subscription.';
@@ -36,12 +36,12 @@ export default function ContractorLeadsLanding() {
           isPartOf: {
             '@type': 'WebSite',
             name: 'FreeSurf',
-            url: 'https://freesurf.tools',
+            url: 'https://free.surf',
           },
           publisher: {
             '@type': 'Organization',
             name: 'FreeSurf',
-            url: 'https://freesurf.tools',
+            url: 'https://free.surf',
           },
         },
       },
@@ -84,7 +84,7 @@ export default function ContractorLeadsLanding() {
               '@type': 'ListItem',
               position: 1,
               name: 'Home',
-              item: 'https://freesurf.tools',
+              item: 'https://free.surf',
             },
             {
               '@type': 'ListItem',

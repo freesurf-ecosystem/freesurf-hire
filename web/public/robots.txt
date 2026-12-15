@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://freesurf.tools/sitemap.xml
+Sitemap: https://free.surf/sitemap.xml
 
 
 # Important pages for crawlers

@@ -10,15 +10,15 @@ export default function HomePage() {
   return (
     <>
       <Head>
-        <title>FreeSurf | Open-source contractor network</title>
-        <meta name="description" content="Open-source marketplace connecting contractors and small businesses with individuals who need a home service or freelancer help" />
-        <link rel="canonical" href="https://freesurf.tools/" />
-        <meta property="og:title" content="FreeSurf | Open-source contractor network" />
-        <meta property="og:description" content="Open-source marketplace connecting contractors and small businesses with individuals who need a home service or freelancer help" />
-        <meta property="og:url" content="https://freesurf.tools/" />
+        <title>FreeSurf | Free Open-Source Marketplace for Contractors &amp; Freelancers</title>
+        <meta name="description" content="Find local contractors and remote freelancers with no lead fees or commissions, subscription optional. Contractors list for free and clients contact them directly." />
+        <link rel="canonical" href="https://free.surf/" />
+        <meta property="og:title" content="FreeSurf | Free Open-Source Marketplace for Contractors &amp; Freelancers" />
+        <meta property="og:description" content="Find local contractors and remote freelancers with no lead fees or commissions, subscription optional. Contractors list for free and clients contact them directly." />
+        <meta property="og:url" content="https://free.surf/" />
         <meta property="og:type" content="website" />
-        <meta name="twitter:title" content="FreeSurf | Open-source contractor network" />
-        <meta name="twitter:description" content="Open-source marketplace connecting contractors and small businesses with individuals who need a home service or freelancer help" />
+        <meta name="twitter:title" content="FreeSurf | Free Open-Source Marketplace for Contractors &amp; Freelancers" />
+        <meta name="twitter:description" content="Find local contractors and remote freelancers with no lead fees or commissions, subscription optional. Contractors list for free and clients contact them directly." />
         <script
           id="organization-schema"
           type="application/ld+json"

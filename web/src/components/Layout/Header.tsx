@@ -325,12 +325,22 @@ export default function Header({ currentView, isOverlay = false }: HeaderProps) 
                   onClick={() => setShowDropdown(!showDropdown)}
                   className="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
                 >
-                  <img
-                    src={contractor.avatar || 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400'}
-                    alt={contractor.name}
-                    className="w-8 h-8 rounded-full object-cover border-2 border-gray-200"
-                  />
-                  <span className="text-sm font-medium text-gray-700">{contractor.name}</span>
+                  {/* Avatar only (no name), so it reads on both light pages and
+                      the dark homepage hero. Initial when there's no photo. */}
+                  {contractor.avatar ? (
+                    <img
+                      src={contractor.avatar}
+                      alt={contractor.name}
+                      className="w-8 h-8 rounded-full object-cover border-2 border-gray-200"
+                    />
+                  ) : (
+                    <span
+                      aria-label={contractor.name}
+                      className="w-8 h-8 rounded-full bg-blue-600 text-white text-sm font-semibold flex items-center justify-center border-2 border-white"
+                    >
+                      {(contractor.name || '?').charAt(0).toUpperCase()}
+                    </span>
+                  )}
                   <ChevronDown className="h-4 w-4 text-gray-400" />
                 </button>
 

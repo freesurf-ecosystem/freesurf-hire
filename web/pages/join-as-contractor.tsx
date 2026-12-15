@@ -4,7 +4,7 @@ import Header from '../src/components/Layout/Header';
 import ContractorLeadsLanding from '../src/components/contractorleadslanding/ContractorLeadsLanding';
 
 export default function JoinAsContractor() {
-  const pageUrl = 'https://freesurf.tools/join-as-contractor';
+  const pageUrl = 'https://free.surf/join-as-contractor';
   const pageTitle = 'Join as a Contractor - FreeSurf';
   const pageDescription =
     'FreeSurf is a free, open-source network where contractors, tradespeople, and freelancers can find clients. No lead fees, no commission, no subscription.';
