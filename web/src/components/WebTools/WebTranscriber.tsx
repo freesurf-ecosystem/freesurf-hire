@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Mic, Square, Upload, Loader2, Copy, Check, Download, Trash2 } from 'lucide-react';
-import { getTurnstileToken, WEB_TOOLS_API } from './turnstile';
+import { getTurnstileToken, TRANSCRIBER_API } from './turnstile';
 
 // Two hours per recording. At 24 kbps Opus that is about 21 MB, under the 25 MB
 // upload cap. The daily allowance is separate.
@@ -83,7 +83,7 @@ export default function WebTranscriber() {
     setState('working');
     try {
       const token = await getTurnstileToken(botRef.current!);
-      const res = await fetch(`${WEB_TOOLS_API}/api/web/transcribe?language=${encodeURIComponent(language)}`, {
+      const res = await fetch(`${TRANSCRIBER_API}/web/transcribe?language=${encodeURIComponent(language)}`, {
         method: 'POST',
         headers: { 'Content-Type': blob.type || 'audio/webm', 'X-Turnstile-Token': token },
         body: blob,

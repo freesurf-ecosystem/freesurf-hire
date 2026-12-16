@@ -3,7 +3,9 @@
 // single use).
 
 export const TURNSTILE_SITE_KEY = '0x4AAAAAAGxjS77g2YLBLkSh';
-export const WEB_TOOLS_API = 'https://reader.freesurf.tools';
+// Same-site API paths (routed to the Reader worker on the free.surf zone).
+export const READER_API = '/reader/api';
+export const TRANSCRIBER_API = '/transcriber/api';
 
 declare global {
   interface Window {

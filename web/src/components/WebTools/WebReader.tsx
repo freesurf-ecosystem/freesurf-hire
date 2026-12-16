@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Play, Square, Loader2, Download } from 'lucide-react';
-import { getTurnstileToken, WEB_TOOLS_API } from './turnstile';
+import { getTurnstileToken, READER_API } from './turnstile';
 
 const VOICES = [
   { id: 'af_heart', label: 'Heart (US, female)' },
@@ -84,7 +84,7 @@ export default function WebReader() {
 
   const fetchChunk = async (chunk: string): Promise<{ url: string; bytes: Uint8Array }> => {
     const token = await getTurnstileToken(botRef.current!);
-    const res = await fetch(`${WEB_TOOLS_API}/api/web/tts`, {
+    const res = await fetch(`${READER_API}/web/tts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Turnstile-Token': token },
       body: JSON.stringify({ text: chunk, voice }),
