@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-19",
+  "generated": "2026-12-16",
   "quarantine": {
     "localPages": true,
     "remoteServicePages": true
@@ -14,7 +14,7 @@
     "cityPairs": 13402,
     "localCityPages": 0,
     "remotePages": 0,
-    "sitemapUrls": 7
+    "sitemapUrls": 10
   },
   "remoteServices": [
     "2d",

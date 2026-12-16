@@ -33,7 +33,7 @@ const __dirname = path.dirname(__filename);
 const WEB = path.resolve(__dirname, '..', '..');
 const TAX = path.join(WEB, 'src', 'data', 'taxonomy');
 const OUT = path.join(WEB, 'public', 'sitemaps');
-const BASE = 'https://freesurf.tools';
+const BASE = 'https://free.surf';
 
 const seo = JSON.parse(fs.readFileSync(path.join(WEB, 'src', 'config', 'seo.json'), 'utf8'));
 
@@ -76,6 +76,9 @@ function writeUrlset(file, entries, outDir = OUT) {
 // ── Static + legal pages ───────────────────────────────────────────────────────
 const entries = [
   { loc: `${BASE}/`, changefreq: 'weekly', priority: '1.0' },
+  // Tool pages (each served by its own worker or page under free.surf).
+  ...['post', 'invoices', 'links', 'transcriber', 'reader', 'calories'].map((t) => (
+    { loc: `${BASE}/${t}`, changefreq: 'weekly', priority: '0.9' })),
   { loc: `${BASE}/join-as-contractor`, changefreq: 'weekly', priority: '0.9' },
   { loc: `${BASE}/resources`, changefreq: 'weekly', priority: '0.7' },
   { loc: `${BASE}/support`, changefreq: 'monthly', priority: '0.4' },
