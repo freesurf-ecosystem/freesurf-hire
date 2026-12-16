@@ -12,7 +12,7 @@ export default function HomePage() {
       <Head>
         <title>FreeSurf | Free Open-Source Marketplace for Contractors &amp; Freelancers</title>
         <meta name="description" content="Find local contractors and remote freelancers with no lead fees or commissions, subscription optional. Contractors list for free and clients contact them directly." />
-        <link rel="canonical" href="https://free.surf/" />
+        <link rel="canonical" key="canonical" href="https://free.surf/" />
         <meta property="og:title" content="FreeSurf | Free Open-Source Marketplace for Contractors &amp; Freelancers" />
         <meta property="og:description" content="Find local contractors and remote freelancers with no lead fees or commissions, subscription optional. Contractors list for free and clients contact them directly." />
         <meta property="og:url" content="https://free.surf/" />

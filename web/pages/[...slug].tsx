@@ -147,7 +147,7 @@ export default function DynamicPage({ pageType, state, location, locationType, s
         <title>{getPageTitle()}</title>
         <meta name="description" content={getPageDescription()} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href={getCanonicalUrl()} />
+        <link rel="canonical" key="canonical" href={getCanonicalUrl()} />
         {shouldNoindex && (
           // Keep the pages reachable, but out of the index until there is real
           // content behind them. See src/config/seo.ts.

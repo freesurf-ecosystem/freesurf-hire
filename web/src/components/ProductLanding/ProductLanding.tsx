@@ -71,7 +71,7 @@ export default function ProductLanding(props: ProductLandingProps) {
       <Head>
         <title>{props.title}</title>
         <meta name="description" content={props.description} />
-        <link rel="canonical" href={pageUrl} />
+        <link rel="canonical" key="canonical" href={pageUrl} />
         <meta property="og:title" content={props.title} />
         <meta property="og:description" content={props.description} />
         <meta property="og:url" content={pageUrl} />

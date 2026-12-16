@@ -82,7 +82,7 @@ export default function SupportPage() {
           name="description"
           content="Get help with FreeSurf: contact support, find answers to common questions, and learn how to manage your account, profile, and data on the free contractor network."
         />
-        <link rel="canonical" href="https://free.surf/support" />
+        <link rel="canonical" key="canonical" href="https://free.surf/support" />
       </Head>
       <Header currentView="browse" />
       <main className="bg-white">

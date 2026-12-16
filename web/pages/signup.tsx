@@ -27,7 +27,7 @@ export default function ContractorSignupPage() {
         <title>Join as Contractor - FreeSurf</title>
         <meta name="description" content={pageDescription} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href={pageUrl} />
+        <link rel="canonical" key="canonical" href={pageUrl} />
         <script
           id="signup-webpage-schema"
           type="application/ld+json"
