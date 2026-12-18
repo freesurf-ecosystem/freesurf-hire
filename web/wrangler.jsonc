@@ -25,7 +25,7 @@
     // which keeps only the free.surf/post landing page, because they're more specific.
     { "pattern": "free.surf/post/resources*", "zone_name": "free.surf" },
     { "pattern": "free.surf/post/comparisons*", "zone_name": "free.surf" },
-    { "pattern": "free.surf/post/llms.txt", "zone_name": "free.surf" }
+    { "pattern": "free.surf/post/llms.txt*", "zone_name": "free.surf" }
   ],
   "services": [
     {
