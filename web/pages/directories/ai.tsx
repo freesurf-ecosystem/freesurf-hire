@@ -1,5 +1,5 @@
 import { GetServerSideProps } from 'next';
-import DirectoriesLayout from '../../src/components/DirectoriesSection/DirectoriesLayout';
+import DirectoriesLayout, { CONTRIBUTE_URL, Updated } from '../../src/components/DirectoriesSection/DirectoriesLayout';
 import ListTable, { ListRow, SourcesTable, StatCards } from '../../src/components/DirectoriesSection/ListTable';
 import Faq from '../../src/components/DirectoriesSection/Faq';
 import { directoriesOfType, DIRECTORIES_UPDATED, formatUpdated } from '../../src/lib/directories';
@@ -19,6 +19,7 @@ export default function AiDirectoriesPage({ rows, updated }: Props) {
       path="/directories/ai"
     >
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">AI directories</h1>
+      <Updated date={formatUpdated(updated)} />
       <div className={prose}>
         <p>
           AI tool directories are where a lot of people go hunting for something that does one job: transcribing a
@@ -36,7 +37,7 @@ export default function AiDirectoriesPage({ rows, updated }: Props) {
         <StatCards rows={rows} noun="AI directories" />
       </div>
       <div className="mt-8">
-        <ListTable rows={rows} showLink tagsLabel="Also listed as" />
+        <ListTable rows={rows} exportName="ai-directories" showLink tagsLabel="Also listed as" />
       </div>
 
       <h2 id="sources" className={h2}>Sources</h2>
@@ -50,7 +51,10 @@ export default function AiDirectoriesPage({ rows, updated }: Props) {
       <div className="mt-6 max-w-xl">
         <SourcesTable rows={rows} />
       </div>
-      <p className="mt-4 max-w-3xl text-sm text-gray-500">Data last updated {formatUpdated(updated)}.</p>
+      <p className="mt-4 max-w-3xl text-sm text-gray-500">
+        The combined list is kept in a public repository:{' '}
+        <a href={CONTRIBUTE_URL} className="underline underline-offset-2">suggest an addition or correction on GitHub</a>.
+      </p>
 
       <h2 className={h2}>What AI directories look for</h2>
       <div className={prose}>
@@ -67,6 +71,36 @@ export default function AiDirectoriesPage({ rows, updated }: Props) {
         <p>
           A short demo helps more here than anywhere else. A 20 to 40 second screen recording of the tool doing the one
           job, with no intro, is what people actually watch. Several of these sites autoplay it on the listing page.
+        </p>
+      </div>
+
+      <h2 className={h2}>Keeping a listing useful after launch</h2>
+      <div className={prose}>
+        <p>
+          AI tools change faster than most software, and directory visitors notice. A listing that still describes the
+          model you used last spring, or a price you dropped, costs you the click. Keep a note of every directory where
+          you&apos;re live and revisit the descriptions whenever you ship something people would search for: a new
+          input format, a new language, a free tier.
+        </p>
+        <p>
+          Many AI directories also sort by recent activity, upvotes or reviews. Asking a few happy users to leave a review
+          on the one or two directories that send you the most visitors does more than updating forty listings nobody
+          reads.
+        </p>
+      </div>
+
+      <h2 className={h2}>Finding out which directories send people</h2>
+      <div className={prose}>
+        <p>
+          Tag the link on each listing with its source, for example{' '}
+          <code className="rounded bg-gray-100 px-1">?utm_source=directoryname&amp;utm_medium=directory</code>, where
+          the form allows it. After a month or two your analytics will show visits and sign-ups per directory. Expect a
+          long tail: a few directories usually account for most of the traffic, and those are the ones worth a featured
+          slot if you ever pay for one.
+        </p>
+        <p>
+          If you can&apos;t add a tag, watch referrers instead. Most analytics tools list the referring domain, which
+          is enough to tell directories apart.
         </p>
       </div>
 
@@ -87,8 +121,12 @@ export default function AiDirectoriesPage({ rows, updated }: Props) {
               a: 'It varies from same-day to never. Larger directories with heavy volume often run a paid fast lane and a slow free queue. Submit and move on rather than waiting on any single one.',
             },
             {
+              q: 'Should I pay for a featured listing?',
+              a: 'Not at first. Submit to the free ones, tag the links, and wait a month or two. If one directory clearly sends visitors who sign up, a paid upgrade there is a reasonable test. Paying for placement on a directory that has never sent you anyone rarely changes that.',
+            },
+            {
               q: 'Something in the list is wrong. How do I report it?',
-              a: 'Email support@freesurf.tools with the directory name and what changed (pricing, link type, or that it has shut down), and we will fix it.',
+              a: 'Open an issue or pull request on the public GitHub repository (github.com/planting-moon/awesome-backlink-lists), or email support@freesurf.tools with the directory name and what changed: pricing, link type, or that it has shut down.',
             },
           ]}
         />

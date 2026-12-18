@@ -18,6 +18,8 @@ export interface ListRow {
 
 interface Props {
   rows: ListRow[];
+  /** File name for downloads, without extension. */
+  exportName: string;
   /** Show the follow-type column and filter. */
   showLink?: boolean;
   /** Label for the tags column, e.g. "Niche" or "Also listed as". */
@@ -58,7 +60,18 @@ export function StatCards({ rows, noun }: { rows: ListRow[]; noun: string }) {
   );
 }
 
-export default function ListTable({ rows, showLink, tagsLabel }: Props) {
+function download(name: string, body: string, type: string) {
+  const url = URL.createObjectURL(new Blob([body], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const csvCell = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+export default function ListTable({ rows, exportName, showLink, tagsLabel }: Props) {
   const [q, setQ] = useState('');
   const [freeOnly, setFreeOnly] = useState(false);
   const [dofollowOnly, setDofollowOnly] = useState(false);
@@ -103,6 +116,25 @@ export default function ListTable({ rows, showLink, tagsLabel }: Props) {
   const last = Math.min(page * PAGE_SIZE, matches.length);
 
   const control = 'rounded-lg border border-gray-300 px-3 py-2 text-sm';
+
+  const exportRows = () =>
+    matches.map((r) => ({
+      name: r.name,
+      url: r.url,
+      domainRating: r.dr,
+      cost: r.cost,
+      ...(showLink ? { link: r.link } : {}),
+      ...(tagsLabel ? { [tagsLabel]: (r.tags || []).join('; ') } : {}),
+      sources: r.sources.join('; '),
+    }));
+  const downloadCsv = () => {
+    const data = exportRows();
+    const head = Object.keys(data[0] || { name: '' });
+    const lines = [head.map(csvCell).join(','), ...data.map((d) => head.map((k) => csvCell((d as Record<string, unknown>)[k])).join(','))];
+    download(`${exportName}.csv`, lines.join('\n'), 'text/csv;charset=utf-8');
+  };
+  const downloadJson = () =>
+    download(`${exportName}.json`, JSON.stringify({ source: `https://free.surf/directories`, exportedAt: new Date().toISOString(), rows: exportRows() }, null, 2), 'application/json');
   const pager = (
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
       <span className="text-gray-600">
@@ -170,6 +202,10 @@ export default function ListTable({ rows, showLink, tagsLabel }: Props) {
             <input type="checkbox" checked={dofollowOnly} onChange={(e) => setDofollowOnly(e.target.checked)} /> Dofollow only
           </label>
         )}
+        <span className="flex gap-2 sm:ml-auto">
+          <button type="button" onClick={downloadCsv} disabled={!matches.length} className={`${control} hover:bg-gray-50 disabled:opacity-40`}>Download CSV</button>
+          <button type="button" onClick={downloadJson} disabled={!matches.length} className={`${control} hover:bg-gray-50 disabled:opacity-40`}>Download JSON</button>
+        </span>
       </div>
       {pager}
       <div className="my-3 overflow-x-auto rounded-xl border border-gray-200">

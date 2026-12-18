@@ -8,6 +8,13 @@ import Footer from '../Layout/Footer';
 // dropdowns, like the other sections), the main FreeSurf
 // footer. Data lives in web/content/directories/ (scripts/content/sync-directories.mjs).
 
+export const CONTRIBUTE_URL = 'https://github.com/planting-moon/awesome-backlink-lists';
+
+/** "Last updated" line shown under each list's heading. */
+export function Updated({ date }: { date: string }) {
+  return <p className="mt-2 text-sm text-gray-500">Last updated {date}</p>;
+}
+
 export const DIRECTORY_LISTS = [
   { href: '/directories/saas', label: 'SaaS directories', blurb: 'Sites that list software products' },
   { href: '/directories/ai', label: 'AI directories', blurb: 'Where people look for AI tools' },

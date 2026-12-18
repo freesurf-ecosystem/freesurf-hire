@@ -1,5 +1,5 @@
 import { GetServerSideProps } from 'next';
-import DirectoriesLayout from '../../src/components/DirectoriesSection/DirectoriesLayout';
+import DirectoriesLayout, { CONTRIBUTE_URL, Updated } from '../../src/components/DirectoriesSection/DirectoriesLayout';
 import ListTable, { ListRow, SourcesTable, StatCards } from '../../src/components/DirectoriesSection/ListTable';
 import Faq from '../../src/components/DirectoriesSection/Faq';
 import { directoriesOfType, DIRECTORIES_UPDATED, formatUpdated } from '../../src/lib/directories';
@@ -21,6 +21,7 @@ export default function SaasDirectoriesPage({ rows, updated }: Props) {
       path="/directories/saas"
     >
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">SaaS directories</h1>
+      <Updated date={formatUpdated(updated)} />
       <div className={prose}>
         <p>
           {rows.length} places that list software products, from big launch platforms to small niche catalogues. {free} of
@@ -37,7 +38,7 @@ export default function SaasDirectoriesPage({ rows, updated }: Props) {
         <StatCards rows={rows} noun="Directories" />
       </div>
       <div className="mt-8">
-        <ListTable rows={rows} showLink tagsLabel="Also listed as" />
+        <ListTable rows={rows} exportName="saas-directories" showLink tagsLabel="Also listed as" />
       </div>
 
       <h2 id="sources" className={h2}>Where this list comes from</h2>
@@ -54,7 +55,9 @@ export default function SaasDirectoriesPage({ rows, updated }: Props) {
       </div>
       <p className="mt-4 max-w-3xl text-sm text-gray-500">
         Domain ratings and link types come from those lists and can drift as sites change. A dash means we don&apos;t
-        know yet. Data last updated {formatUpdated(updated)}.
+        know yet. Found a dead site or a better one?{' '}
+        <a href={CONTRIBUTE_URL} className="underline underline-offset-2">Suggest a change on GitHub</a>, where the
+        combined list is maintained in the open.
       </p>
 
       <h2 className={h2}>Reading the table</h2>
@@ -121,7 +124,7 @@ export default function SaasDirectoriesPage({ rows, updated }: Props) {
             },
             {
               q: 'Can I suggest a directory or report a dead one?',
-              a: 'Yes. Email support@freesurf.tools with the site and what is wrong, and we will update the list. Corrections to cost or link type are especially welcome, since those change most often.',
+              a: 'Yes. Open an issue or pull request on the public GitHub repository linked above the questions (github.com/planting-moon/awesome-backlink-lists), or email support@freesurf.tools. Corrections to cost or link type are especially welcome, since those change most often.',
             },
           ]}
         />
