@@ -13,7 +13,7 @@ export default function DirectoriesIndexPage({ counts }: Props) {
   return (
     <DirectoriesLayout
       title="Free Directory and Backlink Lists for Launching a Product | FreeSurf"
-      description="Free lists of SaaS directories, AI tool directories and guest post sites, sorted by domain rating, for getting a new product listed and linked."
+      description="Free lists of SaaS directories, AI tool directories and guest post sites, sorted by domain rating, for getting a new product listed and linked. No sign-up needed."
       path="/directories"
     >
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Directories</h1>

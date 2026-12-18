@@ -13,8 +13,8 @@ export default function GuestPostSitesPage({ rows, updated }: Props) {
   const sourceCount = new Set(rows.flatMap((r) => r.sources)).size;
   return (
     <DirectoriesLayout
-      title={`Free Guest Post Sites: ${rows.length} Blogs That Accept Guest Posts | FreeSurf`}
-      description={`${rows.length} blogs and publications that accept guest posts, filterable by niche, sorted by domain rating, with the public lists each one came from.`}
+      title={`Free Guest Post Sites List: ${rows.length} Blogs That Accept Guest Posts | FreeSurf`}
+      description={`A free list of ${rows.length} blogs and publications that accept guest posts, filterable by niche and sorted by domain rating. No sign-up needed.`}
       path="/directories/guest-posts"
     >
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Guest post sites</h1>

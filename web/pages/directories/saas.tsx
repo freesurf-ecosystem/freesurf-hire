@@ -16,8 +16,8 @@ export default function SaasDirectoriesPage({ rows, updated }: Props) {
   const sourceCount = new Set(rows.flatMap((r) => r.sources)).size;
   return (
     <DirectoriesLayout
-      title={`Free SaaS Directories: ${rows.length} Sites to Submit Your Product | FreeSurf`}
-      description={`A list of ${rows.length} SaaS directories and launch sites, sorted by domain rating, with which ones are free to submit to and which give a dofollow link.`}
+      title={`Free SaaS Directory List: ${rows.length} Sites to Submit Your Product | FreeSurf`}
+      description={`A free list of ${rows.length} SaaS directories and launch sites, sorted by domain rating, showing which are free to submit to and which give a dofollow link. No sign-up needed.`}
       path="/directories/saas"
     >
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">SaaS directories</h1>

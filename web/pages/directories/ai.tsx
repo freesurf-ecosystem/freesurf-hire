@@ -14,8 +14,8 @@ export default function AiDirectoriesPage({ rows, updated }: Props) {
   const alsoSaas = rows.filter((r) => r.tags?.includes('SaaS Directory')).length;
   return (
     <DirectoriesLayout
-      title={`AI Directories: ${rows.length} Sites to List Your AI Tool | FreeSurf`}
-      description={`${rows.length} AI tool directories sorted by domain rating, with submission cost, link type and the public lists each one came from.`}
+      title={`Free AI Directory List: ${rows.length} Sites to List Your AI Tool | FreeSurf`}
+      description={`A free list of ${rows.length} AI tool directories, sorted by domain rating, with submission cost, link type and the public lists each one came from. No sign-up needed.`}
       path="/directories/ai"
     >
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">AI directories</h1>
