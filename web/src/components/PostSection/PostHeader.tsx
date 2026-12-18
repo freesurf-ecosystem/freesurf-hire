@@ -22,7 +22,8 @@ const LINKS = [
   { label: 'Resources', href: '/post/resources' },
 ];
 
-export default function PostHeader() {
+/** signInHref: the landing page passes the app's sign-in; other Post pages keep visitors on /post. */
+export default function PostHeader({ signInHref = '/post' }: { signInHref?: string }) {
   const [productsOpen, setProductsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -86,7 +87,7 @@ export default function PostHeader() {
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} className={link}>{l.label}</a>
           ))}
-          <a href="/post" className={`${cta} text-center`}>Sign in / Sign up</a>
+          <a href={signInHref} className={`${cta} text-center`}>Sign in / Sign up</a>
         </nav>
       </div>
     </header>
