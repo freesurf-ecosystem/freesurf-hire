@@ -21,6 +21,7 @@ const COLUMNS = [
       { label: 'Link-in-bio', href: '/links' },
       { label: 'Meeting Transcriber', href: '/transcriber' },
       { label: 'Natural Voice Reader', href: '/reader' },
+      { label: 'Directories', href: '/directories' },
     ],
   },
   {

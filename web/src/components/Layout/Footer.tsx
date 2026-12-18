@@ -117,6 +117,11 @@ export default function Footer({ navigate }: FooterProps) {
                   </li>
                 )
               )}
+              <li>
+                <a href="/directories" className="hover:text-white transition-colors">
+                  Directories
+                </a>
+              </li>
             </ul>
           </div>
         </div>

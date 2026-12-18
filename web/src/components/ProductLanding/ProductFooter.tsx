@@ -11,6 +11,7 @@ const TOOLS = [
   { name: 'Link-in-bio', href: '/links' },
   { name: 'Meeting Transcriber', href: '/transcriber' },
   { name: 'Natural Voice Reader', href: '/reader' },
+  { name: 'Directories', href: '/directories' },
 ];
 
 interface ProductFooterProps {
