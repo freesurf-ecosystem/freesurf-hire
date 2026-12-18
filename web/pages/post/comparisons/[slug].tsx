@@ -1,5 +1,5 @@
 import { GetServerSideProps } from 'next';
-import PostArticlePage from '../../../src/components/PostArticles/PostArticlePage';
+import PostArticlePage from '../../../src/components/PostSection/PostArticlePage';
 import { getComparison, PostArticle } from '../../../src/lib/postArticles';
 
 // free.surf/post/comparisons/<slug>: one per file in web/content/post/comparisons/.

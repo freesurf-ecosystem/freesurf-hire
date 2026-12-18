@@ -1,12 +1,12 @@
 import React from 'react';
 import Head from 'next/head';
-import ProductHeader from '../ProductLanding/ProductHeader';
-import ProductFooter from '../ProductLanding/ProductFooter';
+import PostHeader from './PostHeader';
+import PostFooter from './PostFooter';
 import type { PostArticleMeta } from '../../lib/postArticles';
 
-// Frame for the free.surf/post reading pages (resources hub and articles).
-// Only the site chrome is shared; each article's body is its own HTML file in
-// web/content/post/.
+// Frame for the free.surf/post reading pages (resources hub and articles), in
+// the Post section's own header and footer. Each article's body is its own HTML
+// file in web/content/post/.
 
 const BASE = 'https://free.surf';
 
@@ -63,13 +63,7 @@ export default function PostArticlePage({ meta, body, path, isHub }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       </Head>
       <div className="fs-article-page">
-        <ProductHeader
-          brand="FreeSurf Post"
-          path="/post"
-          logo="/brand/post.svg"
-          links={[{ label: 'Resources', href: '/post/resources' }]}
-          cta={{ label: 'Sign in / Sign up', href: 'https://post.free.surf/#auth' }}
-        />
+        <PostHeader />
         <main className="px-4 pb-16 pt-6 sm:px-6">
           <div className="mx-auto max-w-[760px]">
             <nav className="fs-crumbs" aria-label="Breadcrumb">
@@ -79,22 +73,7 @@ export default function PostArticlePage({ meta, body, path, isHub }: Props) {
             <article className="fs-article" dangerouslySetInnerHTML={{ __html: body }} />
           </div>
         </main>
-        <ProductFooter
-          brand="FreeSurf Post"
-          path="/post"
-          logo="/brand/post.svg"
-          tagline="FreeSurf Post is a free social media scheduler. FreeSurf is an ecosystem of tools supporting a free, open-source contractor network connecting clients and contractors directly. No middleman fees, no subscriptions necessary."
-          columns={[
-            {
-              heading: 'Resources',
-              links: [
-                { label: 'Comparisons and guides', href: '/post/resources' },
-                { label: 'API reference (llms.txt)', href: '/post/llms.txt' },
-                { label: 'GitHub', href: 'https://github.com/freesurf-ecosystem/freesurf-post' },
-              ],
-            },
-          ]}
-        />
+        <PostFooter />
       </div>
       <style jsx global>{`
         .fs-article-page {

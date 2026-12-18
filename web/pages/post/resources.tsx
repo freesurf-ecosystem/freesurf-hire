@@ -1,5 +1,5 @@
 import { GetServerSideProps } from 'next';
-import PostArticlePage from '../../src/components/PostArticles/PostArticlePage';
+import PostArticlePage from '../../src/components/PostSection/PostArticlePage';
 import { getResourcesHub, PostArticle } from '../../src/lib/postArticles';
 
 // free.surf/post/resources: the hub for Post's comparisons and guides.
