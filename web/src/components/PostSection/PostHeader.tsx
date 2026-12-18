@@ -4,6 +4,8 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 // The free.surf/post section's own header: a copy of the header on the Post
 // landing page (freesurf-post dashboard/landing/index.html). Each app section
 // keeps its own header and footer, so changes here don't touch the other apps.
+// "Sign in / Sign up" goes to the free.surf/post landing page (not the app) to keep
+// visitors on the main domain until they're ready to sign up there.
 
 const PRODUCTS = [
   { name: 'Hiring Network', href: '/', blurb: 'Find contractors and freelancers, commission-free' },
@@ -84,7 +86,7 @@ export default function PostHeader() {
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} className={link}>{l.label}</a>
           ))}
-          <a href="https://post.free.surf/#auth" className={`${cta} text-center`}>Sign in / Sign up</a>
+          <a href="/post" className={`${cta} text-center`}>Sign in / Sign up</a>
         </nav>
       </div>
     </header>

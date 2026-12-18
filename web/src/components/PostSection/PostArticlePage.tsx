@@ -2,7 +2,7 @@ import React from 'react';
 import Head from 'next/head';
 import PostHeader from './PostHeader';
 import PostFooter from './PostFooter';
-import type { PostArticleMeta } from '../../lib/postArticles';
+import { pageMeta, type PostArticleMeta } from '../../lib/postArticles';
 
 // Frame for the free.surf/post reading pages (resources hub and articles), in
 // the Post section's own header and footer. Each article's body is its own HTML
@@ -20,11 +20,12 @@ interface Props {
 
 export default function PostArticlePage({ meta, body, path, isHub }: Props) {
   const url = `${BASE}${path}`;
+  const { title, description } = pageMeta(meta);
   const crumbs = [
     { name: 'FreeSurf', item: `${BASE}/` },
     { name: 'Post', item: `${BASE}/post` },
     { name: 'Resources', item: `${BASE}/post/resources` },
-    ...(isHub ? [] : [{ name: meta.title, item: url }]),
+    ...(isHub ? [] : [{ name: title, item: url }]),
   ];
   const ld: object[] = [
     {
@@ -37,8 +38,8 @@ export default function PostArticlePage({ meta, body, path, isHub }: Props) {
     ld.push({
       '@context': 'https://schema.org',
       '@type': 'Article',
-      headline: meta.title,
-      description: meta.description,
+      headline: title,
+      description,
       datePublished: meta.published,
       dateModified: meta.updated || meta.published,
       author: { '@type': 'Organization', name: 'FreeSurf', url: `${BASE}/` },
@@ -50,11 +51,11 @@ export default function PostArticlePage({ meta, body, path, isHub }: Props) {
   return (
     <>
       <Head>
-        <title>{`${meta.title} | FreeSurf Post`}</title>
-        <meta name="description" content={meta.description} />
+        <title>{`${title} | FreeSurf Post`}</title>
+        <meta name="description" content={description} />
         <link rel="canonical" key="canonical" href={url} />
-        <meta property="og:title" content={meta.title} />
-        <meta property="og:description" content={meta.description} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
         <meta property="og:type" content={isHub ? 'website' : 'article'} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -10,10 +10,26 @@
 import { comparisons, resources } from '../data/postContent.generated';
 
 export interface PostArticleMeta {
-  title: string;
-  description: string;
+  /** Comparison articles: the competitor's name. Title and description are built from it. */
+  competitor?: string;
+  /** Other pages (the hub): written out. */
+  title?: string;
+  description?: string;
   published?: string;
   updated?: string;
+}
+
+/** Meta title (without the " | FreeSurf Post" suffix) and description. Comparison
+ *  pages use one fixed pattern so search engines and LLMs can tell what each is. */
+export function pageMeta(meta: PostArticleMeta): { title: string; description: string } {
+  const c = meta.competitor;
+  if (c) {
+    return {
+      title: `Free Alternative to ${c}`,
+      description: `Looking for a free alternative to ${c}? ${c}'s current pricing and plans compared with FreeSurf Post, a free, open-source social media scheduler, including what ${c} still does better.`,
+    };
+  }
+  return { title: meta.title || 'FreeSurf Post', description: meta.description || '' };
 }
 
 export interface PostArticle {
