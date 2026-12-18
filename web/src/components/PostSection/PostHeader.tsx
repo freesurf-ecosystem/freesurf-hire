@@ -1,20 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { PRODUCTS } from '../../config/products';
 
 // The free.surf/post section's own header: a copy of the header on the Post
 // landing page (freesurf-post dashboard/landing/index.html). Each app section
 // keeps its own header and footer, so changes here don't touch the other apps.
 // "Sign in / Sign up" goes to the free.surf/post landing page (not the app) to keep
 // visitors on the main domain until they're ready to sign up there.
-
-const PRODUCTS = [
-  { name: 'Hiring Network', href: '/', blurb: 'Find contractors and freelancers, commission-free' },
-  { name: 'Post', href: '/post', blurb: 'Schedule posts to every social network' },
-  { name: 'Invoices', href: '/invoices', blurb: 'Create and send invoices' },
-  { name: 'Link-in-bio', href: '/links', blurb: 'One page for all your links' },
-  { name: 'Transcriber', href: '/transcriber', blurb: 'Turn audio into text' },
-  { name: 'Reader', href: '/reader', blurb: 'Listen to any text read aloud' },
-];
 
 const LINKS = [
   { label: 'Features', href: '/post#features' },

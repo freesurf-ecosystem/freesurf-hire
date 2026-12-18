@@ -1,15 +1,61 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { PRODUCTS } from '../../config/products';
 import Footer from '../Layout/Footer';
 
-// The free.surf/directories section: its own light header, the main FreeSurf
+// The free.surf/directories section: its own header (Products and Directories
+// dropdowns, like the other sections), the main FreeSurf
 // footer. Data lives in web/content/directories/ (scripts/content/sync-directories.mjs).
 
 export const DIRECTORY_LISTS = [
-  { href: '/directories/saas', label: 'SaaS directories' },
-  { href: '/directories/ai', label: 'AI directories' },
-  { href: '/directories/guest-posts', label: 'Guest post sites' },
+  { href: '/directories/saas', label: 'SaaS directories', blurb: 'Sites that list software products' },
+  { href: '/directories/ai', label: 'AI directories', blurb: 'Where people look for AI tools' },
+  { href: '/directories/guest-posts', label: 'Guest post sites', blurb: 'Blogs that accept guest posts' },
 ];
+
+type MenuItem = { href: string; title: string; blurb: string };
+
+/** A nav item with a chevron that opens a panel of links (Products, Directories). */
+function NavDropdown({ label, items, current }: { label: string; items: MenuItem[]; current: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const close = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, []);
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        className="inline-flex items-center gap-1 text-[15px] font-medium text-gray-600 hover:text-gray-900"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {label}
+        <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="z-50 mt-2 grid gap-0.5 rounded-xl border border-gray-200 bg-white p-2 shadow-xl md:absolute md:right-0 md:w-72">
+          {items.map((i) => (
+            <a
+              key={i.href}
+              href={i.href}
+              aria-current={i.href === current ? 'page' : undefined}
+              className={`block rounded-lg px-3 py-2 hover:bg-gray-100 ${i.href === current ? 'bg-gray-100' : ''}`}
+            >
+              <span className="block text-sm font-semibold text-gray-900">{i.title}</span>
+              <span className="block text-xs text-gray-500">{i.blurb}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 interface Props {
   title: string;
@@ -21,6 +67,7 @@ interface Props {
 
 export default function DirectoriesLayout({ title, description, path, children, jsonLd }: Props) {
   const url = `https://free.surf${path}`;
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <>
       <Head>
@@ -40,18 +87,29 @@ export default function DirectoriesLayout({ title, description, path, children, 
               <img src="/logo-black.svg" alt="" className="h-7 w-7 object-contain" />
               FreeSurf Directories
             </a>
-            <nav className="flex flex-wrap items-center gap-5 text-[15px] font-medium text-gray-600">
-              {DIRECTORY_LISTS.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  aria-current={l.href === path ? 'page' : undefined}
-                  className={l.href === path ? 'text-gray-900 underline underline-offset-4' : 'hover:text-gray-900'}
-                >
-                  {l.label}
-                </a>
-              ))}
-              <a href="/" className="hover:text-gray-900">Hiring Network</a>
+            <button
+              type="button"
+              className="p-2 text-gray-700 md:hidden"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+            <nav className={`${menuOpen ? 'flex' : 'hidden'} w-full flex-col gap-4 md:flex md:w-auto md:flex-row md:items-center md:gap-8`}>
+              <NavDropdown
+                label="Products"
+                current={path}
+                items={PRODUCTS.map((p) => ({ href: p.href, title: p.name, blurb: p.blurb }))}
+              />
+              <NavDropdown
+                label="Directories"
+                current={path}
+                items={[
+                  { href: '/directories', title: 'All lists', blurb: 'Every free list in one place' },
+                  ...DIRECTORY_LISTS.map((l) => ({ href: l.href, title: l.label, blurb: l.blurb })),
+                ]}
+              />
             </nav>
           </div>
         </header>
