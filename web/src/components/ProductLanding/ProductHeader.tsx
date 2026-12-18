@@ -20,9 +20,16 @@ interface ProductHeaderProps {
   path: string;
   logo?: string;
   cta?: { label: string; href: string };
+  /** Links after Products ▾. Defaults to the landing-page anchors. */
+  links?: { label: string; href: string }[];
 }
 
-export default function ProductHeader({ brand, path, logo, cta }: ProductHeaderProps) {
+const DEFAULT_LINKS = [
+  { label: 'Features', href: '#features' },
+  { label: 'FAQ', href: '#faq' },
+];
+
+export default function ProductHeader({ brand, path, logo, cta, links = DEFAULT_LINKS }: ProductHeaderProps) {
   const [productsOpen, setProductsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -84,8 +91,9 @@ export default function ProductHeader({ brand, path, logo, cta }: ProductHeaderP
               </div>
             )}
           </div>
-          <a href="#features" className={link}>Features</a>
-          <a href="#faq" className={link}>FAQ</a>
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className={link}>{l.label}</a>
+          ))}
           {cta && (
             <a href={cta.href} className="fs-btn-primary rounded-[14px] px-4 py-2 text-sm font-semibold md:hidden">
               {cta.label}

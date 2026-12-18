@@ -19,7 +19,13 @@
     {
       "pattern": "free.surf/*",
       "zone_name": "free.surf"
-    }
+    },
+    // Post's reading pages live in this repo (pages/post/, content/post/,
+    // public/post/llms.txt). These beat the Post worker's free.surf/post* route,
+    // which keeps only the free.surf/post landing page, because they're more specific.
+    { "pattern": "free.surf/post/resources*", "zone_name": "free.surf" },
+    { "pattern": "free.surf/post/comparisons*", "zone_name": "free.surf" },
+    { "pattern": "free.surf/post/llms.txt", "zone_name": "free.surf" }
   ],
   "services": [
     {

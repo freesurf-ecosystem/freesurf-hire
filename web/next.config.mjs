@@ -203,7 +203,9 @@ const nextConfig = {
     optimizePackageImports: ['lucide-react', '@supabase/supabase-js'],
   },
   async redirects() {
-    return [...legalPathRedirects, ...legacyPathRedirects, ...resourceSlugRedirects].map(([source, destination]) => ({
+    // No comparisons index: the Post resources hub lists them.
+    const postRedirects = [['/post/comparisons', '/post/resources']];
+    return [...legalPathRedirects, ...legacyPathRedirects, ...resourceSlugRedirects, ...postRedirects].map(([source, destination]) => ({
       source,
       destination,
       permanent: true,

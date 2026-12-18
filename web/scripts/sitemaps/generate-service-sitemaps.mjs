@@ -79,11 +79,11 @@ const entries = [
   // Tool pages (each served by its own worker or page under free.surf).
   ...['post', 'invoices', 'links', 'transcriber', 'reader', 'calories'].map((t) => (
     { loc: `${BASE}/${t}`, changefreq: 'weekly', priority: '0.9' })),
-  // Post articles (served by the Post worker from freesurf-post/articles/).
-  // Add each new article here when it's published.
-  { loc: `${BASE}/post/resources/`, changefreq: 'weekly', priority: '0.6' },
-  ...['free-buffer-alternative', 'free-hootsuite-alternative', 'free-later-alternative'].map((s) => (
-    { loc: `${BASE}/post/comparisons/${s}/`, changefreq: 'monthly', priority: '0.6' })),
+  // Post reading pages (web/pages/post/, one comparison per file in web/content/post/comparisons/).
+  { loc: `${BASE}/post/resources`, changefreq: 'weekly', priority: '0.6' },
+  ...fs.readdirSync(path.join(WEB, 'content', 'post', 'comparisons'))
+    .filter((n) => n.endsWith('.html'))
+    .map((n) => ({ loc: `${BASE}/post/comparisons/${n.replace(/\.html$/, '')}`, changefreq: 'monthly', priority: '0.6' })),
   { loc: `${BASE}/join-as-contractor`, changefreq: 'weekly', priority: '0.9' },
   { loc: `${BASE}/resources`, changefreq: 'weekly', priority: '0.7' },
   { loc: `${BASE}/support`, changefreq: 'monthly', priority: '0.4' },
