@@ -81,7 +81,7 @@ const entries = [
     { loc: `${BASE}/${t}`, changefreq: 'weekly', priority: '0.9' })),
   // Post articles (served by the Post worker from freesurf-post/articles/).
   // Add each new article here when it's published.
-  { loc: `${BASE}/post/comparisons/`, changefreq: 'weekly', priority: '0.6' },
+  { loc: `${BASE}/post/resources/`, changefreq: 'weekly', priority: '0.6' },
   ...['free-buffer-alternative', 'free-hootsuite-alternative', 'free-later-alternative'].map((s) => (
     { loc: `${BASE}/post/comparisons/${s}/`, changefreq: 'monthly', priority: '0.6' })),
   { loc: `${BASE}/join-as-contractor`, changefreq: 'weekly', priority: '0.9' },
