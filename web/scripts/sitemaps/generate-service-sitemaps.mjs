@@ -53,10 +53,13 @@ const remoteServices = skills.filter((s) => s.scope === 'remote');
 
 const today = new Date().toISOString().split('T')[0];
 
-function urlEntry(loc, changefreq, priority) {
+// alternates: [{ lang, href }] for pages that exist in more than one language
+// (hreflang, the same scheme as Vaultaire: English unprefixed, others under /<lang>/).
+function urlEntry(loc, changefreq, priority, alternates = []) {
   return (
     '  <url>\n' +
     `    <loc>${loc}</loc>\n` +
+    alternates.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}"/>\n`).join('') +
     `    <lastmod>${today}</lastmod>\n` +
     `    <changefreq>${changefreq}</changefreq>\n` +
     `    <priority>${priority}</priority>\n` +
@@ -66,19 +69,28 @@ function urlEntry(loc, changefreq, priority) {
 
 function writeUrlset(file, entries, outDir = OUT) {
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-  xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
-  for (const e of entries) xml += urlEntry(e.loc, e.changefreq, e.priority);
+  xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+  for (const e of entries) xml += urlEntry(e.loc, e.changefreq, e.priority, e.alternates);
   xml += '</urlset>\n';
   fs.writeFileSync(path.join(outDir, file), xml);
   return entries.length;
 }
 
+const POST_ALTERNATES = [
+  { lang: 'en', href: `${BASE}/post` },
+  { lang: 'es', href: `${BASE}/es/post` },
+  { lang: 'x-default', href: `${BASE}/post` },
+].filter((a, i, all) => a.lang !== 'x-default' || i === all.length - 1);
+const POST_PAGES = POST_ALTERNATES.filter((a) => a.lang !== 'x-default');
+
 // ── Static + legal pages ───────────────────────────────────────────────────────
 const entries = [
   { loc: `${BASE}/`, changefreq: 'weekly', priority: '1.0' },
   // Tool pages (each served by its own worker or page under free.surf).
-  ...['post', 'invoices', 'links', 'transcriber', 'reader', 'calories'].map((t) => (
+  ...['invoices', 'links', 'transcriber', 'reader', 'calories'].map((t) => (
     { loc: `${BASE}/${t}`, changefreq: 'weekly', priority: '0.9' })),
+  // Post landing in each language (src/components/PostSection/i18n.ts); each lists all versions.
+  ...POST_PAGES.map((a) => ({ loc: a.href, changefreq: 'weekly', priority: '0.9', alternates: POST_ALTERNATES })),
   // Post reading pages (web/pages/post/, one comparison per file in web/content/post/comparisons/).
   { loc: `${BASE}/post/resources`, changefreq: 'weekly', priority: '0.6' },
   ...fs.readdirSync(path.join(WEB, 'content', 'post', 'comparisons'))

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { PRODUCTS } from '../../config/products';
+import { POST_TEXT, PostLang, postHome } from './i18n';
 
 // The free.surf/post section's own header: a copy of the header on the Post
 // landing page (freesurf-post dashboard/landing/index.html). Each app section
@@ -8,14 +9,16 @@ import { PRODUCTS } from '../../config/products';
 // "Sign in / Sign up" goes to the free.surf/post landing page (not the app) to keep
 // visitors on the main domain until they're ready to sign up there.
 
-const LINKS = [
-  { label: 'Features', href: '/post#features' },
-  { label: 'Pricing', href: '/post#pricing' },
-  { label: 'Resources', href: '/post/resources' },
-];
-
 /** signInHref: the landing page passes the app's sign-in; other Post pages keep visitors on /post. */
-export default function PostHeader({ signInHref = '/post' }: { signInHref?: string }) {
+export default function PostHeader({ signInHref, lang = 'en' }: { signInHref?: string; lang?: PostLang }) {
+  const t = POST_TEXT[lang].header;
+  const home = postHome(lang);
+  const links = [
+    { label: t.features, href: `${home}#features` },
+    { label: t.pricing, href: `${home}#pricing` },
+    { label: t.resources, href: '/post/resources' },
+  ];
+  const products = PRODUCTS.map((p) => ({ ...p, ...t.productBlurbs[p.href], href: p.href === '/post' ? home : p.href }));
   const [productsOpen, setProductsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -34,7 +37,7 @@ export default function PostHeader({ signInHref = '/post' }: { signInHref?: stri
   return (
     <header>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-3 px-4 py-5 sm:px-6 sm:pl-8">
-        <a href="/post" className="flex items-center gap-2 text-lg font-bold text-[#1d1b18]" aria-label="FreeSurf Post">
+        <a href={home} className="flex items-center gap-2 text-lg font-bold text-[#1d1b18]" aria-label="FreeSurf Post">
           <img src="/brand/post.svg" alt="" className="h-7 w-7" />
           FreeSurf Post
         </a>
@@ -57,17 +60,17 @@ export default function PostHeader({ signInHref = '/post' }: { signInHref?: stri
               aria-expanded={productsOpen}
               onClick={() => setProductsOpen((v) => !v)}
             >
-              Products
+              {t.products}
               <ChevronDown className={`h-4 w-4 transition-transform ${productsOpen ? 'rotate-180' : ''}`} />
             </button>
             {productsOpen && (
               <div className="z-50 mt-2 grid gap-0.5 rounded-xl border border-gray-200 bg-white p-2 shadow-xl md:absolute md:left-1/2 md:w-72 md:-translate-x-1/2">
-                {PRODUCTS.map((p) => (
+                {products.map((p) => (
                   <a
                     key={p.href}
                     href={p.href}
-                    aria-current={p.href === '/post' ? 'page' : undefined}
-                    className={`block rounded-lg px-3 py-2 hover:bg-gray-100 ${p.href === '/post' ? 'bg-gray-100' : ''}`}
+                    aria-current={p.href === home ? 'page' : undefined}
+                    className={`block rounded-lg px-3 py-2 hover:bg-gray-100 ${p.href === home ? 'bg-gray-100' : ''}`}
                   >
                     <span className="block text-sm font-semibold text-gray-900">{p.name}</span>
                     <span className="block text-xs text-gray-500">{p.blurb}</span>
@@ -76,10 +79,10 @@ export default function PostHeader({ signInHref = '/post' }: { signInHref?: stri
               </div>
             )}
           </div>
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <a key={l.href} href={l.href} className={link}>{l.label}</a>
           ))}
-          <a href={signInHref} className={`${cta} text-center`}>Sign in / Sign up</a>
+          <a href={signInHref || home} className={`${cta} text-center`}>{t.signIn}</a>
         </nav>
       </div>
     </header>
