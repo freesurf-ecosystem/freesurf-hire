@@ -76,11 +76,16 @@ function writeUrlset(file, entries, outDir = OUT) {
   return entries.length;
 }
 
+// Keep in step with POST_LANGS in src/components/PostSection/i18n.ts: [hreflang, path prefix].
+const POST_TRANSLATIONS = [
+  ['es', 'es'], ['pt-BR', 'pt-br'], ['fr', 'fr'], ['de', 'de'], ['id', 'id'],
+  ['ja', 'ja'], ['it', 'it'], ['tr', 'tr'], ['ko', 'ko'], ['ar', 'ar'],
+];
 const POST_ALTERNATES = [
   { lang: 'en', href: `${BASE}/post` },
-  { lang: 'es', href: `${BASE}/es/post` },
+  ...POST_TRANSLATIONS.map(([lang, prefix]) => ({ lang, href: `${BASE}/${prefix}/post` })),
   { lang: 'x-default', href: `${BASE}/post` },
-].filter((a, i, all) => a.lang !== 'x-default' || i === all.length - 1);
+];
 const POST_PAGES = POST_ALTERNATES.filter((a) => a.lang !== 'x-default');
 
 // ── Static + legal pages ───────────────────────────────────────────────────────

@@ -3,10 +3,10 @@ import Head from 'next/head';
 import { BarChart3, Calendar, ChevronsRight, Github, Star, Users } from 'lucide-react';
 import PostHeader from './PostHeader';
 import PostFooter from './PostFooter';
-import { POST_LANGS, POST_TEXT, PostLang, postHome } from './i18n';
+import { POST_LANGS, POST_TEXT, PostLang, postLang } from './i18n';
 
 // FreeSurf Post's landing page, in each language: free.surf/post (English) and
-// free.surf/es/post. Moved here from freesurf-post (dashboard/landing/index.html)
+// free.surf/<lang>/post (see POST_LANGS). Moved here from freesurf-post (dashboard/landing/index.html)
 // so the Post repo is only the app and its API. The app is at post.free.surf.
 // Text lives in ./i18n.ts.
 
@@ -29,7 +29,8 @@ const FEATURE_META = [
 
 export default function PostLanding({ lang }: { lang: PostLang }) {
   const t = POST_TEXT[lang].landing;
-  const url = `${SITE}${postHome(lang)}`;
+  const info = postLang(lang);
+  const url = `${SITE}${info.path}`;
   const features = t.features.map((f, i) => ({ ...f, ...FEATURE_META[i] }));
   const structuredData = {
     '@context': 'https://schema.org',
@@ -38,7 +39,7 @@ export default function PostLanding({ lang }: { lang: PostLang }) {
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web, Android',
     url,
-    inLanguage: lang,
+    inLanguage: info.hreflang,
     description: t.description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     publisher: { '@type': 'Organization', name: 'FreeSurf', url: `${SITE}/` },
@@ -50,10 +51,10 @@ export default function PostLanding({ lang }: { lang: PostLang }) {
         <meta name="description" content={t.description} />
         <link rel="canonical" key="canonical" href={url} />
         {POST_LANGS.map((l) => (
-          <link key={`alt-${l.code}`} rel="alternate" hrefLang={l.code} href={`${SITE}${l.path}`} />
+          <link key={`alt-${l.code}`} rel="alternate" hrefLang={l.hreflang} href={`${SITE}${l.path}`} />
         ))}
         <link key="alt-default" rel="alternate" hrefLang="x-default" href={`${SITE}/post`} />
-        <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+        <meta property="og:locale" content={info.ogLocale} />
         <link rel="icon" type="image/svg+xml" href="/brand/post.svg" key="icon-svg" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="FreeSurf" />
@@ -65,7 +66,7 @@ export default function PostLanding({ lang }: { lang: PostLang }) {
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </Head>
-      <div className="fs-post" lang={lang}>
+      <div className="fs-post" lang={info.hreflang} dir={info.dir}>
         <PostHeader signInHref={APP_SIGN_IN} lang={lang} />
         <main className="px-4 pb-16 sm:px-6">
           <section className="py-12 lg:py-16">
@@ -176,6 +177,7 @@ export default function PostLanding({ lang }: { lang: PostLang }) {
         }
         .fs-post .fs-card { background: #fff; border: 1px solid rgba(29, 27, 24, 0.09); }
         .fs-post h1 { letter-spacing: -0.02em; }
+        .fs-post:lang(ja) h1, .fs-post:lang(ko) h1 { word-break: keep-all; overflow-wrap: anywhere; }
         .fs-post h1, .fs-post h3, .fs-post .fs-text { color: #1d1b18; }
         .fs-post .fs-secondary { color: #5f5647; }
         .fs-post .fs-muted { color: #8a8178; }

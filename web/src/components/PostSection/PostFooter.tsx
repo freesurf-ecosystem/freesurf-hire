@@ -72,13 +72,14 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
       </div>
       <div className="mx-auto mt-7 flex max-w-[1200px] flex-wrap justify-between gap-3 border-t border-gray-200 pt-4 text-xs text-gray-500">
         <span>&copy; {new Date().getFullYear()} FreeSurf Post. {t.builtFor}</span>
-        <nav aria-label={t.language} className="flex gap-3">
+        <nav aria-label={t.language} className="flex flex-wrap gap-x-3 gap-y-1">
           {POST_LANGS.map((l) => (
             <a
               key={l.code}
               href={l.path}
-              hrefLang={l.code}
-              lang={l.code}
+              hrefLang={l.hreflang}
+              lang={l.hreflang}
+              dir={l.dir}
               aria-current={l.code === lang ? 'true' : undefined}
               className={l.code === lang ? 'font-semibold text-gray-800' : 'hover:text-black'}
             >
