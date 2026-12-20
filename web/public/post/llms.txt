@@ -69,7 +69,7 @@ Two ways to authenticate:
 - [Delete a published post](#delete-a-published-post) - `POST /api/posts/delete`
 - [Metrics](#metrics) - `GET /api/metrics/:platform/:postId`
 - [Analytics](#analytics) - `GET /api/analytics/:platform`, `POST /api/analytics/refresh`, `POST /api/analytics/force`
-- [Media](#media) - `POST /api/media/upload`, `POST /api/media`, `POST /api/media/multipart/*` (large files)
+- [Media](#media) - `POST /api/media/upload`, `POST /api/media`, `POST /api/media/upload-url` (large files)
 - [Comments & replies](#comments--replies) - `POST /api/comments/import`, `GET /api/comments`, `POST /api/reply`
 - [Import post history](#import-post-history) - `POST /api/import`, `GET /api/imports`, `GET /api/imports/posts`
 - [Posts & accounts](#posts--accounts) - `GET /api/posts/recent`, `GET /api/post/:id`, `GET /api/profiles`, `POST /api/disconnect/:platform`, `POST /api/channel/:platform`
@@ -212,54 +212,49 @@ POST /api/analytics/refresh?limit=10&offset=0
 ## Media
 
 `POST /api/media/upload` - upload a local file (multipart, field `file`), returns `{ "uploadId": "..." }`.
-Single requests are capped at ~90 MB (Cloudflare's 100 MB request limit); use the chunked flow below for bigger files.
+Single requests are capped at ~90 MB (Cloudflare's 100 MB request limit); use the signed upload URL below for bigger files.
 `POST /api/media` - upload from a public URL: `{ "url": "https://example.com/photo.jpg" }` -> the upload object; use its `id`.
+  Only for files already hosted at a direct link (share-page links from Dropbox/Drive usually fail).
 
-### Large files (over 90 MB, up to 5 GB)
+### Large files (over 90 MB, up to 5 GB) - signed upload URL
 
-Upload in parts. Free, same API key, no size add-on needed.
+No chunking: the whole file goes in one PUT, straight to storage. Free, same API key.
 
-1. `POST /api/media/multipart/init` with `{ "fileName": "clip.mp4", "fileSize": <bytes> }`
-   (`mimeType` optional, inferred from the extension) -> `{ "uploadId", "path", "partSize", "teamId" }`.
-2. Read the file in `partSize` chunks (64 MiB). For each, `POST /api/media/multipart/part?uploadId=...&path=...&teamId=...&partNumber=N`
-   (N starts at 1) with the raw chunk bytes as the body -> `{ "partNumber", "etag" }`.
-3. `POST /api/media/multipart/complete` with `{ "uploadId", "path", "teamId", "parts": [{ "partNumber", "etag" }, ...] }`
-   -> the upload object; pass its `id` in `mediaUrls`.
+1. `POST /api/media/upload-url` with `{ "fileName": "clip.mp4", "fileSize": <bytes>, "team": "Personal" }`
+   (`team`/`teamId` optional, defaults to your active team; `mimeType` optional, inferred from the extension)
+   -> `{ "url", "path", "teamId", "method": "PUT", "contentType" }`.
+2. `PUT` the whole file to `url` with header `Content-Type: <contentType>`. curl: `curl -T clip.mp4 -H "Content-Type: video/mp4" "<url>"`.
+   The URL is single-use; don't send your API key to it.
+3. `POST /api/media/upload-url/finalize` with `{ "path", "teamId" }` (as returned by step 1) -> `{ "uploadId", ... }`.
 
-`POST /api/media/multipart/abort` with `{ "uploadId", "path", "teamId" }` cancels an unfinished upload.
-Pass `uploadId`, `path` and `teamId` back exactly as `init` returned them.
+Then use the `uploadId` in `mediaUrls` on `POST /api/post` or `POST /api/schedule`, same as a small upload.
+Upload to the same team you post to.
 
-Python helper that picks the right path for any size:
+Python helper (works for any size):
 
 ```python
 import os, requests
 API = "https://post.freesurf.tools"
 H = {"Authorization": "Bearer fsp_live_..."}
 
-def upload(path):
-    size = os.path.getsize(path)
-    if size <= 90 * 1024 * 1024:
-        with open(path, "rb") as f:
-            r = requests.post(f"{API}/api/media/upload", headers=H, files={"file": f})
-        r.raise_for_status()
-        return r.json()["uploadId"]
-    r = requests.post(f"{API}/api/media/multipart/init", headers=H,
-                      json={"fileName": os.path.basename(path), "fileSize": size})
+def upload(path, team=None):
+    """Upload any file up to 5 GB in one go. Returns the uploadId."""
+    body = {"fileName": os.path.basename(path), "fileSize": os.path.getsize(path)}
+    if team:
+        body["team"] = team
+    r = requests.post(f"{API}/api/media/upload-url", headers=H, json=body)
     r.raise_for_status()
-    init = r.json()
-    q = {k: init[k] for k in ("uploadId", "path", "teamId")}
-    parts, n = [], 1
+    up = r.json()
     with open(path, "rb") as f:
-        while chunk := f.read(init["partSize"]):
-            r = requests.post(f"{API}/api/media/multipart/part", headers=H,
-                              params={**q, "partNumber": n}, data=chunk)
-            r.raise_for_status()
-            parts.append(r.json())
-            n += 1
-    r = requests.post(f"{API}/api/media/multipart/complete", headers=H, json={**q, "parts": parts})
+        requests.put(up["url"], data=f, headers={"Content-Type": up["contentType"]}).raise_for_status()
+    r = requests.post(f"{API}/api/media/upload-url/finalize", headers=H,
+                      json={"path": up["path"], "teamId": up["teamId"]})
     r.raise_for_status()
-    return r.json()["id"]
+    return r.json()["uploadId"]
 ```
+
+Alternative: `/api/media/multipart/init|part|complete|abort` uploads in 64 MiB parts (what the web
+composer uses). Only needed if a single PUT isn't possible in your environment.
 
 Then pass the upload ids in `mediaUrls` on `POST /api/post`. `text` is the caption.
 Pass multiple ids for carousels (X, LinkedIn, Instagram). TikTok and YouTube require
@@ -392,7 +387,7 @@ Each successful X post is debited from your balance automatically.
 - **`{"error":"Unsupported file type"}` (400)** on upload - extension not supported
   (jpg/jpeg/png/gif/mp4/mov/pdf). Type is inferred from the filename.
 - **File too large / 413** on `POST /api/media/upload` - single uploads top out around
-  90 MB. Use the chunked `/api/media/multipart/*` flow (see Media), which takes up to 5 GB.
+  90 MB. Use the signed upload URL (`POST /api/media/upload-url`, see Media), which takes up to 5 GB in one PUT.
 - **X `Insufficient X credit`** - X is metered ($0.015 plain, $0.20 with a link);
   top up in the X fees tab.
 - **Comment create `Request Validation Error` (400)** - a required field is missing
