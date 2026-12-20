@@ -229,6 +229,7 @@ No chunking: the whole file goes in one PUT, straight to storage. Free, same API
 
 Then use the `uploadId` in `mediaUrls` on `POST /api/post` or `POST /api/schedule`, same as a small upload.
 Upload to the same team you post to.
+Platform limits still apply after upload: TikTok videos max 1 GB and 10 minutes; YouTube, Facebook and LinkedIn take larger files.
 
 Python helper (works for any size):
 
