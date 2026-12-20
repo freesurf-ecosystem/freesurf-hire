@@ -109,7 +109,7 @@ By team id:
 - `teamId` (required unless `team`): internal team id (from `GET /api/teams`).
 - `platforms` (required): array of platform keys (see [Platform keys](#platform-keys)).
 - `text` (required): post body.
-- `mediaUrls` (optional): Bundle upload ids (from `POST /api/media/upload` or `POST /api/media`).
+- `mediaUrls` (optional): upload ids from any upload route (see [Media](#media)).
 - `platformTargets` (optional): per-platform target, required for some platforms - `{"discord":"channelId","slack":"channelId","pinterest":"boardName","reddit":"r/example"}`.
 - `instagramImageFit` (optional): `"fit"` (default - adds padding) or `"crop"` (center-crops)
   so Instagram feed images outside 4:5-1.91:1 still publish. Applies to image posts only.
@@ -211,27 +211,11 @@ POST /api/analytics/refresh?limit=10&offset=0
 
 ## Media
 
-`POST /api/media/upload` - upload a local file (multipart, field `file`), returns `{ "uploadId": "..." }`.
-Single requests are capped at ~90 MB (Cloudflare's 100 MB request limit); use the signed upload URL below for bigger files.
-`POST /api/media` - upload from a public URL: `{ "url": "https://example.com/photo.jpg" }` -> the upload object; use its `id`.
-  Only for files already hosted at a direct link (share-page links from Dropbox/Drive usually fail).
+Upload a file, then pass the returned `uploadId` in `mediaUrls` on `POST /api/post` or
+`POST /api/schedule`. Every upload route returns `{ "uploadId": "..." }`. Upload to the same
+team you post to (`team` name or `teamId`; defaults to your active team).
 
-### Large files (over 90 MB, up to 5 GB) - signed upload URL
-
-No chunking: the whole file goes in one PUT, straight to storage. Free, same API key.
-
-1. `POST /api/media/upload-url` with `{ "fileName": "clip.mp4", "fileSize": <bytes>, "team": "Personal" }`
-   (`team`/`teamId` optional, defaults to your active team; `mimeType` optional, inferred from the extension)
-   -> `{ "url", "path", "teamId", "method": "PUT", "contentType" }`.
-2. `PUT` the whole file to `url` with header `Content-Type: <contentType>`. curl: `curl -T clip.mp4 -H "Content-Type: video/mp4" "<url>"`.
-   The URL is single-use; don't send your API key to it.
-3. `POST /api/media/upload-url/finalize` with `{ "path", "teamId" }` (as returned by step 1) -> `{ "uploadId", ... }`.
-
-Then use the `uploadId` in `mediaUrls` on `POST /api/post` or `POST /api/schedule`, same as a small upload.
-Upload to the same team you post to.
-Platform limits still apply after upload: TikTok videos max 1 GB and 10 minutes; YouTube, Facebook and LinkedIn take larger files.
-
-Python helper (works for any size):
+**Any size, up to 5 GB (recommended):** this helper works for every file, small or large:
 
 ```python
 import os, requests
@@ -239,7 +223,7 @@ API = "https://post.freesurf.tools"
 H = {"Authorization": "Bearer fsp_live_..."}
 
 def upload(path, team=None):
-    """Upload any file up to 5 GB in one go. Returns the uploadId."""
+    """Upload a file of any size (up to 5 GB). Returns the uploadId."""
     body = {"fileName": os.path.basename(path), "fileSize": os.path.getsize(path)}
     if team:
         body["team"] = team
@@ -252,14 +236,30 @@ def upload(path, team=None):
                       json={"path": up["path"], "teamId": up["teamId"]})
     r.raise_for_status()
     return r.json()["uploadId"]
+
+upload_id = upload("clip.mp4", team="Personal")
 ```
 
-Alternative: `/api/media/multipart/init|part|complete|abort` uploads in 64 MiB parts (what the web
-composer uses). Only needed if a single PUT isn't possible in your environment.
+Without the helper, it's 3 calls:
+1. `POST /api/media/upload-url` `{ "fileName": "clip.mp4", "fileSize": <bytes>, "team": "Personal" }`
+   -> `{ "url", "path", "teamId", "contentType" }`
+2. `PUT` the whole file to `url`: `curl -T clip.mp4 -H "Content-Type: video/mp4" "<url>"`
+   (no API key on this request; the URL is single-use)
+3. `POST /api/media/upload-url/finalize` `{ "path", "teamId" }` -> `{ "uploadId" }`
 
-Then pass the upload ids in `mediaUrls` on `POST /api/post`. `text` is the caption.
-Pass multiple ids for carousels (X, LinkedIn, Instagram). TikTok and YouTube require
-a single video. Supported types: jpg / jpeg / png / gif / mp4 / mov / pdf.
+**Quick upload, files under 90 MB:** one call.
+
+```bash
+curl -X POST https://post.freesurf.tools/api/media/upload \
+  -H "Authorization: Bearer fsp_live_..." \
+  -F "file=@clip.mp4" -F "team=Personal"
+```
+
+**Already online:** `POST /api/media` `{ "url": "https://example.com/clip.mp4", "team": "Personal" }`.
+Needs a direct link to the file (Dropbox/Drive share pages usually fail).
+
+Supported types: jpg, jpeg, png, gif, mp4, mov, pdf. Pass several ids for carousels (X, LinkedIn,
+Instagram); TikTok and YouTube take one video. TikTok videos max 1 GB and 10 minutes.
 
 ## Comments & replies
 
@@ -388,7 +388,7 @@ Each successful X post is debited from your balance automatically.
 - **`{"error":"Unsupported file type"}` (400)** on upload - extension not supported
   (jpg/jpeg/png/gif/mp4/mov/pdf). Type is inferred from the filename.
 - **File too large / 413** on `POST /api/media/upload` - single uploads top out around
-  90 MB. Use the signed upload URL (`POST /api/media/upload-url`, see Media), which takes up to 5 GB in one PUT.
+  90 MB. Use the `upload()` helper or `POST /api/media/upload-url` (see Media), up to 5 GB.
 - **X `Insufficient X credit`** - X is metered ($0.015 plain, $0.20 with a link);
   top up in the X fees tab.
 - **Comment create `Request Validation Error` (400)** - a required field is missing
