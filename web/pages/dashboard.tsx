@@ -11,9 +11,9 @@ export default function ContractorDashboardPage() {
         <meta name="description" content="Manage your contractor profile, services, and client requests on FreeSurf." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex, nofollow" />
-        <link rel="icon" type="image/png" href="/logo-black.svg" />
-        <link rel="shortcut icon" href="/logo-black.svg" />
-        <link rel="apple-touch-icon" href="/logo-black.svg" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
       </Head>
       <ContractorDashboard />
     </>
