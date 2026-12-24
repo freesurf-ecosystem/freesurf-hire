@@ -29,7 +29,7 @@ export default function SaasDirectoriesPage({ rows, updated }: Props) {
           domain rating, which is where a listing tends to bring the most referral traffic and the strongest link.
         </p>
         <p>
-          We didn&apos;t discover these sites ourselves: the list combines {sourceCount} public directory lists, credited{' '}
+          We didn&apos;t discover these sites ourselves: the list combines {sourceCount} public directory lists and submission services, credited{' '}
           <a href="#sources" className="underline underline-offset-2">below the table</a>, with duplicates merged. The
           Sources column shows where each entry came from.
         </p>
@@ -44,7 +44,7 @@ export default function SaasDirectoriesPage({ rows, updated }: Props) {
       <h2 id="sources" className={h2}>Where this list comes from</h2>
       <div className={prose}>
         <p>
-          Every entry here was first published on one of the lists below. We merged them into one table, removed
+          Almost every entry here came from one of the lists or submission services below. We merged them into one table, removed
           duplicates, and kept only the facts: the site, its domain rating, what it costs to submit and the kind of link
           it gives. Descriptions written by the original list authors are theirs, so we left them out. If you find a
           list useful, the people who made it deserve the visit.

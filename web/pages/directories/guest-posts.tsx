@@ -2,7 +2,7 @@ import { GetServerSideProps } from 'next';
 import DirectoriesLayout, { CONTRIBUTE_URL, Updated } from '../../src/components/DirectoriesSection/DirectoriesLayout';
 import ListTable, { ListRow, SourcesTable, StatCards } from '../../src/components/DirectoriesSection/ListTable';
 import Faq from '../../src/components/DirectoriesSection/Faq';
-import { guestPostSites, DIRECTORIES_UPDATED, formatUpdated } from '../../src/lib/directories';
+import { guestPostSites, GUEST_POSTS_UPDATED, formatUpdated } from '../../src/lib/directories';
 
 type Props = { rows: ListRow[]; updated: string };
 
@@ -141,5 +141,5 @@ export default function GuestPostSitesPage({ rows, updated }: Props) {
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ res }) => {
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
-  return { props: { rows: guestPostSites(), updated: DIRECTORIES_UPDATED } };
+  return { props: { rows: guestPostSites(), updated: GUEST_POSTS_UPDATED } };
 };

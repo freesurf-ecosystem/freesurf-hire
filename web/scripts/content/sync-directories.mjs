@@ -26,13 +26,36 @@ const SOURCE_FIX = { bloggingtriggers: 'bloggingtriggers.com', instalinko: 'inst
 const sources = (list) => [...new Set((list || []).map((s) => SOURCE_FIX[s] || s).filter(Boolean))];
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
+// Dead or hijacked sites that must not come back on the next sync.
+const blocklist = JSON.parse(fs.readFileSync(path.join(WEB, 'scripts', 'content', 'directories-blocklist.json'), 'utf8'));
+const BLOCKED = new Set(blocklist.hosts);
+const isBlocked = (u) => BLOCKED.has(host(u)) || blocklist.urls.some((b) => u.startsWith(b));
+
+// Corrections to source rows (wrong address, rating or type), by host.
+const URL_FIX = {
+  'viesearch.com': { type: ['SaaS Directory', 'Local Service'] },
+  'launchitx.com': { url: 'https://launchitx.com/' },
+  'desifounder.com': { url: 'https://desifounder.com/' },
+  'rankinpublic.com': { url: 'https://rankinpublic.xyz/', domainRating: 53 },
+  'viberank.com': { url: 'https://viberank.dev/', domainRating: 53 },
+  'rankanything.com': { url: 'https://www.rankanything.online/', domainRating: 12 },
+  'sideprojects.com': { url: 'https://sideprojects.net/', domainRating: 20 },
+  'nextgentoolsalt.com': { url: 'https://nextgentools.me/', domainRating: 12 },
+  'indieproducts.com': { url: 'https://www.indieproducts.io/', domainRating: 10 },
+};
+
 function uniqueBy(rows, key) {
   const seen = new Set();
   return rows.filter((r) => { const k = key(r); if (!k || seen.has(k)) return false; seen.add(k); return true; });
 }
 
 const dirs = JSON.parse(fs.readFileSync(path.join(SRC, 'directories.json'), 'utf8'));
-const directories = uniqueBy(dirs.directories.filter((d) => d.url), (d) => d.url.replace(/\/+$/, '').toLowerCase())
+// host() is empty for rows whose URL isn't a real address, so those are dropped too.
+const extra = JSON.parse(fs.readFileSync(path.join(WEB, 'scripts', 'content', 'directories-extra.json'), 'utf8'));
+const rows = [...dirs.directories, ...extra.directories]
+  .filter((d) => host(d.url) && !isBlocked(d.url))
+  .map((d) => ({ ...d, ...URL_FIX[host(d.url)] }));
+const directories = uniqueBy(rows, (d) => d.url.replace(/\/+$/, '').toLowerCase())
   .map((d) => ({
     name: d.name.trim(),
     url: d.url,
@@ -55,9 +78,9 @@ const guestPosts = uniqueBy(gp.guestPosts, (g) => `${g.name}|${g.url}`.toLowerCa
     sources: sources(g.listedOn),
   }));
 
-const updated = dirs.metadata?.last_updated || new Date().toISOString().slice(0, 10);
+const updated = [dirs.metadata?.last_updated, extra.last_updated].filter(Boolean).sort().pop() || new Date().toISOString().slice(0, 10);
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'directories.json'), JSON.stringify({ updated, directories }));
-fs.writeFileSync(path.join(OUT, 'guest-posts.json'), JSON.stringify({ updated, guestPosts }));
+fs.writeFileSync(path.join(OUT, 'guest-posts.json'), JSON.stringify({ updated: dirs.metadata?.last_updated || updated, guestPosts }));
 const count = (t) => directories.filter((d) => d.types.includes(t)).length;
 console.log(`directories: ${directories.length} (SaaS ${count('SaaS Directory')}, AI ${count('AI Directory')}); guest posts: ${guestPosts.length}; updated ${updated}`);

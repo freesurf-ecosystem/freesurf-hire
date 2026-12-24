@@ -9,6 +9,7 @@ type Dir = { name: string; url: string; types: string[]; dr: number | null; cost
 type Guest = { name: string; url: string; niches: string[]; dr: number | null; cost: ListRow['cost']; sources: string[] };
 
 export const DIRECTORIES_UPDATED: string = (dirData as { updated: string }).updated;
+export const GUEST_POSTS_UPDATED: string = (guestData as { updated: string }).updated;
 
 export function directoriesOfType(type: string): ListRow[] {
   return ((dirData as { directories: Dir[] }).directories)
