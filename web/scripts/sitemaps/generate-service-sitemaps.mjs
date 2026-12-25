@@ -88,11 +88,21 @@ const POST_ALTERNATES = [
 ];
 const POST_PAGES = POST_ALTERNATES.filter((a) => a.lang !== 'x-default');
 
+// Keep in step with INVOICES_LANGS in src/components/InvoicesSection/i18n.ts: [hreflang, path prefix].
+const INVOICE_TRANSLATIONS = [['es', 'es'], ['pt-BR', 'pt-br'], ['fr', 'fr'], ['de', 'de'], ['it', 'it']];
+const INVOICE_ALTERNATES = [
+  { lang: 'en', href: `${BASE}/invoices` },
+  ...INVOICE_TRANSLATIONS.map(([lang, prefix]) => ({ lang, href: `${BASE}/${prefix}/invoices` })),
+  { lang: 'x-default', href: `${BASE}/invoices` },
+];
+
 // ── Static + legal pages ───────────────────────────────────────────────────────
 const entries = [
   { loc: `${BASE}/`, changefreq: 'weekly', priority: '1.0' },
   // Tool pages (each served by its own worker or page under free.surf).
-  ...['invoices', 'links', 'transcriber', 'reader', 'calories'].map((t) => (
+  ...INVOICE_ALTERNATES.filter((a) => a.lang !== 'x-default')
+    .map((a) => ({ loc: a.href, changefreq: 'weekly', priority: '0.9', alternates: INVOICE_ALTERNATES })),
+  ...['links', 'transcriber', 'reader', 'calories'].map((t) => (
     { loc: `${BASE}/${t}`, changefreq: 'weekly', priority: '0.9' })),
   // Post landing in each language (src/components/PostSection/i18n.ts); each lists all versions.
   ...POST_PAGES.map((a) => ({ loc: a.href, changefreq: 'weekly', priority: '0.9', alternates: POST_ALTERNATES })),
