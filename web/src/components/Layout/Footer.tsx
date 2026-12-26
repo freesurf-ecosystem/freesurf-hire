@@ -94,6 +94,11 @@ export default function Footer({ navigate }: FooterProps) {
                   Contractor Resources
                 </a>
               </li>
+              <li>
+                <a href="/comparisons/free-upwork-alternative" className="hover:text-white transition-colors">
+                  Upwork Alternative
+                </a>
+              </li>
             </ul>
           </div>
 

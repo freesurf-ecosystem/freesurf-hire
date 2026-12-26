@@ -8,7 +8,7 @@ export default function ReaderLandingPage() {
       path="/reader"
       name="AI Natural Voice Reader"
       title="Free Text to Speech Online with Natural AI Voices | FreeSurf Reader"
-      description="Free online text to speech with natural AI voices: paste any text and listen right in your browser, no sign-up. The Android app adds PDF import, speed control and saved recordings."
+      description="Free alternative to Speechify and NaturalReader. Paste any text and hear it in a natural AI voice, no sign-up. The Android app adds PDFs and saved recordings."
       eyebrow="FreeSurf Reader"
       headline="Listen to any text in a natural voice"
       intro="Paste an article, an email or your own writing below and hear it read aloud in a natural-sounding AI voice, free and without an account. The Android app adds PDF import, speed control and saved recordings for listening on the go."

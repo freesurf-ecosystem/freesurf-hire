@@ -7,7 +7,7 @@ export default function CaloriesLandingPage() {
       path="/calories"
       name="AI Calorie Tracker"
       title="Free AI Calorie Tracker: Snap a Photo to Count Calories | FreeSurf"
-      description="Take a photo of your meal and get estimated calories, protein, carbs and fat for each item. Track daily and weekly intake against your goal. Free app for Android."
+      description="Free alternative to MyFitnessPal and Cal AI. Take a photo of your meal to estimate calories, protein, carbs and fat, and track your daily goal. For Android."
       eyebrow="FreeSurf Calorie Tracker"
       headline="Count calories with a photo"
       intro="Snap a picture of your meal and the app estimates calories, protein, carbs and fat for each food on the plate. Adjust anything that looks off, and track your day and week at a glance."

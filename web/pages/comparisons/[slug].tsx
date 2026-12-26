@@ -16,7 +16,7 @@ export default function HiringComparisonPage({ meta, body, slug }: Props) {
   const url = `${BASE}/comparisons/${slug}`;
   const c = meta.competitor;
   const title = meta.title || `Free Alternative to ${c} | FreeSurf`;
-  const description = `Looking for a free alternative to ${c}? ${c}'s client fees, freelancer fees and subscriptions compared with FreeSurf, a free, open-source hiring network.`;
+  const description = `Looking for ${c} alternatives? Compare ${c}'s client fees, freelancer fees and subscriptions with FreeSurf, a free, open-source hiring network.`;
   const publisher = { '@type': 'Organization', name: 'FreeSurf', url: `${BASE}/` };
   const ld = [
     {

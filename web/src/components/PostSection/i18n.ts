@@ -107,7 +107,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: Free Social Media Scheduler and Cross-Poster',
-      description: `Schedule and cross-post to ${PLATFORM_LIST}, and Pinterest. Free, open source, with an API and Android app.`,
+      description: 'Free, open-source alternative to Buffer, Hootsuite and Later. Schedule and cross-post to 9 networks, including Instagram, TikTok, LinkedIn, X and YouTube.',
       ogTitle: 'FreeSurf Post: Free Social Media Scheduler',
       ogDescription: `Schedule once and publish everywhere. Free, open-source cross-posting to ${PLATFORM_LIST}, and Pinterest.`,
       headline: 'Post everywhere, from one place',

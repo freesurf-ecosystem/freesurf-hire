@@ -149,6 +149,8 @@ const legacyPathRedirects = [
   ['/investor-login/:path*', '/login/:path*'],
   ['/investor-dashboard', '/dashboard'],
   ['/investor-dashboard/:path*', '/dashboard/:path*'],
+  // Renamed by accident when "investor" became "contractor" across the site.
+  ['/contractors-sourcing', '/investors-sourcing'],
   // The canonical legal pages are now /privacy and /terms (ported static HTML).
   // The legacy template pages were duplicates with different wording.
   ['/privacy-policy', '/privacy'],

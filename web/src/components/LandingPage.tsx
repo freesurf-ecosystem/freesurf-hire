@@ -431,6 +431,13 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
+
+          <p className="mt-12 text-center text-base text-gray-700">
+            Looking for an Upwork alternative?{' '}
+            <a href="/comparisons/free-upwork-alternative" className="font-semibold text-blue-600 hover:underline">
+              See Upwork&apos;s fees compared with FreeSurf
+            </a>
+          </p>
         </div>
       </div>
 

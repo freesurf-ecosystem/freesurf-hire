@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Star, MapPin, Calendar, DollarSign, ChevronDown, ChevronUp, Globe, Phone, ExternalLink } from 'lucide-react';
+import { Star, MapPin, Calendar, DollarSign, ChevronDown, ChevronUp, Laptop, Link, Phone, ExternalLink } from 'lucide-react';
 import { Contractor } from '../types';
 import { generateContractorSchema, injectSchema, removeSchema } from '../utils/schemaGenerator';
 import TermsGate from './TermsGate';
@@ -217,7 +217,7 @@ export default function ContractorCard({ contractor, onContactClick }: Contracto
 
           {contractor.remote_only ? (
             <div className="flex items-center text-sm text-gray-500 mb-3">
-              <Globe className="h-4 w-4 mr-1" />
+              <Laptop className="h-4 w-4 mr-1" />
               <span>Works remotely</span>
             </div>
           ) : serviceAreas.length > 0 ? (
@@ -243,7 +243,7 @@ export default function ContractorCard({ contractor, onContactClick }: Contracto
                   onClick={() => handleContactEvent('website', websiteUrl)}
                   className="flex items-center text-sm text-gray-700 hover:text-blue-600 transition-colors mb-2"
                 >
-                  <Globe className="h-4 w-4 mr-2 flex-shrink-0" />
+                  <Link className="h-4 w-4 mr-2 flex-shrink-0" />
                   <span className="truncate">{contractor.website}</span>
                   <ExternalLink className="h-3 w-3 ml-1 flex-shrink-0 text-gray-400" />
                 </a>

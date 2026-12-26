@@ -8,7 +8,7 @@ export default function TranscriberLandingPage() {
       path="/transcriber"
       name="AI Transcriber"
       title="Free AI Transcriber: Audio to Text Online and on Android | FreeSurf"
-      description="Free AI transcription in your browser with speaker labels: record or upload audio and get the text back, no sign-up. Download it as a text file, or use the Android app."
+      description="Free alternative to Otter.ai, Rev and Notta. Record or upload audio and get a transcript with speaker labels, in your browser with no sign-up, or on Android."
       eyebrow="FreeSurf Transcriber"
       headline="Free AI transcription with speaker labels"
       intro="Record your voice or upload an audio file right here and get the text back in seconds, free and without an account. When more than one person is talking, the transcript is split by speaker so you can see who said what. The Android app adds full timestamps and keeps your history on your phone."
