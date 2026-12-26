@@ -103,24 +103,6 @@ export default function ContractorSignupStep1({
       return;
     }
 
-    // Check if email already exists
-    try {
-      const { data: existingContractor } = await supabase
-        .from('hire_contractor_profiles')
-        .select('email')
-        .eq('email', formData.email)
-        .maybeSingle();
-
-      if (existingContractor) {
-        setError('This email is already in use. Please sign in instead.');
-        setIsLoading(false);
-        return;
-      }
-    } catch (emailCheckError) {
-      // If we can't check (e.g., table doesn't exist yet), continue with signup
-      console.log('Could not check for existing email, continuing with signup');
-    }
-
     try {
       const { data, error } = await supabase.auth.signUp({
           email: formData.email,
@@ -132,6 +114,13 @@ export default function ContractorSignupStep1({
 
       if (error) {
         throw error;
+      }
+
+      // Supabase doesn't return an error for an email that already has a confirmed
+      // account: it returns a user with no identities.
+      if (data.user && data.user.identities?.length === 0) {
+        setError('This email is already in use. Please sign in instead.');
+        return;
       }
 
       // Marketing opt-ins are collected on the profile step (step 2), which every

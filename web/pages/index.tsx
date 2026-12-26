@@ -11,14 +11,14 @@ export default function HomePage() {
     <>
       <Head>
         <title>FreeSurf Hiring Network | Free Open-Source Marketplace for Contractors and Freelancers</title>
-        <meta name="description" content="Find local contractors and remote freelancers with no lead fees or commissions, subscription optional. Contractors list for free and clients contact them directly." />
+        <meta name="description" content="Free, open-source alternative to Upwork, Fiverr, Thumbtack, TaskRabbit and Angi. Hire contractors and freelancers directly, with no lead fees or commissions." />
         <link rel="canonical" key="canonical" href="https://free.surf/" />
         <meta property="og:title" content="FreeSurf Hiring Network | Free Open-Source Marketplace for Contractors and Freelancers" />
-        <meta property="og:description" content="Find local contractors and remote freelancers with no lead fees or commissions, subscription optional. Contractors list for free and clients contact them directly." />
+        <meta property="og:description" content="Free, open-source alternative to Upwork, Fiverr, Thumbtack, TaskRabbit and Angi. Hire contractors and freelancers directly, with no lead fees or commissions." />
         <meta property="og:url" content="https://free.surf/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:title" content="FreeSurf Hiring Network | Free Open-Source Marketplace for Contractors and Freelancers" />
-        <meta name="twitter:description" content="Find local contractors and remote freelancers with no lead fees or commissions, subscription optional. Contractors list for free and clients contact them directly." />
+        <meta name="twitter:description" content="Free, open-source alternative to Upwork, Fiverr, Thumbtack, TaskRabbit and Angi. Hire contractors and freelancers directly, with no lead fees or commissions." />
         <script
           id="organization-schema"
           type="application/ld+json"

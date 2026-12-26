@@ -32,7 +32,7 @@ export default function EmailVerificationSuccess() {
         // Check if they have a contractor profile
         const { data: contractorData, error: contractorError } = await supabase
           .from('hire_contractor_profiles')
-          .select('id, display_name, email, is_active')
+          .select('id')
           .eq('user_id', session.user.id)
           .maybeSingle();
         

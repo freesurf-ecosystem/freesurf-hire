@@ -25,7 +25,7 @@ export function generateOrganizationSchema() {
     "name": "FreeSurf",
     "url": BASE_URL,
     "logo": `${BASE_URL}/logo-black.svg`,
-    "description": "FreeSurf is a free, open-source platform connecting clients and contractors directly. No lead fees, no commissions.",
+    "description": "FreeSurf is a free, open-source platform connecting clients and contractors directly: an alternative to Upwork, Fiverr, Thumbtack, TaskRabbit and Angi with no lead fees and no commissions.",
     "sameAs": [],
     "contactPoint": {
       "@type": "ContactPoint",
