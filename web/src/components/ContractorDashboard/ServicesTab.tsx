@@ -3,6 +3,8 @@ import { Plus, X, Map as MapIcon } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { services } from '../../data/services';
 import ZipMapPicker from './ZipMapPicker';
+import ServiceSuggestions from '../ServiceSuggestions';
+import { searchServices } from '../../lib/serviceSearch';
 
 // The OpenStreetMap / OpenMapTiles zipcode picker is broken for now, so
 // contractors type zipcodes by hand. Flip back to true once the map is fixed.
@@ -69,12 +71,7 @@ export default function ServicesTab({ profile, onSaved }: ServicesTabProps) {
     return true;
   };
 
-  const addedSlugs = new Set(serviceSlugs);
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return services.filter((s) => !addedSlugs.has(s.slug) && s.name.toLowerCase().includes(q)).slice(0, 20);
-  }, [query, addedSlugs]);
+  const matches = useMemo(() => searchServices(query, serviceSlugs), [query, serviceSlugs]);
 
   const addService = async (slug: string) => {
     const next = [...serviceSlugs, slug];
@@ -175,6 +172,7 @@ export default function ServicesTab({ profile, onSaved }: ServicesTabProps) {
             ))
           )}
         </div>
+        {!isLoading && <ServiceSuggestions selected={serviceSlugs} onAdd={addService} />}
       </div>
 
       {/* Service area. Zipcodes only: the local search matches on the exact zip

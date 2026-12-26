@@ -4,6 +4,8 @@ import { useNavigate } from '../../lib/navigation-compat';
 import { supabase } from '../../lib/supabase';
 import { services } from '../../data/services';
 import EmailVerificationPage from '../EmailVerificationPage';
+import ServiceSuggestions from '../ServiceSuggestions';
+import { searchServices } from '../../lib/serviceSearch';
 import ContractorSignupStep1 from './ContractorSignupStep1';
 import { CONSENT_DISCLOSURE_VERSION, CONTRACTOR_CONTACT_CONSENT_TEXT, CONTRACTOR_CONTACT_CONSENT_VERSION, TERMS_CHECKBOX_TEXT, logConsents, TERMS_OF_USE_URL, PRIVACY_POLICY_URL } from '../../config/consent';
 import { FEEDFREE_DIGEST_URL, SIGNUP_NOTE_KEY, SUBSCRIPTION_DISCLOSURE, UPDATE_LISTS } from '../../config/subscriptions';
@@ -54,13 +56,10 @@ export default function ContractorSignup() {
   const [serviceQuery, setServiceQuery] = useState('');
   const [showServiceList, setShowServiceList] = useState(false);
 
-  const filteredServices = useMemo(() => {
-    const q = serviceQuery.trim().toLowerCase();
-    if (!q) return [];
-    return services
-      .filter((s) => !selectedServices.includes(s.slug) && s.name.toLowerCase().includes(q))
-      .slice(0, 20);
-  }, [serviceQuery, selectedServices]);
+  const filteredServices = useMemo(
+    () => searchServices(serviceQuery, selectedServices),
+    [serviceQuery, selectedServices]
+  );
 
   // If a session already exists, the account is done — go straight to the
   // profile step. This covers two returns:
@@ -455,6 +454,7 @@ export default function ContractorSignup() {
                     </span>
                   ))}
                 </div>
+                <ServiceSuggestions selected={selectedServices} onAdd={addService} />
               </div>
 
               {/* Business address is optional and private: kept for future
