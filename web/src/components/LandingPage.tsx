@@ -419,8 +419,8 @@ export default function LandingPage() {
                 </Reveal>
 
                 <Reveal delayMs={220}>
-                  <div className="mt-4 ml-20 flex items-start gap-4">
-                    <p className="flex-1 pl-12 text-base sm:text-lg italic leading-relaxed text-gray-900">
+                  <div className="mt-4 flex items-start gap-4 sm:ml-20">
+                    <p className="min-w-0 flex-1 text-base sm:pl-12 sm:text-lg italic leading-relaxed text-gray-900">
                       <span className="font-semibold">Other marketplaces:</span> {other}
                     </p>
                     <span className="h-16 w-16 flex-shrink-0 rounded-2xl bg-white text-black flex items-center justify-center">

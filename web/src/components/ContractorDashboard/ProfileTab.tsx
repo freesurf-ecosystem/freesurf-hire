@@ -4,6 +4,7 @@ import { Save, X } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import AvatarUpload from './AvatarUpload';
 import { buildDisplayName, NameDisplay } from '../../lib/displayName';
+import { formatPhone, phonePlaceholder } from '../../lib/phone';
 
 interface ProfileTabProps {
   profile: any;
@@ -125,7 +126,7 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
               first_name: form.first_name || null,
               last_name: form.last_name || null,
               email: form.email || null,
-              phone: form.phone || null,
+              phone: formatPhone(form.phone, form.country) || null,
               updated_at: new Date().toISOString(),
             },
             { onConflict: 'contractor_id' }
@@ -146,7 +147,7 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
   const field = (
     label: string,
     key: keyof typeof form,
-    props: { type?: string; placeholder?: string } = {}
+    props: { type?: string; placeholder?: string; onBlur?: () => void } = {}
   ) => (
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
@@ -154,6 +155,7 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
         type={props.type ?? 'text'}
         value={String(form[key] ?? '')}
         onChange={(e) => update(key, e.target.value)}
+        onBlur={props.onBlur}
         placeholder={props.placeholder}
         className="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500"
       />
@@ -167,15 +169,16 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
         <p className="text-gray-600">This is what clients see when they find you in search.</p>
       </div>
 
-      {error && <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3 py-2">{error}</div>}
-      {success && <div className="bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg px-3 py-2">{success}</div>}
-
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {field('First name', 'first_name', { placeholder: 'Jane' })}
         {field('Last name', 'last_name', { placeholder: 'Doe' })}
         {field('Company', 'company')}
         {field('Email', 'email', { type: 'email' })}
-        {field('Phone', 'phone', { type: 'tel' })}
+        {field('Phone', 'phone', {
+          type: 'tel',
+          placeholder: phonePlaceholder(form.country),
+          onBlur: () => update('phone', formatPhone(form.phone, form.country)),
+        })}
         {field('Website', 'website', { placeholder: 'https://example.com' })}
         <AvatarUpload
           profileId={profile.id}
@@ -287,6 +290,9 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
           Publish my profile in search
         </label>
       </div>
+
+      {error && <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3 py-2">{error}</div>}
+      {success && <div role="status" className="bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg px-3 py-2">{success}</div>}
 
       <div className="flex gap-3">
         <button

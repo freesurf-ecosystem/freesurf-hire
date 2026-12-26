@@ -8,16 +8,9 @@ import ContractorSignupStep1 from './ContractorSignupStep1';
 import { CONSENT_DISCLOSURE_VERSION, CONTRACTOR_CONTACT_CONSENT_TEXT, CONTRACTOR_CONTACT_CONSENT_VERSION, TERMS_CHECKBOX_TEXT, logConsents, TERMS_OF_USE_URL, PRIVACY_POLICY_URL } from '../../config/consent';
 import { FEEDFREE_DIGEST_URL, SIGNUP_NOTE_KEY, SUBSCRIPTION_DISCLOSURE, UPDATE_LISTS } from '../../config/subscriptions';
 import { buildDisplayName } from '../../lib/displayName';
+import { cleanPhoneInput, formatPhone, isPhoneLengthOk, phonePlaceholder } from '../../lib/phone';
 
 const titleCase = (value: string) => value.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-
-// Formats a US phone number as (555) 123-4567 while typing.
-const formatPhone = (value: string) => {
-  const digits = value.replace(/\D/g, '').slice(0, 10);
-  if (digits.length <= 3) return digits;
-  if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
-  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
-};
 
 export default function ContractorSignup() {
   const navigate = useNavigate();
@@ -114,8 +107,16 @@ export default function ContractorSignup() {
       setError('Please enter your last name');
       return;
     }
+    if (!isPhoneLengthOk(formData.phone, formData.country)) {
+      setError('That phone number looks too short or too long. If it is from another country, start it with + and the country code.');
+      return;
+    }
     if (selectedServices.length === 0) {
-      setError('Please select at least one service');
+      setError(
+        serviceQuery.trim()
+          ? 'Please choose your service from the list that appears as you type'
+          : 'Please select at least one service'
+      );
       return;
     }
     if (!hasConsented) {
@@ -189,7 +190,7 @@ export default function ContractorSignup() {
             first_name: formData.firstName.trim() || null,
             last_name: formData.lastName.trim() || null,
             email: user.email ?? formData.email ?? null,
-            phone: formData.phone.trim() || null,
+            phone: formatPhone(formData.phone, formData.country) || null,
             updated_at: new Date().toISOString(),
           },
           { onConflict: 'contractor_id' }
@@ -287,10 +288,6 @@ export default function ContractorSignup() {
         </div>
 
         <div className="bg-white rounded-xl shadow-lg p-8">
-          {error && (
-            <div className="mb-6 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3 py-2">{error}</div>
-          )}
-
           {currentStep === 1 && (
             <ContractorSignupStep1
               formData={formData}
@@ -336,12 +333,25 @@ export default function ContractorSignup() {
                   />
                 </div>
                 <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Country</label>
+                  <select
+                    value={formData.country}
+                    onChange={(e) => setFormData({ ...formData, country: e.target.value, baseZipCode: e.target.value === 'US' ? formData.baseZipCode : '' })}
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  >
+                    {countryOptions().map((c) => (
+                      <option key={c.code} value={c.code}>{c.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
                   <input
-                    inputMode="tel"
+                    type="tel"
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: formatPhone(e.target.value) })}
-                    placeholder="(555) 123-4567"
+                    onChange={(e) => setFormData({ ...formData, phone: cleanPhoneInput(e.target.value) })}
+                    onBlur={() => setFormData((prev) => ({ ...prev, phone: formatPhone(prev.phone, prev.country) }))}
+                    placeholder={phonePlaceholder(formData.country)}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <label className="mt-2 flex items-start gap-2 text-xs text-gray-600">
@@ -356,18 +366,6 @@ export default function ContractorSignup() {
                       listed publicly)
                     </span>
                   </label>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Country</label>
-                  <select
-                    value={formData.country}
-                    onChange={(e) => setFormData({ ...formData, country: e.target.value, baseZipCode: e.target.value === 'US' ? formData.baseZipCode : '' })}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500 bg-white"
-                  >
-                    {countryOptions().map((c) => (
-                      <option key={c.code} value={c.code}>{c.name}</option>
-                    ))}
-                  </select>
                 </div>
                 {formData.country === 'US' && (
                 <div>
@@ -534,6 +532,11 @@ export default function ContractorSignup() {
                 <input type="checkbox" checked={contactConsent} onChange={(e) => setContactConsent(e.target.checked)} className="mt-1" />
                 <span>{CONTRACTOR_CONTACT_CONSENT_TEXT}</span>
               </label>
+
+              {/* Next to the button: at the top of this long form it went unseen. */}
+              {error && (
+                <div role="alert" className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3 py-2">{error}</div>
+              )}
 
               <button
                 type="button"

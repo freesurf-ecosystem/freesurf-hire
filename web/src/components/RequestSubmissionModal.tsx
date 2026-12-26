@@ -226,6 +226,7 @@ export default function RequestSubmissionModal({ contractor, onClose, onSubmit }
                     placeholder="(555) 123-4567"
                   />
                 </div>
+                <p className="mt-1 text-xs text-gray-500">Outside the US and Canada, start with +</p>
               </div>
               {askZip && (
               <div>

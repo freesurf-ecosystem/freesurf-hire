@@ -6,11 +6,11 @@ import React from 'react';
 
 const TOOLS = [
   { name: 'Hiring Network', href: '/' },
-  { name: 'Post', href: '/post' },
+  { name: 'Social Media Scheduler', href: '/post' },
   { name: 'Invoices', href: '/invoices' },
   { name: 'Link-in-bio', href: '/links' },
   { name: 'Meeting Transcriber', href: '/transcriber' },
-  { name: 'Natural Voice Reader', href: '/reader' },
+  { name: 'Voice Reader', href: '/reader' },
   { name: 'Directories', href: '/directories' },
 ];
 
