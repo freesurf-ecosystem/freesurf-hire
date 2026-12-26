@@ -126,17 +126,6 @@ export default function ContractorSignupStep1({
       // Marketing opt-ins are collected on the profile step (step 2), which every
       // signup path reaches - social sign-in skips this step entirely.
 
-      // Push contractor signup event to GTM Data Layer (account created)
-      if (typeof window !== 'undefined' && window.dataLayer) {
-        window.dataLayer.push({
-          event: 'contractor_signup_complete',
-          email: formData.email,
-          signup_method: 'email',
-          value: 1.0,
-          currency: 'USD'
-        });
-      }
-
       if (data.user && !data.session) {
         // Email confirmation required
         onShowEmailVerification();

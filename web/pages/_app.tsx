@@ -1,8 +1,5 @@
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
-import Script from 'next/script';
-import { useEffect } from 'react';
-import { useRouter } from 'next/router';
 import '../src/index.css';
 // Global CSS for the MapLibre map used by the contractor service-area picker.
 // Pages Router only allows global stylesheets in _app, so it lives here rather
@@ -10,33 +7,9 @@ import '../src/index.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 export default function App({ Component, pageProps }: AppProps) {
-  const router = useRouter();
-
-  // Track page views with GTM when route changes
-  useEffect(() => {
-    // Push page view event to GTM dataLayer
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'pageview',
-      page: router.asPath,
-      title: document.title,
-    });
-  }, [router.asPath]);
-
   return (
     <>
       <Head>
-        {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KHCCGV8H');`,
-          }}
-        />
-
         {/* Favicon - black logo mark in browser tabs */}
         {/* PNG sizes are multiples of 48 for Google results; ICO for old fallbacks. */}
         <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -80,16 +53,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
       </Head>
-
-      {/* Google Tag Manager (noscript) */}
-      <noscript>
-        <iframe
-          src="https://www.googletagmanager.com/ns.html?id=GTM-KHCCGV8H"
-          height="0"
-          width="0"
-          style={{ display: 'none', visibility: 'hidden' }}
-        />
-      </noscript>
 
       <Component {...pageProps} />
     </>
