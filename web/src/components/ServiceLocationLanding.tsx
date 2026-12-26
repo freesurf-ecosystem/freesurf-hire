@@ -42,6 +42,7 @@ export default function ServiceLocationLanding({ service, state, location, locat
   const serviceObj = services.find((s) => s.slug === urlService);
   const stateObj = locations.find((s) => s.name === urlState);
   const serviceName = serviceObj?.name || 'Service';
+  const serviceSlug = serviceObj?.slug || slugify(serviceName);
   const stateName = stateObj?.name || 'Unknown State';
 
   const { contractors, isLoading: contractorsLoading } = useContractorProfiles({
@@ -154,22 +155,22 @@ export default function ServiceLocationLanding({ service, state, location, locat
       {
         question: `How do I hire a ${serviceName.toLowerCase()} in ${displayLocationName}?`,
         answer: `Search FreeSurf for ${serviceName.toLowerCase()} near ${displayLocationName}, compare quotes from local pros and remote freelancers, then contact them directly. FreeSurf charges no lead fees or commissions.`,
-        slug: `how-to-hire-${slugify(serviceName)}`,
+        slug: `how-to-hire-${serviceSlug}`,
       },
       {
         question: `How much does a ${serviceName.toLowerCase()} cost in ${stateName}?`,
         answer: `Costs vary with the scope of the job and the provider. Ask for a written quote and compare at least three before you decide.`,
-        slug: `cost-of-${slugify(serviceName)}`,
+        slug: `cost-of-${serviceSlug}`,
       },
       {
         question: `Can I hire a ${serviceName.toLowerCase()} remotely?`,
         answer: `Some ${serviceName.toLowerCase()} work can be done remotely. FreeSurf lists both local pros and remote freelancers so you can choose what fits your project.`,
-        slug: `remote-${slugify(serviceName)}`,
+        slug: `remote-${serviceSlug}`,
       },
       {
         question: `Does FreeSurf charge fees to hire a ${serviceName.toLowerCase()}?`,
         answer: `No. FreeSurf is free to use — no lead fees, no commissions, and you pay the contractor directly however you both agree.`,
-        slug: `fees-for-${slugify(serviceName)}`,
+        slug: `fees-for-${serviceSlug}`,
       },
     ],
     [serviceName, displayLocationName, stateName]
@@ -190,7 +191,6 @@ export default function ServiceLocationLanding({ service, state, location, locat
     metaDescription.setAttribute('content', pageDescription);
 
     const base = 'https://free.surf';
-    const serviceSlug = slugify(serviceName);
     const breadcrumb = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -281,7 +281,7 @@ export default function ServiceLocationLanding({ service, state, location, locat
 
   const handleNewSearch = () => {
     if (selectedState) {
-      navigate(`/${slugify(serviceName)}/${slugify(selectedState)}`);
+      navigate(`/${serviceSlug}/${slugify(selectedState)}`);
     } else {
       navigate('/');
     }
@@ -329,8 +329,8 @@ export default function ServiceLocationLanding({ service, state, location, locat
             <Breadcrumb
               items={[
                 { name: 'Home', url: '/' },
-                { name: serviceName, url: `/${slugify(serviceName)}` },
-                { name: stateName, url: `/${slugify(serviceName)}/${slugify(stateName)}` },
+                { name: serviceName, url: `/${serviceSlug}` },
+                { name: stateName, url: `/${serviceSlug}/${slugify(stateName)}` },
                 { name: displayLocationName },
               ]}
             />
@@ -473,7 +473,7 @@ export default function ServiceLocationLanding({ service, state, location, locat
             .map((loc) => ({
               id: loc.id,
               label: loc.name,
-              href: `/${slugify(serviceName)}/${slugify(loc.name)}`,
+              href: `/${serviceSlug}/${slugify(loc.name)}`,
             }))}
           gridCols="grid-cols-6"
           bgColor="bg-gray-100"

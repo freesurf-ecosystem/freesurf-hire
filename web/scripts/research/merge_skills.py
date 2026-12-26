@@ -19,6 +19,8 @@ import json
 import re
 from datetime import date
 
+from skill_names import fix_name
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Private research inputs (git-ignored).
 TAX = os.path.abspath(os.path.join(HERE, "..", "..", "docs", "research", "taxonomy"))
@@ -38,7 +40,7 @@ def read_lines(name):
 
 
 def titleize(slug):
-    return re.sub(r"[-_]+", " ", slug).strip().title()
+    return fix_name(slug, re.sub(r"[-_]+", " ", slug).strip().title())
 
 
 skills = {}

@@ -82,7 +82,7 @@
     },
     {
       "slug": "abm-strategy",
-      "name": "Abm Strategy",
+      "name": "ABM Strategy",
       "scope": "remote",
       "category": "online-marketing"
     },
@@ -364,7 +364,7 @@
     },
     {
       "slug": "ai-ugc",
-      "name": "AI Ugc",
+      "name": "AI UGC",
       "scope": "remote",
       "category": "video-animation"
     },
@@ -460,7 +460,7 @@
     },
     {
       "slug": "animated-gifs",
-      "name": "Animated Gifs",
+      "name": "Animated GIFs",
       "scope": "remote",
       "category": "video-animation"
     },
@@ -496,7 +496,7 @@
     },
     {
       "slug": "api-integrations",
-      "name": "Api Integrations",
+      "name": "API Integrations",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -550,7 +550,7 @@
     },
     {
       "slug": "ar-filters-lenses",
-      "name": "Ar Filters Lenses",
+      "name": "AR Filters Lenses",
       "scope": "remote",
       "category": "graphics-design"
     },
@@ -910,7 +910,7 @@
     },
     {
       "slug": "bi-analytics",
-      "name": "Bi Analytics",
+      "name": "BI Analytics",
       "scope": "remote",
       "category": "data"
     },
@@ -928,7 +928,7 @@
     },
     {
       "slug": "bim-services",
-      "name": "Bim Services",
+      "name": "BIM Services",
       "scope": "remote",
       "category": "graphics-design"
     },
@@ -1288,7 +1288,7 @@
     },
     {
       "slug": "cad-design",
-      "name": "Cad Design",
+      "name": "CAD Design",
       "scope": "local",
       "category": ""
     },
@@ -1408,13 +1408,13 @@
     },
     {
       "slug": "cctv",
-      "name": "Cctv",
+      "name": "CCTV",
       "scope": "remote",
       "category": "programming-tech"
     },
     {
       "slug": "cctv-monitoring",
-      "name": "Cctv Monitoring",
+      "name": "CCTV Monitoring",
       "scope": "remote",
       "category": "business"
     },
@@ -1444,7 +1444,7 @@
     },
     {
       "slug": "certification-consulting-iso",
-      "name": "Certification Consulting Iso",
+      "name": "Certification Consulting ISO",
       "scope": "remote",
       "category": "business"
     },
@@ -1504,7 +1504,7 @@
     },
     {
       "slug": "ci-cd",
-      "name": "Ci Cd",
+      "name": "CI/CD",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -1882,7 +1882,7 @@
     },
     {
       "slug": "convert-psd",
-      "name": "Convert Psd",
+      "name": "Convert PSD",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -2044,7 +2044,7 @@
     },
     {
       "slug": "cpr-training",
-      "name": "Cpr Training",
+      "name": "CPR Training",
       "scope": "local",
       "category": ""
     },
@@ -2086,13 +2086,13 @@
     },
     {
       "slug": "crm-development",
-      "name": "Crm Development",
+      "name": "CRM Development",
       "scope": "remote",
       "category": "programming-tech"
     },
     {
       "slug": "crm-management",
-      "name": "Crm Management",
+      "name": "CRM Management",
       "scope": "remote",
       "category": "business"
     },
@@ -2164,7 +2164,7 @@
     },
     {
       "slug": "custom-gpts",
-      "name": "Custom Gpts",
+      "name": "Custom GPTs",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -2452,7 +2452,7 @@
     },
     {
       "slug": "daw-presets",
-      "name": "Daw Presets",
+      "name": "DAW Presets",
       "scope": "remote",
       "category": "music-audio"
     },
@@ -2464,7 +2464,7 @@
     },
     {
       "slug": "dba",
-      "name": "Dba",
+      "name": "DBA",
       "scope": "remote",
       "category": "data"
     },
@@ -2500,7 +2500,7 @@
     },
     {
       "slug": "deployments-devops",
-      "name": "Deployments Devops",
+      "name": "Deployments DevOps",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -2554,7 +2554,7 @@
     },
     {
       "slug": "development-mvp",
-      "name": "Development Mvp",
+      "name": "Development MVP",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -2566,13 +2566,13 @@
     },
     {
       "slug": "devops",
-      "name": "Devops",
+      "name": "DevOps",
       "scope": "remote",
       "category": "programming-tech"
     },
     {
       "slug": "devops-consulting",
-      "name": "Devops Consulting",
+      "name": "DevOps Consulting",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -2632,25 +2632,25 @@
     },
     {
       "slug": "dj-drops",
-      "name": "Dj Drops",
+      "name": "DJ Drops",
       "scope": "remote",
       "category": "music-audio"
     },
     {
       "slug": "dj-drops-tags",
-      "name": "Dj Drops Tags",
+      "name": "DJ Drops Tags",
       "scope": "remote",
       "category": "music-audio"
     },
     {
       "slug": "dj-mixing",
-      "name": "Dj Mixing",
+      "name": "DJ Mixing",
       "scope": "remote",
       "category": "music-audio"
     },
     {
       "slug": "djs",
-      "name": "Djs",
+      "name": "DJs",
       "scope": "local",
       "category": ""
     },
@@ -2788,7 +2788,7 @@
     },
     {
       "slug": "dui-attorney",
-      "name": "Dui Attorney",
+      "name": "DUI Attorney",
       "scope": "local",
       "category": ""
     },
@@ -2806,19 +2806,19 @@
     },
     {
       "slug": "e-commerce-marketing",
-      "name": "E Commerce Marketing",
+      "name": "E-commerce Marketing",
       "scope": "remote",
       "category": "online-marketing"
     },
     {
       "slug": "e-commerce-strategy",
-      "name": "E Commerce Strategy",
+      "name": "E-commerce Strategy",
       "scope": "remote",
       "category": "online-marketing"
     },
     {
       "slug": "e-wallet-development",
-      "name": "E Wallet Development",
+      "name": "E-wallet Development",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -2842,7 +2842,7 @@
     },
     {
       "slug": "ecommerce-seo-services",
-      "name": "Ecommerce Seo Services",
+      "name": "Ecommerce SEO Services",
       "scope": "remote",
       "category": "online-marketing"
     },
@@ -2956,7 +2956,7 @@
     },
     {
       "slug": "embedded-systems-iot",
-      "name": "Embedded Systems Iot",
+      "name": "Embedded Systems IoT",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -3040,7 +3040,7 @@
     },
     {
       "slug": "erp-management",
-      "name": "Erp Management",
+      "name": "ERP Management",
       "scope": "remote",
       "category": "business"
     },
@@ -3208,7 +3208,7 @@
     },
     {
       "slug": "fda-clearance-consulting",
-      "name": "Fda Clearance Consulting",
+      "name": "FDA Clearance Consulting",
       "scope": "remote",
       "category": "business"
     },
@@ -3406,7 +3406,7 @@
     },
     {
       "slug": "font-desgin",
-      "name": "Font Desgin",
+      "name": "Font Design",
       "scope": "remote",
       "category": "graphics-design"
     },
@@ -3448,7 +3448,7 @@
     },
     {
       "slug": "fractional-cfo",
-      "name": "Fractional Cfo",
+      "name": "Fractional CFO",
       "scope": "remote",
       "category": "finance"
     },
@@ -3706,7 +3706,7 @@
     },
     {
       "slug": "gis",
-      "name": "Gis",
+      "name": "GIS",
       "scope": "remote",
       "category": "data"
     },
@@ -3814,7 +3814,7 @@
     },
     {
       "slug": "gtm-engineering",
-      "name": "Gtm Engineering",
+      "name": "GTM Engineering",
       "scope": "remote",
       "category": "business"
     },
@@ -4054,31 +4054,31 @@
     },
     {
       "slug": "hr-consulting",
-      "name": "Hr Consulting",
+      "name": "HR Consulting",
       "scope": "remote",
       "category": "business"
     },
     {
       "slug": "hr-information-systems",
-      "name": "Hr Information Systems",
+      "name": "HR Information Systems",
       "scope": "remote",
       "category": "business"
     },
     {
       "slug": "human-ugc",
-      "name": "Human Ugc",
+      "name": "Human UGC",
       "scope": "remote",
       "category": "video-animation"
     },
     {
       "slug": "hvac",
-      "name": "Hvac",
+      "name": "HVAC",
       "scope": "local",
       "category": ""
     },
     {
       "slug": "hvac-engineering",
-      "name": "Hvac Engineering",
+      "name": "HVAC Engineering",
       "scope": "remote",
       "category": "graphics-design"
     },
@@ -4168,7 +4168,7 @@
     },
     {
       "slug": "infringement-protection-and-dmca",
-      "name": "Infringement Protection And Dmca",
+      "name": "Infringement Protection And DMCA",
       "scope": "remote",
       "category": "business"
     },
@@ -4300,13 +4300,13 @@
     },
     {
       "slug": "ios-development",
-      "name": "Ios Development",
+      "name": "iOS Development",
       "scope": "remote",
       "category": "programming-tech"
     },
     {
       "slug": "ip-consulting",
-      "name": "Ip Consulting",
+      "name": "IP Consulting",
       "scope": "remote",
       "category": "business"
     },
@@ -4318,7 +4318,7 @@
     },
     {
       "slug": "it-consulting-services",
-      "name": "It Consulting Services",
+      "name": "IT Consulting Services",
       "scope": "local",
       "category": ""
     },
@@ -4630,7 +4630,7 @@
     },
     {
       "slug": "linkedin-profile-services",
-      "name": "Linkedin Profile Services",
+      "name": "LinkedIn Profile Services",
       "scope": "remote",
       "category": "writing-translation"
     },
@@ -4678,7 +4678,7 @@
     },
     {
       "slug": "local-seo-services",
-      "name": "Local Seo Services",
+      "name": "Local SEO Services",
       "scope": "remote",
       "category": "online-marketing"
     },
@@ -5260,37 +5260,37 @@
     },
     {
       "slug": "nft",
-      "name": "Nft",
+      "name": "NFT",
       "scope": "remote",
       "category": "graphics-design"
     },
     {
       "slug": "nft-animation",
-      "name": "Nft Animation",
+      "name": "NFT Animation",
       "scope": "remote",
       "category": "video-animation"
     },
     {
       "slug": "nft-development",
-      "name": "Nft Development",
+      "name": "NFT Development",
       "scope": "remote",
       "category": "programming-tech"
     },
     {
       "slug": "nft-generator",
-      "name": "Nft Generator",
+      "name": "NFT Generator",
       "scope": "remote",
       "category": "programming-tech"
     },
     {
       "slug": "nft-marketplace",
-      "name": "Nft Marketplace",
+      "name": "NFT Marketplace",
       "scope": "remote",
       "category": "programming-tech"
     },
     {
       "slug": "nft-websites",
-      "name": "Nft Websites",
+      "name": "NFT Websites",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -5302,7 +5302,7 @@
     },
     {
       "slug": "nsfw-art",
-      "name": "Nsfw Art",
+      "name": "NSFW Art",
       "scope": "remote",
       "category": "graphics-design"
     },
@@ -5338,7 +5338,7 @@
     },
     {
       "slug": "off-page-seo",
-      "name": "Off Page Seo",
+      "name": "Off Page SEO",
       "scope": "remote",
       "category": "online-marketing"
     },
@@ -5356,7 +5356,7 @@
     },
     {
       "slug": "on-page-seo",
-      "name": "On Page Seo",
+      "name": "On Page SEO",
       "scope": "remote",
       "category": "online-marketing"
     },
@@ -5500,7 +5500,7 @@
     },
     {
       "slug": "outbound-sales-sdr",
-      "name": "Outbound Sales Sdr",
+      "name": "Outbound Sales SDR",
       "scope": "remote",
       "category": "business"
     },
@@ -5632,7 +5632,7 @@
     },
     {
       "slug": "pcb",
-      "name": "Pcb",
+      "name": "PCB",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -6022,13 +6022,13 @@
     },
     {
       "slug": "ppc-automation",
-      "name": "Ppc Automation",
+      "name": "PPC Automation",
       "scope": "remote",
       "category": "online-marketing"
     },
     {
       "slug": "pr-consultants",
-      "name": "Pr Consultants",
+      "name": "PR Consultants",
       "scope": "local",
       "category": ""
     },
@@ -6196,7 +6196,7 @@
     },
     {
       "slug": "product-ux",
-      "name": "Product Ux",
+      "name": "Product UX",
       "scope": "remote",
       "category": "data"
     },
@@ -6334,7 +6334,7 @@
     },
     {
       "slug": "qa-services",
-      "name": "Qa Services",
+      "name": "QA Services",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -6676,7 +6676,7 @@
     },
     {
       "slug": "sat-tutoring",
-      "name": "Sat Tutoring",
+      "name": "SAT Tutoring",
       "scope": "local",
       "category": ""
     },
@@ -6790,31 +6790,31 @@
     },
     {
       "slug": "seo-consulting",
-      "name": "Seo Consulting",
+      "name": "SEO Consulting",
       "scope": "local",
       "category": ""
     },
     {
       "slug": "seo-packages",
-      "name": "Seo Packages",
+      "name": "SEO Packages",
       "scope": "remote",
       "category": "online-marketing"
     },
     {
       "slug": "seo-services",
-      "name": "Seo Services",
+      "name": "SEO Services",
       "scope": "remote",
       "category": "online-marketing"
     },
     {
       "slug": "seo-strategy",
-      "name": "Seo Strategy",
+      "name": "SEO Strategy",
       "scope": "remote",
       "category": "online-marketing"
     },
     {
       "slug": "seo-writing",
-      "name": "Seo Writing",
+      "name": "SEO Writing",
       "scope": "remote",
       "category": "writing-translation"
     },
@@ -7030,7 +7030,7 @@
     },
     {
       "slug": "sm-automation",
-      "name": "Sm Automation",
+      "name": "Social Media Automation",
       "scope": "remote",
       "category": "online-marketing"
     },
@@ -7324,7 +7324,7 @@
     },
     {
       "slug": "stereo-and-dvd-repair",
-      "name": "Stereo And Dvd Repair",
+      "name": "Stereo And DVD Repair",
       "scope": "local",
       "category": ""
     },
@@ -7462,7 +7462,7 @@
     },
     {
       "slug": "support-it-services",
-      "name": "Support It Services",
+      "name": "Support IT Services",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -7516,7 +7516,7 @@
     },
     {
       "slug": "t-shirts",
-      "name": "T Shirts",
+      "name": "T-Shirts",
       "scope": "remote",
       "category": "graphics-design"
     },
@@ -7612,7 +7612,7 @@
     },
     {
       "slug": "technical-seo",
-      "name": "Technical Seo",
+      "name": "Technical SEO",
       "scope": "remote",
       "category": "online-marketing"
     },
@@ -7678,7 +7678,7 @@
     },
     {
       "slug": "text-analysis-nlp",
-      "name": "Text Analysis Nlp",
+      "name": "Text Analysis NLP",
       "scope": "remote",
       "category": "data"
     },
@@ -7888,25 +7888,25 @@
     },
     {
       "slug": "tv-and-movie-scripts",
-      "name": "Tv And Movie Scripts",
+      "name": "TV And Movie Scripts",
       "scope": "remote",
       "category": "writing-translation"
     },
     {
       "slug": "tv-app-development",
-      "name": "Tv App Development",
+      "name": "TV App Development",
       "scope": "remote",
       "category": "programming-tech"
     },
     {
       "slug": "tv-mounting",
-      "name": "Tv Mounting",
+      "name": "TV Mounting",
       "scope": "local",
       "category": ""
     },
     {
       "slug": "tv-repair",
-      "name": "Tv Repair",
+      "name": "TV Repair",
       "scope": "local",
       "category": ""
     },
@@ -7918,19 +7918,19 @@
     },
     {
       "slug": "ugc-strategy",
-      "name": "Ugc Strategy",
+      "name": "UGC Strategy",
       "scope": "remote",
       "category": "online-marketing"
     },
     {
       "slug": "ugc-videos",
-      "name": "Ugc Videos",
+      "name": "UGC Videos",
       "scope": "remote",
       "category": "video-animation"
     },
     {
       "slug": "ui-ux",
-      "name": "Ui Ux",
+      "name": "UI/UX",
       "scope": "remote",
       "category": "graphics-design"
     },
@@ -7960,13 +7960,13 @@
     },
     {
       "slug": "ux-design",
-      "name": "Ux Design",
+      "name": "UX Design",
       "scope": "remote",
       "category": "graphics-design"
     },
     {
       "slug": "ux-writing",
-      "name": "Ux Writing",
+      "name": "UX Writing",
       "scope": "remote",
       "category": "writing-translation"
     },
@@ -8110,7 +8110,7 @@
     },
     {
       "slug": "video-seo",
-      "name": "Video Seo",
+      "name": "Video SEO",
       "scope": "remote",
       "category": "online-marketing"
     },
@@ -8242,7 +8242,7 @@
     },
     {
       "slug": "voip-telephony",
-      "name": "Voip Telephony",
+      "name": "VoIP Telephony",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -8254,13 +8254,13 @@
     },
     {
       "slug": "vr-development",
-      "name": "Vr Development",
+      "name": "VR Development",
       "scope": "remote",
       "category": "programming-tech"
     },
     {
       "slug": "vr-metaverse-avatars",
-      "name": "Vr Metaverse Avatars",
+      "name": "VR Metaverse Avatars",
       "scope": "remote",
       "category": "video-animation"
     },
@@ -8446,7 +8446,7 @@
     },
     {
       "slug": "website-ui-ux-design",
-      "name": "Website Ui Ux Design",
+      "name": "Website UI/UX Design",
       "scope": "remote",
       "category": "graphics-design"
     },
@@ -8608,7 +8608,7 @@
     },
     {
       "slug": "wordpress-development",
-      "name": "Wordpress Development",
+      "name": "WordPress Development",
       "scope": "remote",
       "category": "programming-tech"
     },
@@ -8668,13 +8668,13 @@
     },
     {
       "slug": "youtube-channel-management",
-      "name": "Youtube Channel Management",
+      "name": "YouTube Channel Management",
       "scope": "remote",
       "category": "online-marketing"
     },
     {
       "slug": "youtube-monetization",
-      "name": "Youtube Monetization",
+      "name": "YouTube Monetization",
       "scope": "remote",
       "category": "online-marketing"
     }

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, User, Phone, Mail, MapPin, CheckCircle } from 'lucide-react';
 import { Contractor } from '../types';
+import { services } from '../data/services';
 import { supabase } from '../lib/supabase';
 import {
   CLIENT_CONTACT_CONSENT_VERSION,
@@ -104,7 +105,7 @@ export default function RequestSubmissionModal({ contractor, onClose, onSubmit }
         client_name: clientName.trim(),
         client_email: clientEmail.trim(),
         client_phone: clientPhone.trim() || null,
-        service_slug: serviceName ? slugify(serviceName) : null,
+        service_slug: serviceName ? services.find((s) => s.name === serviceName)?.slug ?? slugify(serviceName) : null,
         zip_code: askZip ? zipCode.trim() || null : null,
         message: message.trim() || null,
         consent_disclosure_version: CONSENT_DISCLOSURE_VERSION,
