@@ -17,6 +17,7 @@ export default function ContractorCard({ contractor, onContactClick }: Contracto
   const [revealedPhone, setRevealedPhone] = useState<string | null>(null);
   const [isRevealingPhone, setIsRevealingPhone] = useState(false);
   const [phoneError, setPhoneError] = useState('');
+  const [hasNoPhone, setHasNoPhone] = useState(false);
   
   const serviceAreas = contractor.service_areas || contractor.location_preferences?.states || [];
   const visibleSpecialties = showSpecialties ? contractor.specialties : contractor.specialties.slice(0, 4);
@@ -66,7 +67,8 @@ export default function ContractorCard({ contractor, onContactClick }: Contracto
       const res = await fetch(`/api/contractor-phone/?contractorId=${contractor.id}`);
       const data = await res.json();
       if (!res.ok || !data?.phone) {
-        setPhoneError(data?.error || 'Phone number unavailable');
+        if (res.status === 404) setHasNoPhone(true);
+        setPhoneError(res.status === 404 ? 'No phone number listed. Please send a request instead.' : data?.error || 'Phone number unavailable');
         return;
       }
       setRevealedPhone(data.phone);
@@ -247,7 +249,7 @@ export default function ContractorCard({ contractor, onContactClick }: Contracto
                 </a>
               )}
 
-              {contractor.showPhone && (
+              {contractor.showPhone && !hasNoPhone && (
                 revealedPhone ? (
                   <a
                     href={`tel:${revealedPhone.replace(/[^\d+]/g, '')}`}

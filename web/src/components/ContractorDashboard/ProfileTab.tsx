@@ -36,6 +36,7 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
     license_number: profile.license_number ?? '',
     insured: profile.insured ?? false,
     is_published: profile.is_published ?? false,
+    show_phone: profile.show_phone ?? false,
   });
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
@@ -48,7 +49,7 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
-      const { data } = await supabase
+      const { data, error: loadError } = await supabase
         .from('hire_contractor_private')
         .select('first_name,last_name,email,phone')
         .eq('contractor_id', profile.id)
@@ -63,7 +64,8 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
           phone: data.phone ?? '',
         }));
       }
-      if (!cancelled) setPrivateLoaded(true);
+      // If the read failed, leave this false so a save can't blank the stored details.
+      if (!cancelled && !loadError) setPrivateLoaded(true);
     };
     load();
     return () => {
@@ -109,6 +111,8 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
           license_number: form.license_number || null,
           insured: Boolean(form.insured),
           is_published: Boolean(form.is_published),
+          // No number, no "Show phone number" button on the public profile.
+          ...(privateLoaded ? { show_phone: form.show_phone && Boolean(form.phone.trim()) } : {}),
           published_at: form.is_published ? (profile.published_at ?? new Date().toISOString()) : null,
         })
         .eq('id', profile.id)
@@ -288,6 +292,15 @@ export default function ProfileTab({ profile, onSaved }: ProfileTabProps) {
         <label className="flex items-center gap-2 text-sm text-gray-700">
           <input type="checkbox" checked={form.is_published} onChange={(e) => update('is_published', e.target.checked)} />
           Publish my profile in search
+        </label>
+        <label className={`flex items-center gap-2 text-sm ${form.phone.trim() ? 'text-gray-700' : 'text-gray-400'}`}>
+          <input
+            type="checkbox"
+            checked={form.show_phone && Boolean(form.phone.trim())}
+            disabled={!form.phone.trim()}
+            onChange={(e) => update('show_phone', e.target.checked)}
+          />
+          {form.phone.trim() ? 'Let visitors tap to see my phone number' : 'Add a phone number to let visitors see it'}
         </label>
       </div>
 

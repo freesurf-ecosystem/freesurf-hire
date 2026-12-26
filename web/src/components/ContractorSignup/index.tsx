@@ -160,7 +160,7 @@ export default function ContractorSignup() {
             business_address: formData.businessAddress.trim() || null,
             // Kept private for now (future citations); never shown publicly.
             show_business_address: false,
-            show_phone: formData.showPhone,
+            show_phone: formData.showPhone && Boolean(formData.phone.trim()),
             years_experience: formData.yearsExperience === '' ? null : Number(formData.yearsExperience),
             service_slugs: selectedServices,
             // Service area is edited from the dashboard - the profile starts out
