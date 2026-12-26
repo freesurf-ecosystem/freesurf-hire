@@ -111,6 +111,10 @@ const entries = [
   ...fs.readdirSync(path.join(WEB, 'content', 'post', 'comparisons'))
     .filter((n) => n.endsWith('.html'))
     .map((n) => ({ loc: `${BASE}/post/comparisons/${n.replace(/\.html$/, '')}`, changefreq: 'monthly', priority: '0.6' })),
+  // Hiring comparisons (web/pages/comparisons/, one per file in web/content/hiring/comparisons/).
+  ...fs.readdirSync(path.join(WEB, 'content', 'hiring', 'comparisons'))
+    .filter((n) => n.endsWith('.html'))
+    .map((n) => ({ loc: `${BASE}/comparisons/${n.replace(/\.html$/, '')}`, changefreq: 'monthly', priority: '0.7' })),
   // Free directory lists (web/pages/directories/).
   ...['', '/saas', '/ai', '/guest-posts'].map((p) => ({ loc: `${BASE}/directories${p}`, changefreq: 'monthly', priority: '0.6' })),
   { loc: `${BASE}/join-as-contractor`, changefreq: 'weekly', priority: '0.9' },
