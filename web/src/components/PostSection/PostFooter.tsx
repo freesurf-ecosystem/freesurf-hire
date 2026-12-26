@@ -3,6 +3,14 @@ import { POST_LANGS, POST_TEXT, PostLang, postHome } from './i18n';
 
 type Column = { heading: string; links: { label: string; href: string; external?: boolean }[] };
 
+// Every comparison article, linked from each Post page so search engines find them.
+const COMPARISONS = [
+  { name: 'Buffer', href: '/post/comparisons/free-buffer-alternative' },
+  { name: 'Hootsuite', href: '/post/comparisons/free-hootsuite-alternative' },
+  { name: 'Later', href: '/post/comparisons/free-later-alternative' },
+  { name: 'Upwork', href: '/comparisons/free-upwork-alternative' },
+];
+
 function columns(lang: PostLang): Column[] {
   const t = POST_TEXT[lang].footer;
   const tools = ['/', '/invoices', '/links', '/transcriber', '/reader', '/directories'];
@@ -13,6 +21,10 @@ function columns(lang: PostLang): Column[] {
         { label: t.comparisons, href: '/post/resources' },
         { label: 'LLMs.txt', href: '/post/llms.txt' },
       ],
+    },
+    {
+      heading: t.compare,
+      links: COMPARISONS.map((c) => ({ label: lang === 'en' ? `${c.name} alternative` : `${c.name} vs FreeSurf`, href: c.href })),
     },
     { heading: t.newsletter, links: [{ label: 'Feedfree Digest', href: 'https://feedfree.tech', external: true }] },
     { heading: t.tools, links: tools.map((href, i) => ({ label: t.toolNames[i], href })) },
@@ -45,14 +57,14 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
   return (
     <footer className="mt-12 border-t border-[rgba(29,27,24,0.09)] bg-white px-6 pb-6 pt-10">
       <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-10 lg:flex-row">
-        <div className="lg:max-w-[380px]">
+        <div className="lg:max-w-[290px]">
           <a href={postHome(lang)} className="inline-flex items-center gap-2 text-lg font-bold text-[#1d1b18]">
             <img src="/brand/post.svg" alt="" className="h-7 w-7" />
             FreeSurf Post
           </a>
           <p className="mt-2 text-[13px] leading-6 text-gray-500">{t.blurb}</p>
         </div>
-        <div className="flex flex-wrap gap-10">
+        <div className="flex flex-wrap gap-x-10 gap-y-10 lg:gap-x-7">
           {columns(lang).map((c) => (
             <div key={c.heading} className="flex flex-col gap-2">
               <span className="mb-1 text-xs font-bold uppercase tracking-wider text-gray-500">{c.heading}</span>

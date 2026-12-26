@@ -45,6 +45,8 @@ export type PostText = {
     blurb: string;
     resources: string;
     comparisons: string;
+    /** Heading of the column that links each comparison. */
+    compare: string;
     newsletter: string;
     tools: string;
     /** Hiring Network, Invoices, Link-in-bio, Transcriber, Reader, Directories. */
@@ -92,9 +94,10 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'FreeSurf Post is a free social media scheduler. FreeSurf is an ecosystem of tools supporting a free, open-source contractor network connecting clients and contractors directly. No middleman fees, no subscriptions necessary.',
       resources: 'Resources',
       comparisons: 'Comparisons and guides',
+      compare: 'Comparisons',
       newsletter: 'Newsletter',
       tools: 'FreeSurf tools',
-      toolNames: ['Hiring Network', 'Invoices', 'Link-in-bio', 'Meeting Transcriber', 'Natural Voice Reader', 'Directories'],
+      toolNames: ['Hiring Network', 'Invoices', 'Link-in-bio', 'Meeting Transcriber', 'Voice Reader', 'Directories'],
       platform: 'Platform',
       home: 'Home',
       api: 'API reference',
@@ -150,6 +153,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'FreeSurf Post es un programador de redes sociales gratuito. FreeSurf es un ecosistema de herramientas que apoya una red de contratistas gratuita y de código abierto, que conecta directamente a clientes y contratistas. Sin comisiones de intermediarios ni suscripciones obligatorias.',
       resources: 'Recursos',
       comparisons: 'Comparaciones y guías (en inglés)',
+      compare: 'Comparaciones',
       newsletter: 'Boletín',
       tools: 'Herramientas FreeSurf',
       toolNames: ['Red de contratación', 'Facturas', 'Link in bio', 'Transcriptor de reuniones', 'Lector con voz natural', 'Directorios'],
@@ -208,6 +212,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'O FreeSurf Post é um agendador de redes sociais gratuito. O FreeSurf é um ecossistema de ferramentas que apoia uma rede de prestadores de serviço gratuita e de código aberto, conectando clientes e prestadores diretamente. Sem taxas de intermediários, sem assinaturas obrigatórias.',
       resources: 'Recursos',
       comparisons: 'Comparações e guias (em inglês)',
+      compare: 'Comparações',
       newsletter: 'Newsletter',
       tools: 'Ferramentas FreeSurf',
       toolNames: ['Rede de Contratação', 'Faturas', 'Link na bio', 'Transcritor de reuniões', 'Leitor com voz natural', 'Diretórios'],
@@ -266,6 +271,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         "FreeSurf Post est un outil gratuit de programmation pour les réseaux sociaux. FreeSurf est un écosystème d'outils au service d'un réseau de prestataires gratuit et open source, qui met directement en relation clients et prestataires. Pas de commission d'intermédiaire, pas d'abonnement obligatoire.",
       resources: 'Ressources',
       comparisons: 'Comparatifs et guides (en anglais)',
+      compare: 'Comparatifs',
       newsletter: 'Newsletter',
       tools: 'Outils FreeSurf',
       toolNames: ["Réseau d'embauche", 'Factures', 'Lien en bio', 'Transcripteur de réunions', 'Lecteur à voix naturelle', 'Annuaires'],
@@ -324,6 +330,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'FreeSurf Post ist ein kostenloser Social-Media-Planer. FreeSurf ist ein Ökosystem von Tools für ein kostenloses Open-Source-Netzwerk, das Auftraggeber und Auftragnehmer direkt verbindet. Keine Vermittlungsgebühren, kein Abo nötig.',
       resources: 'Ressourcen',
       comparisons: 'Vergleiche und Ratgeber (auf Englisch)',
+      compare: 'Vergleiche',
       newsletter: 'Newsletter',
       tools: 'FreeSurf-Tools',
       toolNames: ['Auftragsnetzwerk', 'Rechnungen', 'Link-in-Bio', 'Meeting-Transkription', 'Vorleser mit natürlicher Stimme', 'Verzeichnisse'],
@@ -382,6 +389,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'FreeSurf Post adalah penjadwal media sosial gratis. FreeSurf adalah ekosistem alat yang mendukung jaringan kontraktor gratis dan open source, yang menghubungkan klien dan kontraktor secara langsung. Tanpa biaya perantara, tanpa wajib berlangganan.',
       resources: 'Sumber daya',
       comparisons: 'Perbandingan dan panduan (bahasa Inggris)',
+      compare: 'Perbandingan',
       newsletter: 'Buletin',
       tools: 'Alat FreeSurf',
       toolNames: ['Jaringan Rekrutmen', 'Faktur', 'Link di bio', 'Transkriptor rapat', 'Pembaca dengan suara alami', 'Direktori'],
@@ -440,6 +448,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'FreeSurf Post は無料のSNS予約投稿ツールです。FreeSurf は、クライアントと請負業者を直接つなぐ、無料でオープンソースの人材ネットワークを支えるツール群です。仲介手数料もサブスクリプションも不要です。',
       resources: 'リソース',
       comparisons: '比較とガイド（英語）',
+      compare: '比較',
       newsletter: 'ニュースレター',
       tools: 'FreeSurf のツール',
       toolNames: ['人材ネットワーク', '請求書', 'リンクインバイオ', '会議の文字起こし', '自然な音声の読み上げ', 'ディレクトリ'],
@@ -498,6 +507,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'FreeSurf Post è uno strumento gratuito per programmare i post sui social. FreeSurf è un ecosistema di strumenti a supporto di una rete di professionisti gratuita e open source, che mette in contatto diretto clienti e professionisti. Nessuna commissione di intermediazione, nessun abbonamento obbligatorio.',
       resources: 'Risorse',
       comparisons: 'Confronti e guide (in inglese)',
+      compare: 'Confronti',
       newsletter: 'Newsletter',
       tools: 'Strumenti FreeSurf',
       toolNames: ['Rete di professionisti', 'Fatture', 'Link in bio', 'Trascrittore di riunioni', 'Lettore con voce naturale', 'Directory'],
@@ -556,6 +566,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'FreeSurf Post ücretsiz bir sosyal medya planlayıcısıdır. FreeSurf, müşterileri ve yüklenicileri doğrudan buluşturan, ücretsiz ve açık kaynaklı bir yüklenici ağını destekleyen araçlardan oluşan bir ekosistemdir. Aracı komisyonu yok, abonelik zorunluluğu yok.',
       resources: 'Kaynaklar',
       comparisons: 'Karşılaştırmalar ve rehberler (İngilizce)',
+      compare: 'Karşılaştırmalar',
       newsletter: 'Bülten',
       tools: 'FreeSurf araçları',
       toolNames: ['İşe Alım Ağı', 'Faturalar', 'Bio bağlantısı', 'Toplantı transkripsiyonu', 'Doğal sesli okuyucu', 'Dizinler'],
@@ -614,6 +625,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'FreeSurf Post는 무료 소셜 미디어 예약 도구입니다. FreeSurf는 고객과 계약자를 직접 연결하는 무료 오픈소스 계약자 네트워크를 지원하는 도구 생태계입니다. 중개 수수료도, 필수 구독도 없습니다.',
       resources: '리소스',
       comparisons: '비교 및 가이드 (영어)',
+      compare: '비교',
       newsletter: '뉴스레터',
       tools: 'FreeSurf 도구',
       toolNames: ['채용 네트워크', '청구서', '링크인바이오', '회의 음성 기록', '자연스러운 음성 읽어주기', '디렉터리'],
@@ -672,6 +684,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         'FreeSurf Post أداة مجانية لجدولة منشورات وسائل التواصل الاجتماعي. وFreeSurf منظومة أدوات تدعم شبكة مقاولين مجانية ومفتوحة المصدر تربط العملاء بالمقاولين مباشرة، بلا عمولات وسطاء وبلا اشتراكات إلزامية.',
       resources: 'الموارد',
       comparisons: 'مقارنات وأدلة (بالإنجليزية)',
+      compare: 'مقارنات',
       newsletter: 'النشرة البريدية',
       tools: 'أدوات FreeSurf',
       toolNames: ['شبكة التوظيف', 'الفواتير', 'رابط في البايو', 'تفريغ الاجتماعات نصيًا', 'قارئ بصوت طبيعي', 'الأدلة'],
