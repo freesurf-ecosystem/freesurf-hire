@@ -76,6 +76,8 @@ export type PostText = {
     worksWith: string;
     /** Six, in the order of FEATURE_META in PostLanding.tsx. */
     features: Feature[];
+    /** "Alternative to" section. English only for now. */
+    alternatives?: { heading: string; paragraphs: string[]; linksLabel: string };
   };
 };
 
@@ -110,7 +112,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: Free Social Media Scheduler and Cross-Poster',
-      description: 'Free, open-source alternative to Buffer, Hootsuite and Later. Schedule and cross-post to 9 networks, including Instagram, TikTok, LinkedIn, X and YouTube.',
+      description: 'Free, open-source alternative to Buffer, Hootsuite, Later and Postiz. Cross-post to 9 networks, including Instagram, TikTok and LinkedIn. X API fees at cost.',
       ogTitle: 'FreeSurf Post: Free Social Media Scheduler',
       ogDescription: `Schedule once and publish everywhere. Free, open-source cross-posting to ${PLATFORM_LIST}, and Pinterest.`,
       headline: 'Post everywhere, from one place',
@@ -129,6 +131,16 @@ export const POST_TEXT: Record<PostLang, PostText> = {
         { title: 'Open Source', body: 'Built in public and community-driven.', link: 'View on GitHub →' },
         { title: '100% Free — X API fees passed through at cost', body: 'No subscriptions, no hidden fees. Open source and community-driven.' },
       ],
+      alternatives: {
+        heading: 'A free alternative to Buffer, Hootsuite, Later and Postiz',
+        paragraphs: [
+          'FreeSurf Post schedules and publishes to nine networks without a subscription, a per-channel price or a trial clock. You sign in and post. There is nothing to install.',
+          'Postiz is the closest to us, because it is open source too. You can run Postiz on your own server for free if you set up a developer app with each network. Its ready-to-use hosted version starts at $29 a month after a 7-day trial. Ours is hosted for you and free. Postiz does offer more, including AI video tools.',
+          'The one cost is X. X charges for each post made through its API, and we pass that on at cost: $0.015 for a plain post, or $0.20 if it contains a link. If you skip X, you pay nothing.',
+          'Postiz prices are from its pricing page on December 29, 2026.',
+        ],
+        linksLabel: 'Full comparisons:',
+      },
     },
   },
 

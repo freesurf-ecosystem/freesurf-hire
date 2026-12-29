@@ -38,6 +38,15 @@ export default function CaloriesLandingPage() {
         { title: 'Eating out', body: 'Get a reasonable estimate for meals without a nutrition label.' },
         { title: 'Building awareness', body: 'Learn roughly what your usual meals contain.' },
       ]}
+      about={[
+        {
+          heading: 'Instead of MyFitnessPal or Cal AI',
+          paragraphs: [
+            "Photo logging is usually the part you pay for. In MyFitnessPal, meal scan comes with Premium, at $19.99 a month or $79.99 a year. Cal AI starts with a 3-day trial. FreeSurf's calorie tracker includes a monthly allowance of photo scans for free, and you can type in foods with quick add.",
+            "MyFitnessPal is the better choice if you want barcode scanning, exercise tracking, or a connection to a watch or fitness app. Ours is for people who want a quick estimate and a daily total. (MyFitnessPal and Cal AI details are from their own sites, December 29, 2026.)",
+          ],
+        },
+      ]}
       faqs={[
         {
           question: 'Is the calorie tracker free?',

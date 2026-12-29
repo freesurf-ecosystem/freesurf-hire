@@ -47,7 +47,7 @@ export type InvoicesText = {
 export const INVOICES_TEXT: Record<InvoicesLang, InvoicesText> = {
   es: {
     title: 'Crear facturas gratis en PDF, sin registro | FreeSurf Invoices',
-    description: 'Alternativa gratis a FreshBooks, Invoice2go e Invoice Simple. Crea facturas en PDF con tu logo, sin cuenta, suscripción ni marca de agua.',
+    description: 'Alternativa gratis a FreshBooks, Invoice2go e Invoice Simple. Crea facturas en PDF con tu logo, sin crear cuenta ni pagar suscripción.',
     headline: 'Crea facturas gratis y descárgalas en PDF',
     tagline: 'Rellena los datos, mira cómo queda y descarga el PDF. No hace falta crear una cuenta.',
     cta: 'Crear una factura',
@@ -123,7 +123,7 @@ export const INVOICES_TEXT: Record<InvoicesLang, InvoicesText> = {
   },
   fr: {
     title: 'Créer une facture gratuite en PDF, sans inscription | FreeSurf Invoices',
-    description: 'Alternative gratuite à FreshBooks, Invoice2go et Invoice Simple. Créez des factures PDF avec votre logo, sans compte, abonnement ni filigrane.',
+    description: 'Alternative gratuite à FreshBooks, Invoice2go et Invoice Simple. Créez des factures PDF avec votre logo, sans compte ni abonnement.',
     headline: 'Créez une facture gratuite et téléchargez-la en PDF',
     tagline: 'Remplissez le formulaire, vérifiez l’aperçu et téléchargez le PDF. Aucun compte n’est nécessaire.',
     cta: 'Créer une facture',
@@ -161,7 +161,7 @@ export const INVOICES_TEXT: Record<InvoicesLang, InvoicesText> = {
   },
   de: {
     title: 'Rechnung kostenlos als PDF erstellen, ohne Anmeldung | FreeSurf Invoices',
-    description: 'Kostenlose Alternative zu FreshBooks, Invoice2go und Invoice Simple. Rechnungen als PDF mit deinem Logo, ohne Konto, Abo oder Wasserzeichen.',
+    description: 'Kostenlose Alternative zu FreshBooks, Invoice2go und Invoice Simple. Rechnungen als PDF mit deinem Logo, ohne Konto und ohne Abo.',
     headline: 'Rechnungen kostenlos erstellen und als PDF laden',
     tagline: 'Daten eintragen, Vorschau prüfen, PDF herunterladen. Ein Konto brauchst du nicht.',
     cta: 'Rechnung erstellen',
@@ -199,7 +199,7 @@ export const INVOICES_TEXT: Record<InvoicesLang, InvoicesText> = {
   },
   it: {
     title: 'Creare una fattura gratis in PDF, senza registrazione | FreeSurf Invoices',
-    description: 'Alternativa gratuita a FreshBooks, Invoice2go e Invoice Simple. Crea fatture in PDF con il tuo logo, senza account, abbonamento o filigrana.',
+    description: 'Alternativa gratuita a FreshBooks, Invoice2go e Invoice Simple. Crea fatture in PDF con il tuo logo, senza account e senza abbonamento.',
     headline: 'Crea una fattura gratis e scaricala in PDF',
     tagline: 'Compila i dati, controlla l’anteprima e scarica il PDF. Non serve un account.',
     cta: 'Crea una fattura',

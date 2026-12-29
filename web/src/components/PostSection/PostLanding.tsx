@@ -135,6 +135,28 @@ export default function PostLanding({ lang }: { lang: PostLang }) {
               ))}
             </div>
           </section>
+
+          {t.alternatives && (
+            <section id="alternatives" className="scroll-mt-4 pt-4">
+              <div className="fs-card mx-auto max-w-5xl rounded-[20px] p-6 sm:p-8">
+                <h2 className="text-2xl font-bold fs-text">{t.alternatives.heading}</h2>
+                {t.alternatives.paragraphs.map((p) => (
+                  <p key={p} className="mt-4 text-[15px] leading-7 fs-secondary">{p}</p>
+                ))}
+                <p className="mt-4 text-[15px] leading-7 fs-secondary">
+                  {t.alternatives.linksLabel}{' '}
+                  {['Buffer', 'Hootsuite', 'Later'].map((name, i) => (
+                    <React.Fragment key={name}>
+                      {i > 0 && ', '}
+                      <a href={`/post/comparisons/free-${name.toLowerCase()}-alternative`} className="font-medium fs-text underline underline-offset-2">
+                        {name}
+                      </a>
+                    </React.Fragment>
+                  ))}
+                </p>
+              </div>
+            </section>
+          )}
         </main>
         <PostFooter lang={lang} />
       </div>

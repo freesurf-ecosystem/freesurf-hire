@@ -60,6 +60,13 @@ export default function ReaderLandingPage() {
             'You can listen to 100,000 characters a day here, which works out to roughly 15,000 words or about two hours of speech: enough for several long articles or a few book chapters. The count resets at midnight UTC. No login is required; the limit exists so a handful of heavy users cannot use up the voice service for everyone else.',
           ],
         },
+        {
+          heading: 'Comparing Speechify and NaturalReader?',
+          paragraphs: [
+            "Speechify and NaturalReader are two of the best-known apps for listening to text. FreeSurf Reader is a free alternative for the simple case: you have some text and want to hear it now, in a natural voice, without signing up.",
+            "Speechify has a free plan with 10 standard voices and speeds up to 1.5x. Its Premium plan costs $139 a year and is far bigger than ours: more than 400 voices in over 60 languages, browser extensions, and a library that follows you across your devices. If you listen for hours every day, that may be worth paying for. (Checked on Speechify's pricing page, December 29, 2026.)",
+          ],
+        },
       ]}
       faqs={[
         {

@@ -60,6 +60,14 @@ export default function TranscriberLandingPage() {
             'Each visitor gets 5 hours of audio a day on this page, and a single recording can run for up to two hours, which covers most meetings, lectures and interviews. The allowance resets every day at midnight UTC. There are no ads here and nothing to sign up for; the daily cap simply keeps the service running for everyone.',
           ],
         },
+        {
+          heading: 'A free alternative to Otter.ai, Rev and Notta',
+          paragraphs: [
+            "Most transcription services give you a small free allowance and then a subscription. Otter.ai's free plan covers 300 minutes a month, up to 30 minutes per conversation, and three imported files in total. Rev's free access includes 45 minutes of AI transcription a month. Here you get up to 5 hours a day, with no account.",
+            "They do things we don't. Otter can join your Zoom, Teams and Google Meet calls and write as people talk. Rev has human transcribers, from $1.99 a minute, for when every word has to be right. Notta has its own meeting recorder. If you mostly have recordings to turn into text, ours will do the job for free.",
+            "Plan details are from Otter's and Rev's pricing pages on December 29, 2026.",
+          ],
+        },
       ]}
       faqs={[
         {
