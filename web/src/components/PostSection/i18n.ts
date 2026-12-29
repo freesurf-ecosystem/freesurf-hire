@@ -169,7 +169,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: programador de redes sociales gratis para publicar en todas a la vez',
-      description: `Programa y publica a la vez en ${PLATFORM_LIST} y Pinterest. Gratis, de código abierto, con API y app para Android.`,
+      description: 'Alternativa gratis y de código abierto a Buffer, Hootsuite y Later. Programa y publica a la vez en 9 redes, como Instagram, TikTok, LinkedIn, X y YouTube.',
       ogTitle: 'FreeSurf Post: programador de redes sociales gratis',
       ogDescription: `Programa una vez y publica en todas partes. Publicación cruzada gratis y de código abierto en ${PLATFORM_LIST} y Pinterest.`,
       headline: 'Publica en todas partes, desde un solo lugar',
@@ -228,7 +228,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: agendador de redes sociais grátis para publicar em todas de uma vez',
-      description: `Agende e publique ao mesmo tempo em ${PLATFORM_LIST} e Pinterest. Grátis, de código aberto, com API e app para Android.`,
+      description: 'Alternativa grátis e de código aberto ao Buffer, Hootsuite e Later. Agende e publique de uma vez em 9 redes, como Instagram, TikTok, LinkedIn, X e YouTube.',
       ogTitle: 'FreeSurf Post: agendador de redes sociais grátis',
       ogDescription: `Agende uma vez e publique em todo lugar. Publicação cruzada grátis e de código aberto em ${PLATFORM_LIST} e Pinterest.`,
       headline: 'Publique em todas as redes, de um só lugar',
@@ -287,7 +287,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post : outil gratuit pour programmer et publier sur tous vos réseaux sociaux',
-      description: `Programmez et publiez en même temps sur ${PLATFORM_LIST} et Pinterest. Gratuit, open source, avec une API et une app Android.`,
+      description: 'Alternative gratuite et open source à Buffer, Hootsuite et Later. Programmez et publiez sur 9 réseaux à la fois, dont Instagram, TikTok, LinkedIn et X.',
       ogTitle: 'FreeSurf Post : programmation gratuite pour les réseaux sociaux',
       ogDescription: `Programmez une fois, publiez partout. Publication croisée gratuite et open source sur ${PLATFORM_LIST} et Pinterest.`,
       headline: 'Publiez partout, depuis un seul endroit',
@@ -346,7 +346,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: Kostenloser Social-Media-Planer für Crossposting auf allen Kanälen',
-      description: `Plane Beiträge und veröffentliche sie gleichzeitig auf ${PLATFORM_LIST} und Pinterest. Kostenlos, Open Source, mit API und Android-App.`,
+      description: 'Kostenlose Open-Source-Alternative zu Buffer, Hootsuite und Later. Beiträge planen und auf 9 Netzwerken zugleich posten, z. B. Instagram, TikTok und LinkedIn.',
       ogTitle: 'FreeSurf Post: Kostenloser Social-Media-Planer',
       ogDescription: `Einmal planen, überall veröffentlichen. Kostenloses Open-Source-Crossposting auf ${PLATFORM_LIST} und Pinterest.`,
       headline: 'Überall posten, von einem Ort aus',
@@ -405,7 +405,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: Penjadwal Media Sosial Gratis untuk Posting ke Semua Platform Sekaligus',
-      description: `Jadwalkan dan posting sekaligus ke ${PLATFORM_LIST}, dan Pinterest. Gratis, open source, dengan API dan aplikasi Android.`,
+      description: 'Alternatif gratis dan open source untuk Buffer, Hootsuite, dan Later. Jadwalkan dan posting ke 9 platform sekaligus, termasuk Instagram, TikTok, dan YouTube.',
       ogTitle: 'FreeSurf Post: Penjadwal Media Sosial Gratis',
       ogDescription: `Jadwalkan sekali, terbitkan di mana saja. Cross-posting gratis dan open source ke ${PLATFORM_LIST}, dan Pinterest.`,
       headline: 'Posting ke mana saja, dari satu tempat',
@@ -464,7 +464,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post：複数のSNSに同時投稿できる無料の予約投稿ツール',
-      description: `${PLATFORM_LIST}、Pinterest への予約投稿と同時投稿に対応。無料・オープンソースで、APIとAndroidアプリもあります。`,
+      description: 'Buffer、Hootsuite、Laterに代わる無料のオープンソースツール。Instagram、TikTok、LinkedIn、X、YouTubeなど9つのSNSに予約投稿・同時投稿できます。',
       ogTitle: 'FreeSurf Post：無料のSNS予約投稿ツール',
       ogDescription: `一度予約すれば、すべてのSNSに投稿。${PLATFORM_LIST}、Pinterest に無料で同時投稿できるオープンソースツールです。`,
       headline: 'ひとつの場所から、すべてのSNSへ',
@@ -523,7 +523,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: programmazione gratuita dei post per pubblicare su tutti i social insieme',
-      description: `Programma e pubblica contemporaneamente su ${PLATFORM_LIST} e Pinterest. Gratis, open source, con API e app Android.`,
+      description: 'Alternativa gratuita e open source a Buffer, Hootsuite e Later. Programma e pubblica su 9 social insieme, tra cui Instagram, TikTok, LinkedIn, X e YouTube.',
       ogTitle: 'FreeSurf Post: programmazione gratuita per i social',
       ogDescription: `Programma una volta, pubblica ovunque. Cross-posting gratuito e open source su ${PLATFORM_LIST} e Pinterest.`,
       headline: 'Pubblica ovunque, da un unico posto',
@@ -582,7 +582,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: Tüm Sosyal Medyada Aynı Anda Paylaşım için Ücretsiz Planlayıcı',
-      description: `${PLATFORM_LIST} ve Pinterest'te gönderi planlayın ve aynı anda paylaşın. Ücretsiz, açık kaynak, API ve Android uygulamasıyla.`,
+      description: "Buffer, Hootsuite ve Later'a ücretsiz, açık kaynaklı alternatif. Instagram, TikTok, LinkedIn, X ve YouTube dahil 9 ağda gönderi planlayın ve aynı anda paylaşın.",
       ogTitle: 'FreeSurf Post: Ücretsiz Sosyal Medya Planlayıcı',
       ogDescription: `Bir kez planlayın, her yerde yayınlayın. ${PLATFORM_LIST} ve Pinterest için ücretsiz, açık kaynaklı çapraz paylaşım.`,
       headline: 'Tek yerden, her yerde paylaşın',
@@ -641,7 +641,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: 모든 SNS에 한 번에 게시하는 무료 예약 도구',
-      description: `${PLATFORM_LIST}, Pinterest에 예약 게시와 동시 게시를 지원합니다. 무료 오픈소스이며 API와 Android 앱을 제공합니다.`,
+      description: 'Buffer, Hootsuite, Later를 대신할 무료 오픈소스 도구. Instagram, TikTok, LinkedIn, X, YouTube 등 9개 SNS에 예약 게시하고 한 번에 올리세요.',
       ogTitle: 'FreeSurf Post: 무료 소셜 미디어 예약 도구',
       ogDescription: `한 번 예약하면 모든 곳에 게시됩니다. ${PLATFORM_LIST}, Pinterest에 무료로 동시 게시하는 오픈소스 도구입니다.`,
       headline: '한 곳에서, 모든 곳에 게시하세요',
@@ -700,7 +700,7 @@ export const POST_TEXT: Record<PostLang, PostText> = {
     },
     landing: {
       title: 'FreeSurf Post: أداة مجانية لجدولة المنشورات والنشر على كل وسائل التواصل دفعة واحدة',
-      description: `جدول منشوراتك وانشرها في وقت واحد على ${PLATFORM_LIST} وPinterest. مجانية ومفتوحة المصدر، مع API وتطبيق Android.`,
+      description: 'بديل مجاني ومفتوح المصدر لـ Buffer وHootsuite وLater. جدول منشوراتك وانشرها دفعة واحدة على 9 شبكات، منها Instagram وTikTok وLinkedIn وX وYouTube.',
       ogTitle: 'FreeSurf Post: أداة مجانية لجدولة منشورات التواصل الاجتماعي',
       ogDescription: `جدول مرة واحدة وانشر في كل مكان. نشر متزامن مجاني ومفتوح المصدر على ${PLATFORM_LIST} وPinterest.`,
       headline: 'انشر في كل مكان، من مكان واحد',

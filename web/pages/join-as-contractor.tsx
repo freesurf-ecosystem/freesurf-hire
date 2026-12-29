@@ -7,7 +7,7 @@ export default function JoinAsContractor() {
   const pageUrl = 'https://free.surf/join-as-contractor';
   const pageTitle = 'Join as a Contractor - FreeSurf';
   const pageDescription =
-    'FreeSurf is a free, open-source network where contractors, tradespeople, and freelancers can find clients. No lead fees, no commission, no subscription.';
+    'Free, open-source alternative to Angi, Thumbtack, TaskRabbit, Upwork and Fiverr for finding clients. No lead fees, no commission, no subscription.';
 
   return (
     <>
