@@ -6,16 +6,18 @@
  *
  * Keep the values in sync with the check constraint on
  * `public.update_subscriptions.list`.
+ *
+ * `product_updates` is legacy: existing rows may remain in the table, but the
+ * list is no longer offered anywhere and no campaigns should be sent to it.
+ * Everyone on it should get ecosystem_updates instead.
  */
 export const UPDATE_LISTS = {
-  PRODUCT: 'product_updates',
   ECOSYSTEM: 'ecosystem_updates',
 } as const;
 
 export type UpdateList = (typeof UPDATE_LISTS)[keyof typeof UPDATE_LISTS];
 
 export const UPDATE_LIST_LABELS: Record<UpdateList, string> = {
-  product_updates: 'FreeSurf contractor network',
   ecosystem_updates: 'Other FreeSurf products',
 };
 

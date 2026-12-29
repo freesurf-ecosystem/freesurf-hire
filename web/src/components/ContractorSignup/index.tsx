@@ -232,6 +232,7 @@ export default function ContractorSignup() {
 
       // The Feedfree Digest is a separate double opt-in list managed by the
       // feedless app, so it goes through their function (same Supabase project).
+      // "Summary of Topics" is the default digest topic, matching the website form.
       // Collected in a local so it can be handed to the dashboard - setting state
       // here would not be visible before we navigate away.
       let signupNote = '';
@@ -239,7 +240,7 @@ export default function ContractorSignup() {
         try {
           const { data: digestData, error: digestError } = await supabase.functions.invoke(
             'feedfree-create-signup',
-            { body: { email: user.email, topics: [] } }
+            { body: { email: user.email, topics: ['summary-of-topics'] } }
           );
           if (digestError || digestData?.ok === false) {
             signupNote = 'We could not subscribe you to the Feedfree Digest — you can join at feedfree.tech.';

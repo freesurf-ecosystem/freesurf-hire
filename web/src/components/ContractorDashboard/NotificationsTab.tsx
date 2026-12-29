@@ -13,17 +13,13 @@ interface NotificationsTabProps {
 }
 
 const LIST_COPY: Record<UpdateList, { title: string; description: string }> = {
-  product_updates: {
-    title: 'FreeSurf contractor network updates',
-    description: 'Product news and changes that affect your profile and requests.',
-  },
   ecosystem_updates: {
-    title: 'Other FreeSurf products',
-    description: 'Occasional news about our other free tools.',
+    title: 'FreeSurf ecosystem updates',
+    description: "Occasional product news across FreeSurf's free tools.",
   },
 };
 
-const ALL_LISTS: UpdateList[] = [UPDATE_LISTS.PRODUCT, UPDATE_LISTS.ECOSYSTEM];
+const ALL_LISTS: UpdateList[] = [UPDATE_LISTS.ECOSYSTEM];
 
 /**
  * Email preferences.
