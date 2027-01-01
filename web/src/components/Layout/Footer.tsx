@@ -182,86 +182,98 @@ export default function Footer({ navigate }: FooterProps) {
               Twelve Tools
             </a>
           </div>
-          <a
-            href="https://turbo0.com/item/freesurf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Listed on Turbo0"
-          >
-            <img
-              src="https://img.turbo0.com/badge-listed-light.svg"
-              alt="Listed on Turbo0"
-              style={{ height: 54, width: 'auto' }}
-            />
-          </a>
-          <a
-            href="https://saascity.io"
-            target="_blank"
-            rel="noopener"
-            aria-label="Featured on SaaSCity"
-          >
-            <img
-              src="https://saascity.io/badges/featured-dark.svg"
-              alt="Featured on SaaSCity"
-              width={150}
-              height={54}
-            />
-          </a>
-          <a
-            href="https://www.scrolllaunch.com/products/freesurf?ref=badge"
-            target="_blank"
-            rel="noopener"
-            aria-label="Featured on ScrollLaunch"
-          >
-            <img
-              src="https://www.scrolllaunch.com/api/badge/freesurf"
-              alt="Featured on ScrollLaunch"
-              width={188}
-              height={48}
-              loading="lazy"
-            />
-          </a>
-          <a
-            href="https://vibecodinglist.com/projects/freesurf-post-free-social-media-scheduler?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=freesurf-post-free-social-media-scheduler"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Featured on VibeCoding List"
-          >
-            <img
-              src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png"
-              alt="Featured on VibeCoding List"
-              width={200}
-              height={51}
-              loading="lazy"
-            />
-          </a>
-          <a
-            href="https://www.superlaun.ch/products/7305"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Featured on Super Launch"
-          >
-            <img
-              src="https://www.superlaun.ch/badge.png"
-              alt="Featured on Super Launch"
-              width={100}
-              height={100}
-              loading="lazy"
-            />
-          </a>
-          <a
-            href="https://productwatch.io/products/freesurf-post?utm_source=badge"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Featured on Product Watch"
-          >
-            <img
-              src="https://productwatch.io/backend/api/v1/badge/featured?productId=0164ea6c-758a-4daa-9f43-98493b7e7d59&darkMode=true"
-              alt="FreeSurf Post - Featured on Product Watch"
-              style={{ width: 250, height: 'auto' }}
-              loading="lazy"
-            />
-          </a>
+          <div className="grid w-full grid-cols-2 place-items-center gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <a
+              href="https://turbo0.com/item/freesurf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Listed on Turbo0"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://img.turbo0.com/badge-listed-light.svg"
+                alt="Listed on Turbo0"
+                style={{ height: 54, width: 'auto', maxWidth: '100%' }}
+              />
+            </a>
+            <a
+              href="https://saascity.io"
+              target="_blank"
+              rel="noopener"
+              aria-label="Featured on SaaSCity"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://saascity.io/badges/featured-dark.svg"
+                alt="Featured on SaaSCity"
+                width={150}
+                height={54}
+                className="h-auto max-w-full object-contain"
+              />
+            </a>
+            <a
+              href="https://www.scrolllaunch.com/products/freesurf?ref=badge"
+              target="_blank"
+              rel="noopener"
+              aria-label="Featured on ScrollLaunch"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://www.scrolllaunch.com/api/badge/freesurf"
+                alt="Featured on ScrollLaunch"
+                width={188}
+                height={48}
+                className="h-auto max-w-full object-contain"
+                loading="lazy"
+              />
+            </a>
+            <a
+              href="https://vibecodinglist.com/projects/freesurf-post-free-social-media-scheduler?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=freesurf-post-free-social-media-scheduler"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Featured on VibeCoding List"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png"
+                alt="Featured on VibeCoding List"
+                width={200}
+                height={51}
+                className="h-auto max-w-full object-contain"
+                loading="lazy"
+              />
+            </a>
+            <a
+              href="https://www.superlaun.ch/products/7305"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Featured on Super Launch"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://www.superlaun.ch/badge.png"
+                alt="Featured on Super Launch"
+                width={100}
+                height={100}
+                className="h-14 w-auto max-w-full object-contain"
+                loading="lazy"
+              />
+            </a>
+            <a
+              href="https://productwatch.io/products/freesurf-post?utm_source=badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Featured on Product Watch"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://productwatch.io/backend/api/v1/badge/featured?productId=0164ea6c-758a-4daa-9f43-98493b7e7d59&darkMode=true"
+                alt="FreeSurf Post - Featured on Product Watch"
+                style={{ width: 250, maxWidth: '100%', height: 'auto' }}
+                loading="lazy"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
