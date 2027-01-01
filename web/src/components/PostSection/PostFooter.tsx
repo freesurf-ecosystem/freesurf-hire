@@ -100,7 +100,23 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
           ))}
         </nav>
       </div>
-      <div className="mx-auto mt-6 flex max-w-[1200px] flex-wrap items-center justify-center gap-6">
+      <details className="group mx-auto mt-6 max-w-[1200px] border-t border-gray-200 pt-4">
+        <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gray-500 transition-colors hover:text-black [&::-webkit-details-marker]:hidden">
+          Partnerships
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            className="h-3.5 w-3.5 transition-transform group-open:rotate-180"
+          >
+            <path
+              fillRule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clipRule="evenodd"
+            />
+          </svg>
+        </summary>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-6">
         <a
           href="https://productwatch.io/products/freesurf-post?utm_source=badge"
           target="_blank"
@@ -157,7 +173,8 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
             loading="lazy"
           />
         </a>
-      </div>
+        </div>
+      </details>
     </footer>
   );
 }

@@ -162,7 +162,23 @@ export default function Footer({ navigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-6 pt-6 flex flex-col items-center gap-3">
+        <details className="group border-t border-gray-800 mt-6 pt-6">
+          <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1.5 text-sm text-gray-400 transition-colors hover:text-white [&::-webkit-details-marker]:hidden">
+            Partnerships
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              className="h-4 w-4 transition-transform group-open:rotate-180"
+            >
+              <path
+                fillRule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </summary>
+          <div className="mt-4 flex flex-col items-center gap-4">
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-gray-400">
             <span className="text-gray-500">Listed on</span>
             <a
@@ -320,7 +336,8 @@ export default function Footer({ navigate }: FooterProps) {
               />
             </a>
           </div>
-        </div>
+          </div>
+        </details>
       </div>
     </footer>
   );
