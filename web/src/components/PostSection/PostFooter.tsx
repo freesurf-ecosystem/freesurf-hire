@@ -173,6 +173,22 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
             loading="lazy"
           />
         </a>
+        <a
+          href="https://lift-off.sh/p/freesurf-post"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="FreeSurf Post on LiftOff"
+          title="LiftOff launch badge"
+        >
+          <img
+            src="https://lift-off.sh/images/badges/badgeLaunchedDark.webp"
+            alt="FreeSurf Post on LiftOff Badge"
+            width={200}
+            height="auto"
+            style={{ width: 200, maxWidth: '100%', height: 'auto' }}
+            loading="lazy"
+          />
+        </a>
         </div>
       </details>
     </footer>
