@@ -303,6 +303,22 @@ export default function Footer({ navigate }: FooterProps) {
                 loading="lazy"
               />
             </a>
+            <a
+              href="https://neeed.directory/products/freesurf-post?utm_source=freesurf-post"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Featured on neeed.directory"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://neeed.directory/badges/neeed-badge-light.svg"
+                alt="Featured on neeed.directory"
+                width={139}
+                height={20}
+                style={{ width: 139, maxWidth: '100%', height: 'auto' }}
+                loading="lazy"
+              />
+            </a>
           </div>
         </div>
       </div>
