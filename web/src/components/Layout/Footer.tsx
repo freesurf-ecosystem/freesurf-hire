@@ -161,6 +161,40 @@ export default function Footer({ navigate }: FooterProps) {
             </div>
           </div>
         </div>
+
+        <div className="border-t border-gray-800 mt-6 pt-6 flex flex-col items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-gray-400">
+            <span className="text-gray-500">Listed on</span>
+            <a
+              href="https://dang.ai"
+              target="_blank"
+              rel="noopener"
+              className="hover:text-white transition-colors"
+            >
+              Dang.ai
+            </a>
+            <a
+              href="https://twelve.tools"
+              target="_blank"
+              rel="noopener"
+              className="hover:text-white transition-colors"
+            >
+              Twelve Tools
+            </a>
+          </div>
+          <a
+            href="https://turbo0.com/item/freesurf"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Listed on Turbo0"
+          >
+            <img
+              src="https://img.turbo0.com/badge-listed-light.svg"
+              alt="Listed on Turbo0"
+              style={{ height: 54, width: 'auto' }}
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );
