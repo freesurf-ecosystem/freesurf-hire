@@ -352,6 +352,22 @@ export default function Footer({ navigate }: FooterProps) {
                 loading="lazy"
               />
             </a>
+            <a
+              href="https://saasrow.pwa.pit.world/for?site=free.surf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Listed on SaaRow"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://saasrow.pwa.pit.world/for.svg?site=free.surf"
+                alt="Listed on SaaRow"
+                width={200}
+                height={44}
+                style={{ width: 200, maxWidth: '100%', height: 'auto' }}
+                loading="lazy"
+              />
+            </a>
           </div>
           </div>
         </details>
