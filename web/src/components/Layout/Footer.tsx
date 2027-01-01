@@ -289,6 +289,20 @@ export default function Footer({ navigate }: FooterProps) {
                 loading="lazy"
               />
             </a>
+            <a
+              href="https://launch-list.org/product/freesurf-post"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Live on Launch List"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://launch-list.org/badges/svg/launch_list_badge_live.svg"
+                alt="Launch List Badge"
+                style={{ height: 50, maxWidth: '100%', width: 'auto' }}
+                loading="lazy"
+              />
+            </a>
           </div>
         </div>
       </div>

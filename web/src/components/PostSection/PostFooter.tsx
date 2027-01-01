@@ -129,6 +129,19 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
             loading="lazy"
           />
         </a>
+        <a
+          href="https://launch-list.org/product/freesurf-post"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Live on Launch List"
+        >
+          <img
+            src="https://launch-list.org/badges/svg/launch_list_badge_live.svg"
+            alt="Launch List Badge"
+            style={{ height: 50, maxWidth: '100%', width: 'auto' }}
+            loading="lazy"
+          />
+        </a>
       </div>
     </footer>
   );
