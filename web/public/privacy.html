@@ -110,7 +110,15 @@
 
     <p><strong>How you found FreeSurf Post.</strong> When you sign up for FreeSurf Post, we ask how you found us and count the answers by month, along with the website that sent you here. We don't link them to your account.</p>
 
-    <p><strong>FreeSurf Post social connections.</strong> When you connect a social account to FreeSurf Post, we receive and store the information the platform provides for that connection: your account identifier, username and display name, profile image (if provided), the OAuth access and refresh tokens needed to act on your behalf, and basic account information needed to show the connection. We do not receive or store your social media password. When you create, schedule, or publish a post, we store the text, media references, scheduling details, and the platform(s) you selected. If you use analytics features, we may receive engagement data that the platform makes available through its API. We use this information only to provide FreeSurf Post — to connect accounts, publish or schedule content at your direction, display results, and show analytics you request.</p>
+    <p><strong>FreeSurf Post social connections.</strong> When you connect a social account to FreeSurf Post, we receive and store the information the platform provides for that connection: your account identifier, username and display name, profile image (if provided), the OAuth access and refresh tokens needed to act on your behalf, the permissions you granted, and basic account information needed to show the connection. We do not receive or store your social media password. When you create, schedule, or publish a post, we store the text, media references, first comments, scheduling details, drafts, the platform(s) you selected, and the results or error messages the platform returns. If you use analytics features, we may receive engagement data that the platform makes available through its API. We use this information only to provide FreeSurf Post — to connect accounts, publish or schedule content at your direction, display results, and show analytics you request.</p>
+
+    <p id="youtube"><strong>FreeSurf Post and YouTube.</strong> FreeSurf Post uses YouTube API Services. We are testing a direct YouTube connection that is not open to everyone yet. If you use it, Google asks you for three permissions: to upload videos to your channel, to view your YouTube account so we can show which channel is connected, and to manage your YouTube content so you can read and reply to comments. Google describes that last permission broadly, but we use it only for comments. We store your channel's ID and name and the access tokens Google gives us. We upload only the videos you choose, with the title, description, visibility, schedule, and labels you set. We show your comments when you open them without storing them, and we post a reply only when you write and send it. We do not use this data for advertising or to train AI models, and we do not sell it. Google's handling of your data is described in the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>. You can disconnect YouTube in Accounts, or remove our access on <a href="https://security.google.com/settings/security/permissions">Google's security settings page</a>. Either way, we delete the stored YouTube connection data within 7 days.</p>
+
+    <p><strong>FreeSurf Post payments.</strong> FreeSurf Post is free to use. Some platforms charge fees that we pass through at cost, such as X's per-post fees. If you buy posting credits, payments are processed by Stripe. We receive transaction details such as the payment status, amount, and a customer identifier. We do not receive or store your full card number.</p>
+
+    <p><strong>FreeSurf Post server logs.</strong> We collect basic server logs, such as IP address, browser type, timestamps, and error details, to keep FreeSurf Post secure and troubleshoot problems.</p>
+
+    <p><strong>FreeSurf Post browser storage.</strong> The FreeSurf Post website uses your browser's storage to keep you signed in, remember your settings, and note which website sent you to us until you finish signing up. It does not use advertising cookies or cross-site tracking.</p>
 
     <p><strong>Contractor network.</strong> If you use the FreeSurf contractor network, we collect what you provide. For <strong>contractors</strong>: display name, company, email, phone, website, bio, services offered, service area, and years of experience — this information is published publicly on your profile and is visible to anyone, including search engines. For <strong>clients</strong>: the name, email, phone, postcode, and request details you submit when contacting a contractor; we pass these to the contractor you selected so they can respond.</p>
 
@@ -152,16 +160,7 @@
     <p>For marketing measurement today we rely on privacy-preserving, aggregate attribution (such as Apple's SKAdNetwork) that does not require personal data or tracking consent.</p>
 
     <h2>4. Usage Analytics</h2>
-    <p>To understand how our tools are used and to improve them, we may collect <strong>product analytics</strong> about
-    how you interact with an app — for example, which screens and features you use, approximate session length, device
-    type and operating system, and crash/performance diagnostics. This analytics data is tied to an <strong>anonymous
-    or pseudonymous identifier</strong> and is not linked to your name or email.</p>
-    <p>We run our analytics on <strong>self-hosted, open-source software (PostHog)</strong> on our own infrastructure.
-    As a result, usage/interaction data is not shared with a third-party analytics vendor. We do not send your content
-    (text, audio, photos, invoices, transcripts, or posts) to analytics, and we do not record your screen or capture
-    sensitive content for analytics purposes.</p>
-    <p>You can opt out of analytics where the app provides that setting; otherwise, analytics uses the same
-    ad-tracking/privacy settings described above where applicable.</p>
+    <p>We do not currently use product analytics software that tracks which screens you visit or what you tap in our apps. To see how our tools are doing, we look at simple totals, such as how many people signed up or how many posts were sent in a month. Some tools also record how much you use them, so we can apply usage limits and credits. If we add product analytics in the future, we will update this Privacy Policy first.</p>
 
     <p><strong>Crash and performance reports (FreeSurf Invoices).</strong> If the Invoices app crashes or runs into an error, it sends a report to <strong>Sentry</strong>, a third-party error-monitoring service. For a sample of sessions it also sends performance data, such as how long a screen takes to load. These reports include technical details such as the error, the app version, the device model, and the operating system. We use them only to find and fix problems. From version 1.1, they are off for anyone whose phone tells us they are under 13.</p>
 
@@ -174,6 +173,7 @@
       <li><strong>Sentry</strong> — crash and performance reports from the FreeSurf Invoices app</li>
       <li><strong>Apple and Google</strong> — optional sign-in, and the age range described in section 1</li>
       <li><strong>Bundle.social</strong> — a social media API provider used to connect accounts and publish content while direct platform integrations are being rolled out</li>
+      <li><strong>Stripe</strong> — payment processing for FreeSurf Post credits</li>
       <li><strong>Social networks you connect</strong> — Bluesky, X, LinkedIn, Facebook, Instagram, Threads, TikTok, and YouTube — receive the content you publish and provide account and, where enabled, analytics data through their APIs</li>
     </ul>
     <p>These providers process data on our behalf to deliver specific parts of the service. We do not sell your social media data.</p>
@@ -183,6 +183,9 @@
       <li><strong>Local data:</strong> Data stored on your device remains until you delete it or uninstall the app.</li>
       <li><strong>Account data:</strong> Retained while your account is active. You can delete your account by contacting us.</li>
       <li><strong>FreeSurf Post connections and tokens:</strong> Retained while the social account is connected. Disconnecting the account deletes the stored token; deleting your FreeSurf Post account deletes your connections and associated scheduling data.</li>
+      <li><strong>FreeSurf Post posts and schedules:</strong> Retained until you delete them or delete your account, unless needed to resolve a dispute or comply with law.</li>
+      <li><strong>FreeSurf Post payment and tax records:</strong> Retained as required by applicable law.</li>
+      <li><strong>FreeSurf Post server logs:</strong> Retained for a limited period for security and troubleshooting.</li>
       <li><strong>AI processing:</strong> Submitted text, audio, and photos are sent to the active AI inference
       provider to produce a result. Together AI stores prompts and model responses as described in the AI Processing section; you can ask us to have them deleted. Generated results are saved locally
       on your device; if you are signed in, they may also be stored in our database and associated with your account
@@ -206,6 +209,8 @@
     </ul>
     <p>These rights apply to your consent records as well, including the IP address and user agent stored with them. If you have a public contractor profile, note that we can remove it from FreeSurf, but we cannot remove copies that search engines or other third parties have already made.</p>
     <p>You can disconnect a social account from FreeSurf Post at any time, which removes the stored OAuth token. Deleting your FreeSurf Post account removes your connections and associated scheduling data.</p>
+    <p><strong>FreeSurf Post in the EEA and UK.</strong> We rely on these legal bases: contract (to connect your accounts and publish what you ask us to), legitimate interests (to secure the service, prevent abuse, troubleshoot, and improve it), consent (for optional product updates), and legal obligation (for tax, accounting, and lawful requests). You may also have the right to correct your data, or to object to or restrict certain processing.</p>
+    <p><strong>FreeSurf Post international transfers.</strong> FreeSurf Post is operated from the United States, and our providers may process data in the United States and other countries. Where required, we use appropriate safeguards for international transfers.</p>
     <p>To exercise these rights, contact us at <a href="mailto:support@freesurf.tools">support@freesurf.tools</a>. We will respond within 30 days. For EEA users, you also have the right to lodge a complaint with your local data protection authority.</p>
 
     <h2>8. Children's Privacy</h2>
