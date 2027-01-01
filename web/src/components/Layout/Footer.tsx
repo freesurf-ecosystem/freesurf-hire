@@ -194,6 +194,19 @@ export default function Footer({ navigate }: FooterProps) {
               style={{ height: 54, width: 'auto' }}
             />
           </a>
+          <a
+            href="https://saascity.io"
+            target="_blank"
+            rel="noopener"
+            aria-label="Featured on SaaSCity"
+          >
+            <img
+              src="https://saascity.io/badges/featured-dark.svg"
+              alt="Featured on SaaSCity"
+              width={150}
+              height={54}
+            />
+          </a>
         </div>
       </div>
     </footer>
