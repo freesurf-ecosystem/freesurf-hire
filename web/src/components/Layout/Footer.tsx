@@ -235,6 +235,20 @@ export default function Footer({ navigate }: FooterProps) {
               loading="lazy"
             />
           </a>
+          <a
+            href="https://www.superlaun.ch/products/7305"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Featured on Super Launch"
+          >
+            <img
+              src="https://www.superlaun.ch/badge.png"
+              alt="Featured on Super Launch"
+              width={100}
+              height={100}
+              loading="lazy"
+            />
+          </a>
         </div>
       </div>
     </footer>
