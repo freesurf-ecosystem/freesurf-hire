@@ -273,6 +273,22 @@ export default function Footer({ navigate }: FooterProps) {
                 loading="lazy"
               />
             </a>
+            <a
+              href="https://peerpush.com/p/freesurf-post"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="FreeSurf Post on PeerPush"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://peerpush.com/p/freesurf-post/badge.png"
+                alt="FreeSurf Post on PeerPush"
+                width={230}
+                height={65}
+                style={{ width: 230, maxWidth: '100%', height: 'auto' }}
+                loading="lazy"
+              />
+            </a>
           </div>
         </div>
       </div>

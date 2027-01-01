@@ -100,7 +100,7 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
           ))}
         </nav>
       </div>
-      <div className="mx-auto mt-6 flex max-w-[1200px] justify-center">
+      <div className="mx-auto mt-6 flex max-w-[1200px] flex-wrap items-center justify-center gap-6">
         <a
           href="https://productwatch.io/products/freesurf-post?utm_source=badge"
           target="_blank"
@@ -110,7 +110,22 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
           <img
             src="https://productwatch.io/backend/api/v1/badge/featured?productId=0164ea6c-758a-4daa-9f43-98493b7e7d59&darkMode=false"
             alt="FreeSurf Post - Featured on Product Watch"
-            style={{ width: 250, height: 'auto' }}
+            style={{ width: 250, maxWidth: '100%', height: 'auto' }}
+            loading="lazy"
+          />
+        </a>
+        <a
+          href="https://peerpush.com/p/freesurf-post"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="FreeSurf Post on PeerPush"
+        >
+          <img
+            src="https://peerpush.com/p/freesurf-post/badge.png"
+            alt="FreeSurf Post on PeerPush"
+            width={230}
+            height={65}
+            style={{ width: 230, maxWidth: '100%', height: 'auto' }}
             loading="lazy"
           />
         </a>
