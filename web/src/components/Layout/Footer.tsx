@@ -221,6 +221,20 @@ export default function Footer({ navigate }: FooterProps) {
               loading="lazy"
             />
           </a>
+          <a
+            href="https://vibecodinglist.com/projects/freesurf-post-free-social-media-scheduler?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=freesurf-post-free-social-media-scheduler"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Featured on VibeCoding List"
+          >
+            <img
+              src="https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png"
+              alt="Featured on VibeCoding List"
+              width={200}
+              height={51}
+              loading="lazy"
+            />
+          </a>
         </div>
       </div>
     </footer>
