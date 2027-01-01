@@ -100,6 +100,21 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
           ))}
         </nav>
       </div>
+      <div className="mx-auto mt-6 flex max-w-[1200px] justify-center">
+        <a
+          href="https://productwatch.io/products/freesurf-post?utm_source=badge"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Featured on Product Watch"
+        >
+          <img
+            src="https://productwatch.io/backend/api/v1/badge/featured?productId=0164ea6c-758a-4daa-9f43-98493b7e7d59&darkMode=false"
+            alt="FreeSurf Post - Featured on Product Watch"
+            style={{ width: 250, height: 'auto' }}
+            loading="lazy"
+          />
+        </a>
+      </div>
     </footer>
   );
 }
