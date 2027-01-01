@@ -64,6 +64,7 @@ Two ways to authenticate:
 ## Endpoints
 
 - [Post now](#post-now) - `POST /api/post`
+- [TikTok drafts](#tiktok-drafts) - `POST /api/drafts/tiktok`
 - [Schedule](#schedule) - `POST /api/schedule`
 - [Scheduled posts](#scheduled-posts) - `GET /api/scheduled`, `DELETE /api/scheduled/:id`
 - [Delete a published post](#delete-a-published-post) - `POST /api/posts/delete`
@@ -116,8 +117,44 @@ By team id:
 - `firstComment` (optional): a comment posted on each platform right after publishing to
   seed engagement. Supported on Facebook, Instagram, TikTok, Threads, LinkedIn, YouTube,
   Reddit, Bluesky, and X - not Pinterest or Google Business.
+- `platformOptions` (optional): extra settings for one platform, keyed by platform -
+  `{"tiktok":{"uploadToDraft":true}}` sends the TikTok copy to drafts (see [TikTok drafts](#tiktok-drafts));
+  `{"tiktok":{"isAiGenerated":true,"isOrganicBrandContent":true}}` adds TikTok's AI and
+  "promoting my own business" labels.
 
 Response: `{ "id": "...", "results": [{ "platform": "x", "success": true, "postId": "...", "postUrl": "..." }], "postedAt": "..." }`
+
+## TikTok drafts
+
+`POST /api/drafts/tiktok` - send one video to the connected account's TikTok drafts
+instead of publishing it. The account owner finishes and publishes it in the TikTok app.
+
+```json
+{
+  "text": "My caption",
+  "mediaUrls": ["<uploadId>"],
+  "team": "Personal",
+  "isAiGenerated": true
+}
+```
+
+- `mediaUrls` (required): exactly one video's upload id (see [Media](#media)).
+- `team` or `teamId` (required): same as Post now.
+- `text` (optional): caption.
+- `isAiGenerated` (optional): `true` for AI-made content.
+- `isOrganicBrandContent` (optional): `true` when it promotes your own business.
+
+Response: same as Post now, with `"draft": true` on the TikTok result.
+
+- Drafts can take minutes to hours to reach the TikTok app. TikTok allows about 5 unposted
+  drafts per account in 24 hours.
+- TikTok may drop the caption and labels, so check them in the app before publishing.
+- If a draft can't be sent you get an error in `results[].error`; it is never published instead.
+- Drafts count toward the posting limits. `firstComment` is ignored for drafts.
+- Several platforms at once, or scheduled: send
+  `"platformOptions": {"tiktok": {"uploadToDraft": true}}` to `POST /api/post` or
+  `POST /api/schedule`. TikTok gets a draft; the other platforms publish as usual.
+- TikTok only. Instagram and the other platforms have no draft option here.
 
 ## Schedule
 
