@@ -207,6 +207,20 @@ export default function Footer({ navigate }: FooterProps) {
               height={54}
             />
           </a>
+          <a
+            href="https://www.scrolllaunch.com/products/freesurf?ref=badge"
+            target="_blank"
+            rel="noopener"
+            aria-label="Featured on ScrollLaunch"
+          >
+            <img
+              src="https://www.scrolllaunch.com/api/badge/freesurf"
+              alt="Featured on ScrollLaunch"
+              width={188}
+              height={48}
+              loading="lazy"
+            />
+          </a>
         </div>
       </div>
     </footer>
