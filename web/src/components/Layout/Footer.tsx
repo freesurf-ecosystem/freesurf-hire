@@ -399,6 +399,22 @@ export default function Footer({ navigate }: FooterProps) {
                 loading="lazy"
               />
             </a>
+            <a
+              href="https://findly.tools/freesurf-post?utm_source=freesurf-post&utm_medium=badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Featured on Findly.tools"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://findly.tools/badges/findly-tools-badge-light.svg"
+                alt="Featured on Findly.tools"
+                width={175}
+                height={55}
+                style={{ width: 175, maxWidth: '100%', height: 'auto' }}
+                loading="lazy"
+              />
+            </a>
           </div>
           </div>
         </details>
