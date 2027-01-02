@@ -387,7 +387,6 @@ export default function Footer({ navigate }: FooterProps) {
             <a
               href="https://showmebest.ai"
               target="_blank"
-              rel="noopener noreferrer"
               aria-label="Featured on ShowMeBestAI"
               className="flex items-center justify-center"
             >

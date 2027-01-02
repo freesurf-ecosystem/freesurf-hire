@@ -204,6 +204,20 @@ export default function PostFooter({ lang = 'en' }: { lang?: PostLang }) {
             loading="lazy"
           />
         </a>
+        <a
+          href="https://showmebest.ai"
+          target="_blank"
+          aria-label="Featured on ShowMeBestAI"
+        >
+          <img
+            src="https://showmebest.ai/badge/featured-badge-white.webp"
+            alt="Featured on ShowMeBestAI"
+            width={220}
+            height={60}
+            style={{ width: 220, maxWidth: '100%', height: 'auto' }}
+            loading="lazy"
+          />
+        </a>
         </div>
       </details>
     </footer>
