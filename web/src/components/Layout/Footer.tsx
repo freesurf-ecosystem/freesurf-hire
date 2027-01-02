@@ -368,6 +368,22 @@ export default function Footer({ navigate }: FooterProps) {
                 loading="lazy"
               />
             </a>
+            <a
+              href="https://nicklaunches.com/products/freesurf-post/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="FreeSurf Post on Nick Launches"
+              className="flex items-center justify-center"
+            >
+              <img
+                src="https://nicklaunches.com/badges/featured.png"
+                alt="FreeSurf Post on Nick Launches"
+                width={244}
+                height={56}
+                style={{ width: 244, maxWidth: '100%', height: 'auto' }}
+                loading="lazy"
+              />
+            </a>
           </div>
           </div>
         </details>
